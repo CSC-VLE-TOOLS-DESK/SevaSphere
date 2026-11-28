@@ -6,3 +6,6 @@
   #agreementSheet,.agreement-sheet{max-width:100%;overflow-x:auto;word-break:break-word}
   img,canvas,video{max-width:100%}
 }
+
+/* X (Twitter) logo: Font Awesome 6.4.0 has no fa-x-twitter glyph, so draw it here (works with any Font Awesome version) */
+.fa-x-twitter::before{content:"" !important;display:inline-block;width:1em;height:1em;vertical-align:-0.125em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.153h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.153h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z'/%3E%3C/svg%3E") center/contain no-repeat}

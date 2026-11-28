@@ -1,0 +1,4 @@
+v4.17 (28 Nov 2026)
+- Fixed: the X (Twitter) button in "Share with other CSC operators" showed a black circle with no logo.
+  Cause: Font Awesome 6.4.0 has no X logo (fa-x-twitter). The logo is now drawn by a small rule at the end of assets/css/mobile-fix.css, so it also works on cat-promo, tools and every page that uses fa-x-twitter.
+- Only file changed: assets/css/mobile-fix.css
