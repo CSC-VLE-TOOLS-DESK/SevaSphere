@@ -75,6 +75,7 @@
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_pan_aadhaar_print.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_pdf_compressor.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_pdf_merger.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_pdf_to_jpg.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_pdf_splitter.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_pdf_watermark.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_percentage_calculator.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -125,4 +126,79 @@
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_text_case_converter.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_password_generator.html</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_paint.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/cat-citizen.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_register.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_rates.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_aadhaar_address_update.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_aadhaar_npci_link.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_aadhaar_pan_link.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_aadhaar_pvc_card.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_aadhaar_deactivation.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_voter_aadhaar_link.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_dl_aadhaar_link.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_rc_aadhaar_link.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_fastag_kyv.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_learners_license.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_permanent_dl.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_duplicate_driving_license.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_dl_address_change.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_international_driving_license_permit_idp.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_hsrp.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_vehicle_challan_payment.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_vehicle_tax.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_color_code_sticker.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_puc_download_pollution.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_caste_certificate_haryana.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_caste_certificate_maharashtra.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_karnataka_caste.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_income_certificate_haryana.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_income_certificate_maharashtra.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_karnataka_income.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_domicile_certificate_maharashtra.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_pcc.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_police_clearance_certificate.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_background_verification.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_senior_citizen_card_andhra_pradesh.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_senior_citizen_card_assam.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_senior_citizen_card_karnataka.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_senior_citizen_card_maharashtra.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_7_12_extract_8a_digital_property_card.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_abha_service.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_apaar_id.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_atal_pension_yojana.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_ayushman_service.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_e_shram_card.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_farmer_id_creation.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_pm_internship_registration.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_pm_kisan_samman_nidhi.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_pm_kisan_ekyc_mobile_update.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_pmjjby.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_pmsby.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_udid_service.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_lpg_kyc_pmuy.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_maha_dbt_scholarship.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_samagra_e_kyc.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_epfo_nomination.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_new_passport.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_passport_renewal.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_new_voter_card.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_voter_card_correction.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_fssai_food_license_renewal.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_fssai_new_food_license.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_gstin_verification.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_gst_registration.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_udyam_registration.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_fti_ttp_registration.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_llp_registration.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_dsc_registration.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_opc_registration.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_shopact.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_affidavit_creation.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_rental_agreement_commercial_residential.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_will.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_noc.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_power_of_attorney.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_ckyc.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_name_change_gazette.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_mobile_phone_lost_complaint.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>

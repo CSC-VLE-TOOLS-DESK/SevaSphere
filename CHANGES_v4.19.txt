@@ -1,0 +1,9 @@
+v4.19 (29 Nov 2026), built on v4.17 + v4.18
+NEW CATEGORY: Citizen Services (cat-citizen.html), 74 tools
+- 72 service pages, one per service from the service list: service_<name>.html (e.g. service_aadhaar_pan_link.html)
+  Each has: draft documents checklist, Govt fee + service charge = total, save to register, WhatsApp message, copy, print slip.
+- Service Register (service_register.html): token, status (Received/Processing/Completed/Delivered/Rejected), today's collection, search, CSV export.
+- Service Rate Card (service_rates.html): set govt fee and service charge for all 72 services in one table, bulk apply, export/import JSON.
+- All data stays in the visitor's browser (localStorage). No server. Back up with CSV / rates export.
+Files: assets/data/citizen-services.js (service list + document drafts, edit here), assets/js/tools-citizen.js (engine), assets/js/site.js (category + 74 registry entries), cat-citizen.html, sitemap.xml, "Citizen Services" link added to every category sidebar.
+Draft items to verify: document checklists are generic per category; fees are blank until you set them.
