@@ -16,12 +16,11 @@ header .b{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,
 #sg{background:#fff7d6;border:1px solid #f0d470;border-radius:8px;padding:4px 8px}
 main{flex:1;display:flex;min-height:0}
 /* left tools panel: resizable, labels never cut off */
-#tools{width:142px;min-width:100px;background:#fff;padding:4px;overflow:auto;flex:none}
+#tools{width:100px;min-width:72px;background:#fff;padding:4px;overflow:auto;flex:none}
 #tools h4{margin:5px 2px 2px;font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#5b6b85}#tools h4:first-child{margin-top:0}
-#tools .tg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
-#tools .b{padding:3px 1px;text-align:center;font-size:8px;line-height:1.15;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:5px}#tools .b span{display:block;font-size:15px;line-height:1.2}
+#tools .tg{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
+#tools .b{padding:3px 1px;text-align:center;font-size:9px;line-height:1.15;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:5px}#tools .b span{display:block;font-size:15px;line-height:1.2}
 @media(max-height:780px){#tools .b span{font-size:13px}#tools .b{padding:2px 1px}#tools h4{margin:3px 2px 1px}}
-#adj label{display:flex;justify-content:space-between;font-size:9px;margin-top:4px;color:#5b6b85}#adj label b{color:#0b3d91}#adj input[type=range]{width:100%;margin:0}#adj .b{width:100%;margin-top:3px}#adj .ar{display:flex;gap:3px}
 .rz{width:7px;flex:none;cursor:col-resize;background:#c5d0e0;touch-action:none}.rz:hover,.rz.drag{background:#1976d2}
 #area{flex:1;min-width:0;overflow:auto;padding:20px;display:flex;background:#a9b6c9}
 #wrap{position:relative;margin:auto;flex:none;box-shadow:0 2px 14px #0005;line-height:0;background-color:#fff;background-image:linear-gradient(45deg,#ddd 25%,transparent 25%,transparent 75%,#ddd 75%),linear-gradient(45deg,#ddd 25%,transparent 25%,transparent 75%,#ddd 75%);background-size:16px 16px;background-position:0 0,8px 8px}
@@ -42,12 +41,11 @@ footer{background:#0b3d91;color:#fff;padding:4px 12px;display:flex;gap:6px 20px;
 #st4{display:flex;gap:6px;align-items:center}#hsw{width:14px;height:14px;border:1px solid #fff;display:inline-block}
 #toast{position:fixed;left:50%;bottom:44px;transform:translateX(-50%);background:#1b2a41;color:#fff;padding:7px 14px;border-radius:20px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9999}#toast.show{opacity:.95}
 input[type=range]{width:90px}input[type=number]{width:62px}#sg input[type=number]{width:56px}
-.tabs{display:flex;border-bottom:1px solid #dbe3ef}.tabs button{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;border:0;background:#f3f6fb;padding:8px 2px;cursor:pointer;font-weight:600;color:#5b6b85}.tabs button.on{background:#fff;color:#0b3d91;box-shadow:inset 0 -3px #1976d2}
+.tabs{display:flex;border-bottom:1px solid #dbe3ef}.tabs button{flex:1;border:0;background:#f3f6fb;padding:8px;cursor:pointer;font-weight:600;color:#5b6b85}.tabs button.on{background:#fff;color:#0b3d91;box-shadow:inset 0 -3px #1976d2}
 #lp{flex:1;display:flex;flex-direction:column;min-height:0}
 #shp{flex:1;overflow:auto;padding:8px;display:flex;flex-direction:column;gap:8px}
 .hint{font-size:11px;color:#5b6b85;line-height:1.45}
 .sr{display:flex;align-items:center;gap:5px;padding:3px 4px;border:1px solid #dbe3ef;border-radius:6px;background:#fafcff;margin-bottom:4px}.sr.empty{opacity:.55}.sr canvas{width:44px;height:28px;border:1px solid #c5d0e0;background:#fff;flex:none}.sr span{flex:1;min-width:0;font-size:12px}.sr button{border:0;background:none;cursor:pointer;padding:1px 3px}.sr button:disabled{opacity:.3;cursor:default}
-#idp,#php{flex:1;overflow:auto;padding:8px;display:flex;flex-direction:column;gap:8px}#idp h5,#php h5{margin:6px 0 0;font-size:12px;color:#0b3d91;border-bottom:1px solid #dbe3ef;padding-bottom:3px}#ppv{width:100%;border:1px solid #c5d0e0;background:#e9eef6}.sw{width:20px;height:20px;border:1px solid #888;cursor:pointer;display:inline-block}#idpv{width:100%;border:1px solid #c5d0e0;background:#e9eef6}#idp input[type=color],#php input[type=color]{width:48px;height:26px;padding:0;border:1px solid #888}
 .fg{display:grid;grid-template-columns:auto 1fr;gap:6px 8px;align-items:center;font-size:12px}.fg>label{color:#5b6b85}.fg select,.fg input[type=number]{width:100%}.fg input[type=range]{width:100%;min-width:0}
 #spv{width:100%;border:1px solid #c5d0e0;background:#e9eef6}
 .pb{display:flex;gap:6px}.pb .b{flex:1;font-weight:600}.b.pri{background:#1976d2;color:#fff;border-color:#0b3d91}.b.pri:hover{background:#0b3d91}
@@ -69,7 +67,7 @@ input[type=range]{width:90px}input[type=number]{width:62px}#sg input[type=number
 <div id="pal"></div></div>
 <div class="g"><label>Fill tolerance</label><input type="range" id="tol" min="0" max="120" value="20"></div>
 <div class="g hide" id="sg"><b>✂️ Selection / Crop</b><select id="cmode" title="Crop frame type"><option value="f">✋ Free pins (8)</option><option value="r">▭ Rectangle</option></select><button class="b" id="crot" title="Turn the cropped result 90°">↻ Rotate result</button>
-<button class="b" id="caf" title="Fit the frame around the picture automatically">⤢ Auto fit</button><span id="rctl" style="display:contents"><label>Ratio</label><select id="crt"><option value="0">Free</option><option value="0.7778">Passport 35×45</option><option value="1.5852">ID card 85.6×54</option><option value="1.3333">4:3</option><option value="1.5">3:2</option><option value="1.7778">16:9</option><option value="1">1:1</option><option value="0.7071">A4 portrait</option></select><label>X</label><input type="number" id="ix"><label>Y</label><input type="number" id="iy"><label>W</label><input type="number" id="iw"><label>H</label><input type="number" id="ih"></span>
+<button class="b" id="caf" title="Fit the frame around the picture automatically">⤢ Auto fit</button><span id="rctl" style="display:contents"><label>Ratio</label><select id="crt"><option value="0">Free</option><option value="1.5852">ID card 85.6×54</option><option value="1.3333">4:3</option><option value="1.5">3:2</option><option value="1.7778">16:9</option><option value="1">1:1</option><option value="0.7071">A4 portrait</option></select><label>X</label><input type="number" id="ix"><label>Y</label><input type="number" id="iy"><label>W</label><input type="number" id="iw"><label>H</label><input type="number" id="ih"></span>
 <button class="b" id="ca" title="Enter">✔ Crop</button><button class="b" id="sa" title="Ctrl+A">Select all</button><button class="b" id="cu">Cut</button><button class="b" id="co">Copy</button><button class="b" id="de">Delete</button><button class="b" id="sc" title="Esc">✖ Cancel</button><label style="display:flex;gap:4px;align-items:center" title="After Add as Layer, wipe the canvas so you can open the next image"><input type="checkbox" id="cac" checked> Clear canvas after adding</label></div>
 <div class="g"><label>Canvas</label><select id="cpz" title="Canvas / page size"><option value="x">Custom</option><option value="a4p">A4 Portrait</option><option value="a4l">A4 Landscape</option><option value="lp">Letter Portrait</option><option value="ll">Letter Landscape</option><option value="hd">HD 1920×1080</option><option value="sq">Square 1080</option></select><select id="cdp" title="Resolution for A4 / Letter"><option value="96">96 dpi</option><option value="150" selected>150 dpi</option><option value="300">300 dpi</option></select><input type="number" id="cw" value="1000"> × <input type="number" id="ch" value="600"><button class="b" id="rs">Resize</button><label>Big image</label><select id="cbig" title="What to do when an opened image is larger than the canvas"><option value="g">Keep size (canvas grows)</option><option value="s">Shrink to fit canvas</option></select></div>
 <div class="g"><button class="b" id="rl">⟲ 90°</button><button class="b" id="rr">⟳ 90°</button><button class="b" id="fh">⇋ Flip H</button><button class="b" id="fv">⇅ Flip V</button></div>
@@ -79,7 +77,7 @@ input[type=range]{width:90px}input[type=number]{width:62px}#sg input[type=number
 <main><div id="tools"></div><div class="rz" id="rz1" title="Drag to resize · double-click to reset"></div>
 <div id="area"><div id="wrap"><canvas id="o"></canvas></div></div>
 <div class="rz" id="rz2" title="Drag to resize · double-click to reset"></div>
-<div id="lay"><div class="tabs"><button id="tb1" class="on">Layers</button><button id="tb2">Sheet / Print</button><button id="tb3">🪪 ID</button><button id="tb4">📷 Photo</button></div><div id="lp"><div class="lh"><b>Layers</b><button class="b" id="la" title="Add layer">＋</button><button class="b" id="ld" title="Duplicate">⧉</button><button class="b" id="lx" title="Delete layer">🗑</button><button class="b" id="lu" title="Move up">▲</button><button class="b" id="lv" title="Move down">▼</button><button class="b" id="lm" title="Merge down">⤓</button></div>
+<div id="lay"><div class="tabs"><button id="tb1" class="on">Layers</button><button id="tb2">Sheet / Print</button></div><div id="lp"><div class="lh"><b>Layers</b><button class="b" id="la" title="Add layer">＋</button><button class="b" id="ld" title="Duplicate">⧉</button><button class="b" id="lx" title="Delete layer">🗑</button><button class="b" id="lu" title="Move up">▲</button><button class="b" id="lv" title="Move down">▼</button><button class="b" id="lm" title="Merge down">⤓</button></div>
 <div class="lo"><span>Opacity</span><input type="range" id="lo" min="0" max="100" value="100"></div><div id="ll"></div></div><div id="shp" class="hide">
 <div class="hint"><b>1.</b> Pick <b>Crop</b> (C) and drag the frame (8 free pins).<br><b>2.</b> <b>Right-click</b> inside it → <b>Add as Layer 1–6</b> (or press 1–6). The canvas then clears so you can open the next image.<br><b>3.</b> Set order, direction and gap, then <b>Arrange</b> or <b>Print</b>.</div>
 <div id="sl"></div>
@@ -93,65 +91,14 @@ input[type=range]{width:90px}input[type=number]{width:62px}#sg input[type=number
 <label>ID fill</label><select id="sidf" title="How each picture fills the ID card box"><option value="a">Auto (stretch if close)</option><option value="s">Stretch to card</option><option value="k">Keep aspect</option></select><label>Position</label><select id="sal"><option value="c">Centred</option><option value="s">Top-left</option></select>
 <label>Border</label><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="sbd"> Cut-line</label></div>
 <canvas id="spv"></canvas><div id="swarn" class="hint" style="color:#b45309"></div>
-<button class="b pri" id="sid" style="width:100%;font-weight:700" title="Front + back at ID size on A4, then print">🪪 Print ID (front top · back bottom)</button>
+<button class="b pri" id="sid" style="width:100%;font-weight:700" title="Front + back at ID size on A4, then print">🪪 Print ID (85.6 × 54 mm)</button>
 <div class="pb"><button class="b pri" id="sar">⬚ Arrange as layers</button><button class="b pri" id="spr">🖨 Print</button></div></div>
-<div id="idp" class="hide">
-<div class="hint"><b>Aadhaar / PAN:</b> Crop each side (<b>Crop</b> → right-click → <b>Add as Layer 1–6</b>). Front = Layer 1, back = Layer 2 (change below). Cards are auto-fixed to the size set and placed on the page.</div>
-<div class="fg"><label>Frame colour</label><input type="color" id="fc" value="#000000" title="Used for the photo frame and the card border"></div>
-<h5>🪪 ID card print</h5>
-<div class="fg">
-<label>Card</label><select id="idt"><option value="a">Aadhaar (front + back)</option><option value="p">PAN (front only)</option></select>
-<label>Front from</label><select id="idfs"><option value="1" selected>Layer 1</option><option value="2">Layer 2</option><option value="3">Layer 3</option><option value="4">Layer 4</option><option value="5">Layer 5</option><option value="6">Layer 6</option></select>
-<label>Back from</label><select id="idbs"><option value="1">Layer 1</option><option value="2" selected>Layer 2</option><option value="3">Layer 3</option><option value="4">Layer 4</option><option value="5">Layer 5</option><option value="6">Layer 6</option></select>
-<label>Size (mm)</label><div style="display:flex;gap:4px;align-items:center"><input type="number" id="idw" value="86" min="20" max="200" step="0.1"> × <input type="number" id="idh" value="54" min="20" max="200" step="0.1"></div>
-<label>Front from top</label><div style="display:flex;gap:6px;align-items:center"><input type="range" id="idft" min="0" max="140" step="1" value="20"><b id="idftv" style="min-width:44px">20 mm</b></div>
-<label>Back from bottom</label><div style="display:flex;gap:6px;align-items:center"><input type="range" id="idfb" min="0" max="140" step="1" value="20"><b id="idfbv" style="min-width:44px">20 mm</b></div>
-<label>Auto fix</label><select id="idm"><option value="s">Stretch to size</option><option value="c">Cover (trim edges)</option><option value="k">Keep aspect</option></select>
-<label>Position</label><select id="idal"><option value="c">Centre</option><option value="l">Left (10 mm)</option></select>
-<label>Page</label><select id="idpg"><option value="a4p">A4</option><option value="lp">Letter</option></select>
-<label>Card border</label><div style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="idbd" checked><input type="number" id="idbw" value="0.3" min="0.1" max="3" step="0.1"> mm</div>
-</div>
-<canvas id="idpv"></canvas><div id="idwarn" class="hint" style="color:#b45309"></div>
-<button class="b pri" id="idpr" style="width:100%;font-weight:700">🖨 Print ID (A4)</button>
-<div class="pb"><button class="b" id="idsv">💾 Save PNG</button><button class="b" id="idoc" title="Front and back become separate layers you can nudge">⬚ Open on canvas</button></div>
-</div>
-<div id="php" class="hide">
-<div class="hint"><b>Photo tools:</b> frame, passport photo print and background. Frame colour is shared with the ID tab (default black).</div>
-<div class="fg"><label>Frame colour</label><input type="color" id="fc2" value="#000000"></div>
-<h5>📸 Photo frame</h5>
-<div class="fg"><label>Thickness</label><div style="display:flex;gap:6px;align-items:center"><input type="range" id="fw" min="1" max="80" value="10"><b id="fwv" style="min-width:44px">10 px</b></div>
-<label>Style</label><select id="fm2"><option value="o">Outside (adds to photo size)</option><option value="i">Inside (over the edges)</option></select></div>
-<button class="b pri" id="fb" style="width:100%">🖼 Add frame to photo</button>
-<h5>📷 Passport photo print</h5>
-<div class="fg">
-<label>Photo size</label><select id="pps"><option value="35x45">Passport 35 × 45 mm</option><option value="50.8x50.8">2 × 2 inch (51 × 51)</option><option value="33x48">33 × 48 mm</option><option value="25x35">25 × 35 mm</option><option value="c">Custom…</option></select>
-<label>Custom (mm)</label><div style="display:flex;gap:4px;align-items:center"><input type="number" id="ppw" value="35" min="10" max="200" step="0.1"> × <input type="number" id="pph" value="45" min="10" max="200" step="0.1"></div>
-<label>Photo from</label><select id="ppl"><option value="1" selected>Layer 1</option><option value="2">Layer 2</option><option value="3">Layer 3</option><option value="4">Layer 4</option><option value="5">Layer 5</option><option value="6">Layer 6</option></select>
-<label>Copies</label><div style="display:flex;gap:4px;align-items:center"><input type="number" id="ppn" value="5" min="1" max="60"><button class="b" data-n="5">5</button><button class="b" data-n="10">10</button><button class="b" data-n="15">15</button></div>
-<label>Frame (px)</label><input type="number" id="ppf" value="5" min="0" max="40" title="Uses the Frame colour at the top (default black). 0 = no frame">
-<label>Auto fix</label><select id="ppfit"><option value="c">Cover (fills the size)</option><option value="s">Stretch</option><option value="k">Keep aspect</option></select>
-<label>Page</label><select id="ppp"><option value="a4p">A4</option><option value="lp">Letter</option><option value="p46">4 × 6 inch</option></select>
-<label>Gap (mm)</label><input type="number" id="ppg" value="3" min="0" max="30" step="0.5">
-<label>Margin (mm)</label><input type="number" id="ppmg" value="10" min="0" max="40" step="0.5">
-<label>Position</label><select id="ppa"><option value="t">Top centre</option><option value="s">Top-left</option><option value="c">Page centre</option></select>
-</div>
-<button class="b" id="pcrop" style="width:100%" title="Switches to Crop with the frame locked to the photo size">✂️ Crop to this photo size</button>
-<canvas id="ppv"></canvas><div id="ppwarn" class="hint" style="color:#b45309"></div>
-<button class="b pri" id="ppr" style="width:100%;font-weight:700">🖨 Print photos</button>
-<div class="pb"><button class="b" id="pps2">💾 Save PNG</button></div>
-<h5>🪄 Background</h5>
-<div class="hint">Do this before cropping. Remove the background, then pick a colour.</div>
-<div class="pb"><button class="b pri" id="bga" title="AI removal. Needs internet the first time (model download)">✨ Remove BG (AI)</button></div>
-<div class="fg"><label>Quick remove</label><div style="display:flex;gap:6px;align-items:center"><input type="range" id="bgt" min="5" max="120" value="40" style="flex:1;min-width:0"><button class="b" id="bgq" title="Works offline. Removes the plain colour around the edges">⚡ Go</button></div>
-<label>BG colour</label><div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap"><input type="color" id="bgc" value="#ffffff"><i class="sw" data-c="#ffffff" style="background:#fff"></i><i class="sw" data-c="#4a86c8" style="background:#4a86c8"></i><i class="sw" data-c="#d62828" style="background:#d62828"></i><i class="sw" data-c="#d9d9d9" style="background:#d9d9d9"></i></div></div>
-<button class="b pri" id="bgap" style="width:100%">🎨 Apply BG colour</button>
-</div>
 <div id="cm" class="hide"></div></div></main>
 <footer><span id="st1">Pencil</span><span id="st2">0, 0 px</span><span id="st3">1000 × 600</span><span id="st4" class="hide"><i id="hsw"></i><b id="hx"></b></span><span>Ctrl+Z/Y undo/redo · Ctrl+S save · Shift = straight/perfect · Alt+click = pick colour · Right-click crop = add as Layer 1–6 · C crop · M select · V move layer · Enter apply · Esc cancel</span></footer>
 <div id="toast"></div>
 <script>
 const $=i=>document.getElementById(i),o=$('o'),ox=o.getContext('2d'),wrap=$('wrap'),area=$('area');
-let ab=null,abl=null,blank=true,afit=true,ratio=0,x=null,W=1000,H=600,tool='pencil',size=4,alpha=1,zoom=1,U=[],R=[],down=false,sx,sy,lx,ly,snap,btn=0,L_=[],ai=0,ln=1,sel=null,float=null,drag=null,clip=null,mv=null,fc=null,recent=[];
+let blank=true,afit=true,ratio=0,x=null,W=1000,H=600,tool='pencil',size=4,alpha=1,zoom=1,U=[],R=[],down=false,sx,sy,lx,ly,snap,btn=0,L_=[],ai=0,ln=1,sel=null,float=null,drag=null,clip=null,mv=null,fc=null,recent=[];
 const T=[['pencil','✏️','Pencil'],['brush','🖌️','Brush'],['spray','💨','Spray'],['marker','🖍️','Marker'],['eraser','🧽','Eraser'],['fill','🪣','Fill'],['pick','💧','Picker'],['text','🅰️','Text'],
 ['line','╱','Line'],['arrow','➜','Arrow'],['rect','▭','Rect'],['round','▢','Rounded'],['ellipse','◯','Ellipse'],['tri','△','Triangle'],['diamond','◇','Diamond'],['star','☆','Star'],['heart','♡','Heart'],['curve','〰️','Wave'],
 ['select','⬚','Select'],['crop','✂️','Crop'],['move','✥','Move']];
@@ -196,10 +143,10 @@ $('lv').onclick=()=>{if(ai>0){commitFloat();[L_[ai],L_[ai-1]]=[L_[ai-1],L_[ai]];
 $('lm').onclick=()=>{if(ai<1){toast('Nothing below to merge into');return}commitFloat();const t=L_[ai],b=L_[ai-1];b.ctx.globalAlpha=t.vis?t.op:0;b.ctx.drawImage(t.cv,0,0);b.ctx.globalAlpha=1;t.cv.remove();L_.splice(ai,1);ai--;mount();save()};
 /* history */
 function snapState(){return{W,H,ai,L:L_.map(l=>({n:l.name,v:l.vis,o:l.op,bg:l.bg,d:l.ctx.getImageData(0,0,W,H)}))}}
-function save(){if(ab){ab=null;abl=null;resetSl()}blank=false;fc=null;U.push(snapState());const cap=Math.max(6,Math.min(30,Math.floor(2.4e8/(W*H*4*L_.length))));while(U.length>cap)U.shift();R=[];renderLayers()}
+function save(){blank=false;fc=null;U.push(snapState());const cap=Math.max(6,Math.min(30,Math.floor(2.4e8/(W*H*4*L_.length))));while(U.length>cap)U.shift();R=[];renderLayers()}
 function restore(s){float=null;sel=null;clearPins();W=s.W;H=s.H;o.width=W;o.height=H;L_.forEach(l=>l.cv.remove());
  L_=s.L.map(e=>{const l=mkLayer(e.n,false);l.vis=e.v;l.op=e.o;l.bg=e.bg;l.ctx.putImageData(e.d,0,0);return l});ai=Math.min(s.ai,L_.length-1);mount();relayout();$('cw').value=W;$('ch').value=H;drawOv()}
-function undo(){if(ab){cancelAdj();return}if(float){float=null;sel=null}if(U.length>1){R.push(U.pop());restore(U[U.length-1])}}function redo(){if(ab){cancelAdj();return}if(R.length){const d=R.pop();U.push(d);restore(d)}}
+function undo(){if(float){float=null;sel=null}if(U.length>1){R.push(U.pop());restore(U[U.length-1])}}function redo(){if(R.length){const d=R.pop();U.push(d);restore(d)}}
 function init(w,h){L_.forEach(l=>l.cv.remove());W=w;H=h;o.width=W;o.height=H;L_=[mkLayer('Background',true)];ai=0;sel=null;float=null;clearPins();U=[];R=[];mount();relayout();save();$('cw').value=W;$('ch').value=H;blank=true}
 function zm(z){zoom=Math.max(.02,Math.min(8,z));const w=W*zoom+'px',h=H*zoom+'px';L_.forEach(l=>{l.cv.style.width=w;l.cv.style.height=h});o.style.width=w;o.style.height=h;wrap.style.width=w;wrap.style.height=h;$('zv').textContent=Math.round(zoom*100)+'%';$('st3').textContent=W+' × '+H;grid();drawOv()}
 function fit(up){const z=Math.min((area.clientWidth-48)/W,(area.clientHeight-48)/H);zm(up?z:Math.min(1,z))}
@@ -303,25 +250,6 @@ $('fh').onclick=()=>reshape(W,H,(g,t)=>{g.translate(W,0);g.scale(-1,1);g.drawIma
 $('fv').onclick=()=>reshape(W,H,(g,t)=>{g.translate(0,H);g.scale(1,-1);g.drawImage(t,0,0)});
 $('rs').onclick=()=>{const w=Math.max(10,Math.min(5000,+$('cw').value||W)),h=Math.max(10,Math.min(5000,+$('ch').value||H));reshape(w,h,(g,t)=>g.drawImage(t,0,0))};
 $('ft').onchange=e=>{if(!e.target.value)return;commitFloat();const l=AL(),t=tmp(W,H);t.getContext('2d').drawImage(l.cv,0,0);x.clearRect(0,0,W,H);x.filter=e.target.value;x.drawImage(t,0,0);x.filter='none';save();e.target.value=''};
-/* adjustments: brightness, contrast, saturation, auto enhance, sharpen (active layer) */
-(function(){const d=document.createElement('div');d.id='adj';d.innerHTML='<h4>Adjust</h4><label>☀️ Brightness <b id="abv">0</b></label><input type="range" id="ab" min="-100" max="100" value="0"><label>◐ Contrast <b id="acv">0</b></label><input type="range" id="ac" min="-100" max="100" value="0"><label>🎨 Saturation <b id="asv">0</b></label><input type="range" id="as" min="-100" max="100" value="0"><div class="ar"><button class="b pri" id="aA" title="Keep the change">Apply</button><button class="b" id="aR" title="Cancel the change">Reset</button></div><button class="b" id="aE" title="Auto fix dull or washed-out pictures">✨ Auto Enhance</button><button class="b" id="aS" title="Make edges crisper">🔍 Sharpen</button>';$('tools').appendChild(d)})();
-function resetSl(){['ab','ac','as'].forEach(i=>{const e=$(i);if(e){e.value=0;$(i+'v').textContent=0}})}
-function adjPrev(){if(!ab){commitFloat();const l=AL(),t=tmp(W,H);t.getContext('2d').drawImage(l.cv,0,0);ab=t;abl=l}
- const b=1+$('ab').value/100,k=1+$('ac').value/100,s_=1+$('as').value/100,g=abl.ctx;
- g.save();g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.filter='brightness('+b+') contrast('+k+') saturate('+s_+')';g.drawImage(ab,0,0);g.restore()}
-function commitAdj(){if(ab){ab=null;abl=null;resetSl();save()}}
-function cancelAdj(){if(ab){const g=abl.ctx;g.save();g.globalAlpha=1;g.globalCompositeOperation='source-over';g.filter='none';g.clearRect(0,0,W,H);g.drawImage(ab,0,0);g.restore();ab=null;abl=null;resetSl();renderLayers()}}
-['ab','ac','as'].forEach(i=>$(i).oninput=e=>{const v=e.target.value;if(ab&&abl!==AL())commitAdj();e.target.value=v;$(i+'v').textContent=v;adjPrev()});
-$('aA').onclick=()=>{if(ab){commitAdj();toast('Adjustment applied')}else toast('Move a slider first')};$('aR').onclick=cancelAdj;
-$('aE').onclick=()=>{commitAdj();commitFloat();const l=AL(),g=l.ctx,d=g.getImageData(0,0,W,H),a=d.data,h=new Uint32Array(256);let n=0;
- for(let i=0;i<a.length;i+=4)if(a[i+3]>8){h[Math.round(.299*a[i]+.587*a[i+1]+.114*a[i+2])]++;n++}
- if(!n){toast('This layer is empty');return}
- let lo=0,hi=255,t=0;while(lo<255&&(t+=h[lo])<n*.005)lo++;t=0;while(hi>0&&(t+=h[hi])<n*.005)hi--;
- if(hi-lo>=20){const f=255/(hi-lo);for(let i=0;i<a.length;i+=4)for(let k=0;k<3;k++)a[i+k]=Math.max(0,Math.min(255,(a[i+k]-lo)*f));g.putImageData(d,0,0)}
- const c2=tmp(W,H);c2.getContext('2d').drawImage(l.cv,0,0);g.save();g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.filter='saturate(1.15) contrast(1.05)';g.drawImage(c2,0,0);g.restore();save();toast('Auto Enhance applied')};
-$('aS').onclick=()=>{commitAdj();commitFloat();const g=AL().ctx,d=g.getImageData(0,0,W,H),s2=d.data,r=new Uint8ClampedArray(s2);
- for(let y=1;y<H-1;y++)for(let X=1;X<W-1;X++){const p=(y*W+X)*4;if(!r[p+3])continue;for(let ch=0;ch<3;ch++)s2[p+ch]=5*r[p+ch]-r[p-4+ch]-r[p+4+ch]-r[p-W*4+ch]-r[p+W*4+ch]}
- g.putImageData(d,0,0);save();toast('Sharpened')};
 $('nw').onclick=()=>{if(confirm('Start a new blank canvas?'))init(W,H)};
 $('cl').onclick=()=>{commitFloat();if(AL().bg){x.fillStyle=$('c2').value;x.fillRect(0,0,W,H)}else x.clearRect(0,0,W,H);save()};
 $('un').onclick=undo;$('re').onclick=redo;$('zi').onclick=()=>{afit=false;zm(zoom*1.25)};$('zo').onclick=()=>{afit=false;zm(zoom/1.25)};$('zf').onclick=()=>{afit=true;fit()};$('gr').onchange=grid;
@@ -352,15 +280,13 @@ function rz(h,target,side,key,def,min,max){try{if(localStorage[key])target.style
   h.onpointermove=ev=>{target.style.width=Math.max(min,Math.min(max,w0+(ev.clientX-x0)*side))+'px'};
   h.onpointerup=h.onpointercancel=()=>{h.classList.remove('drag');h.onpointermove=null;try{localStorage[key]=target.style.width}catch(_){}}};
  h.ondblclick=()=>{target.style.width=def+'px';try{localStorage[key]=def+'px'}catch(_){}}}
-rz($('rz1'),$('tools'),1,'sp_tw3',142,100,300);rz($('rz2'),$('lay'),-1,'sp_lw2',270,170,Math.max(520,Math.round(innerWidth*.65)));
+rz($('rz1'),$('tools'),1,'sp_tw2',100,72,260);rz($('rz2'),$('lay'),-1,'sp_lw2',270,170,Math.max(520,Math.round(innerWidth*.65)));
 function panel(btn,p,rzh){btn.onclick=()=>{const on=p.classList.toggle('hide');rzh.classList.toggle('hide',on);btn.classList.toggle('on',!on)}}
 panel($('tt'),$('tools'),$('rz1'));panel($('tl'),$('lay'),$('rz2'));
 /* crop-to-layer slots (1-6), sheet layout, print */
 const items={},order=[1,2,3,4,5,6],PSZ={a4p:'A4 portrait',a4l:'A4 landscape',lp:'letter portrait',ll:'letter landscape',fit:'auto'};
 function clearPins(){quad=null;Object.values(items).forEach(i=>{i.rect=null;i.poly=null})}
 function hideMenu(){$('cm').classList.add('hide')}
-/* block the browser's own right-click menu on the canvas area and on our menu (our menu opens on pointerdown, so the contextmenu event lands on it) */
-document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#area,#cm'))e.preventDefault()},true);
 function showMenu(e){const m=$('cm');m.innerHTML='';const add=(t,fn)=>{const d=document.createElement('div');d.textContent=t;d.onclick=()=>{hideMenu();fn()};m.appendChild(d)};
  for(let n=1;n<=6;n++)add('➕ Add as Layer '+n+(items[n]?'  (replace)':''),()=>addSlot(n));
  m.appendChild(document.createElement('hr'));add('✔ Crop canvas to this area',doCrop);add('Copy',doCopy);add('Cancel',()=>{});
@@ -370,8 +296,8 @@ function addSlot(n){if(isFree()){addFree(n);return}if(!sel||sel.w<2||sel.h<2){to
  const x0=Math.max(0,Math.round(sel.x)),y0=Math.max(0,Math.round(sel.y)),x1=Math.min(W,Math.round(sel.x+sel.w)),y1=Math.min(H,Math.round(sel.y+sel.h));
  if(x1-x0<2||y1-y0<2){toast('Selection is outside the image');return}
  const t=tmp(x1-x0,y1-y0);t.getContext('2d').drawImage(composite(true),-x0,-y0);items[n]={cv:t,use:true,rect:{x:x0,y:y0,w:x1-x0,h:y1-y0}};sel=null;afterAdd(n,t)}
-function tab(n){$('lp').classList.toggle('hide',n!=1);$('shp').classList.toggle('hide',n!=2);$('idp').classList.toggle('hide',n!=3);$('php').classList.toggle('hide',n!=4);$('tb1').classList.toggle('on',n==1);$('tb2').classList.toggle('on',n==2);$('tb3').classList.toggle('on',n==3);$('tb4').classList.toggle('on',n==4);if(n==2)refreshSheet();if(n==3)refreshId();if(n==4)refreshPh()}
-$('tb1').onclick=()=>tab(1);$('tb2').onclick=()=>tab(2);$('tb3').onclick=()=>tab(3);$('tb4').onclick=()=>tab(4);
+function tab(n){$('lp').classList.toggle('hide',n!=1);$('shp').classList.toggle('hide',n!=2);$('tb1').classList.toggle('on',n==1);$('tb2').classList.toggle('on',n==2);if(n==2)refreshSheet()}
+$('tb1').onclick=()=>tab(1);$('tb2').onclick=()=>tab(2);
 function layoutSheet(P){const its=order.map(n=>({n,it:items[n]})).filter(e=>e.it&&e.it.use);if(!its.length)return null;
  const vert=$('sdir').value=='v',gap=+$('sgap').value,mar=+$('smar').value,fixed=$('ssz').value=='w',idm=$('ssz').value=='id',idf=$('sidf').value,wmm=Math.max(5,+$('swd').value||85.6),pgk=$('spg').value,center=$('sal').value=='c',border=$('sbd').checked;
  const PGS={a4p:[210,297],a4l:[297,210],lp:[215.9,279.4],ll:[279.4,215.9]},K=.26458,n=its.length;
@@ -482,99 +408,14 @@ $('crot').onclick=()=>{if(!quad)return;quad=[...quad.slice(2),...quad.slice(0,2)
 function clearWorkspace(){commitFloat();L_.forEach(l=>l.cv.remove());L_=[mkLayer('Background',true)];ai=0;sel=null;float=null;ln=1;clearPins();mount();relayout();save();blank=true;drawOv()}
 function afterAdd(n,t){const info=t.width+' × '+t.height;
  if($('cac').checked){clearWorkspace();toast('Layer '+n+' saved ('+info+'). Canvas cleared. Open or paste the next image')}
- else{drawOv();toast('Added as Layer '+n+' ('+info+')')}tab($('tb4').classList.contains('on')?4:$('tb3').classList.contains('on')?3:2)}
+ else{drawOv();toast('Added as Layer '+n+' ('+info+')')}tab(2)}
 /* ID printing: every picture becomes a 85.6 x 54 mm card */
 function idCanvas(src,mode){const R=85.6/54;let c=src;
  if(src.height>src.width){const t=tmp(src.height,src.width),g=t.getContext('2d');g.translate(0,src.width);g.rotate(-Math.PI/2);g.drawImage(src,0,0);c=t}
  const r=c.width/c.height;if(mode=='s'||(mode=='a'&&Math.abs(r/R-1)<=.12))return c;
  const cw=r>R?c.width:Math.round(c.height*R),ch=Math.round(cw/R),t=tmp(cw,ch),g=t.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cw,ch);
  const k=Math.min(cw/c.width,ch/c.height),w=c.width*k,h=c.height*k;g.imageSmoothingQuality='high';g.drawImage(c,(cw-w)/2,(ch-h)/2,w,h);return t}
-$('sid').onclick=()=>{const used=order.filter(n=>items[n]&&items[n].use);if(!used.length){toast('Add the front and back as Layer 1 and Layer 2 first');return}
- $('idfs').value=used[0];if(used.length>1){$('idbs').value=used[1];$('idt').value='a'}else $('idt').value='p';
- refreshId();const r=idSheet(300/25.4);if(!idReady(r))return;toast(used.length>1?'Front at the top, back at the bottom (change the gaps in the ID / Photo tab)':'Single card printed at the top');printCanvas(r.cv,PSZ[r.pg])};
-/* ID / photo tab: Aadhaar + PAN print layout, photo frame */
-function landsc(src){if(src.height<=src.width)return src;const t=tmp(src.height,src.width),g=t.getContext('2d');g.translate(0,src.width);g.rotate(-Math.PI/2);g.drawImage(src,0,0);return t}
-function drawCard(g,src,x,y,w,h,m){const sw=src.width,sh=src.height;
- if(m=='s'){g.drawImage(src,x,y,w,h)}
- else if(m=='k'){g.fillStyle='#fff';g.fillRect(x,y,w,h);const k=Math.min(w/sw,h/sh);g.drawImage(src,x+(w-sw*k)/2,y+(h-sh*k)/2,sw*k,sh*k)}
- else{const k=Math.max(w/sw,h/sh),cw=w/k,ch=h/k;g.drawImage(src,(sw-cw)/2,(sh-ch)/2,cw,ch,x,y,w,h)}}
-function idSheet(P){const pan=$('idt').value=='p',PGS={a4p:[210,297],lp:[215.9,279.4]},pg=$('idpg').value,[PW,PH]=PGS[pg],
- w=Math.max(10,+$('idw').value||86),h=Math.max(10,+$('idh').value||54),top=+$('idft').value,bot=+$('idfb').value,m=$('idm').value,x0=$('idal').value=='l'?10:(PW-w)/2,
- ppm=typeof P=='function'?P(PW):P,cv=tmp(Math.round(PW*ppm),Math.round(PH*ppm)),g=cv.getContext('2d');
- g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.imageSmoothingQuality='high';
- const cards=[{n:'Front',it:items[+$('idfs').value],y:top}];if(!pan)cards.push({n:'Back',it:items[+$('idbs').value],y:PH-bot-h});
- let warn='';
- cards.forEach(c=>{if(!c.it){warn+='⚠ '+c.n+' is empty. Add it as a Layer first. ';return}
-  const X=x0*ppm,Y=c.y*ppm,Wd=w*ppm,Hd=h*ppm;drawCard(g,landsc(c.it.cv),X,Y,Wd,Hd,m);
-  if($('idbd').checked){const lw=Math.max(1,(+$('idbw').value||.3)*ppm);g.strokeStyle=$('fc').value;g.lineWidth=lw;g.strokeRect(X+lw/2,Y+lw/2,Wd-lw,Hd-lw)}
-  c.box=[Math.round(X),Math.round(Y),Math.round(Wd),Math.round(Hd)];
-  if(c.y<0||c.y+h>PH+.01)warn+='⚠ '+c.n+' goes outside the page. '});
- if(!pan&&top+h>PH-bot-h+.01)warn+='⚠ Front and back overlap. Reduce the top or bottom gap. ';
- if(x0+w>PW+.01)warn+='⚠ Card is wider than the page. ';
- return{cv,cards,warn,pg}}
-function refreshId(){$('fc2').value=$('fc').value;const pan=$('idt').value=='p';$('idbs').disabled=$('idfb').disabled=pan;
- $('idftv').textContent=$('idft').value+' mm';$('idfbv').textContent=$('idfb').value+' mm';$('fwv').textContent=$('fw').value+' px';
- const r=idSheet(pw=>300/pw),pv=$('idpv');pv.width=r.cv.width;pv.height=r.cv.height;const g=pv.getContext('2d');g.drawImage(r.cv,0,0);g.strokeStyle='#94a3b8';g.strokeRect(.5,.5,pv.width-1,pv.height-1);$('idwarn').textContent=r.warn;refreshPh()}
-['idt','idfs','idbs','idw','idh','idft','idfb','idm','idal','idpg','idbd','idbw','fc','fw'].forEach(id=>$(id).oninput=refreshId);
-function idReady(r){if(!r.cards.some(c=>c.box)){toast('Add the card as Layer 1 (front) first');return false}return true}
-$('idpr').onclick=()=>{const r=idSheet(300/25.4);if(idReady(r))printCanvas(r.cv,PSZ[r.pg])};
-$('idsv').onclick=()=>{const r=idSheet(300/25.4);if(!idReady(r))return;r.cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=($('idt').value=='p'?'pan-card':'aadhaar-card')+'-print.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png')};
-$('idoc').onclick=()=>{commitAdj();commitFloat();const r=idSheet(150/25.4);if(!idReady(r))return;
- L_.forEach(l=>l.cv.remove());W=r.cv.width;H=r.cv.height;o.width=W;o.height=H;L_=[mkLayer('Background',true)];
- r.cards.forEach(c=>{if(!c.box)return;const l=mkLayer(c.n),[bx,by,bw,bh]=c.box;l.ctx.drawImage(r.cv,bx,by,bw,bh,bx,by,bw,bh);L_.push(l)});
- ai=L_.length-1;sel=null;float=null;clearPins();mount();$('cw').value=W;$('ch').value=H;$('cdp').value='150';$('cpz').value=r.pg;afit=true;fit();save();setTool('move');tab(1);toast('Opened on canvas. Nudge each side with Move, Ctrl+Z to go back')};
-$('fb').onclick=()=>{commitAdj();commitFloat();const t=+$('fw').value,col=$('fc').value;
- if($('fm2').value=='o'){const old=L_.slice();old.forEach(l=>l.cv.remove());W+=2*t;H+=2*t;o.width=W;o.height=H;
-  L_=old.map((l,i)=>{const n=mkLayer(l.name,false);n.vis=l.vis;n.op=l.op;n.bg=l.bg;const g=n.ctx;
-   if(i==0){g.fillStyle=col;g.fillRect(0,0,W,t);g.fillRect(0,H-t,W,t);g.fillRect(0,t,t,H-2*t);g.fillRect(W-t,t,t,H-2*t)}
-   g.drawImage(l.cv,t,t);return n});
-  ai=Math.min(ai,L_.length-1);sel=null;float=null;clearPins();mount();relayout();$('cw').value=W;$('ch').value=H;save();toast('Frame added outside the photo')}
- else{const l=mkLayer('Frame'),g=l.ctx;g.fillStyle=col;g.fillRect(0,0,W,t);g.fillRect(0,H-t,W,t);g.fillRect(0,t,t,H-2*t);g.fillRect(W-t,t,t,H-2*t);L_.push(l);ai=L_.length-1;mount();save();toast('Frame added on its own layer')}};
-$('fc2').oninput=()=>{$('fc').value=$('fc2').value;refreshId()};
-/* passport photo print + background tools */
-PSZ.p46='4in 6in';
-function phDims(){const v=$('pps').value;if(v=='c')return[Math.max(10,+$('ppw').value||35),Math.max(10,+$('pph').value||45)];return v.split('x').map(Number)}
-function photoSheet(P){const[w,h]=phDims(),n=Math.max(1,Math.min(60,+$('ppn').value||5)),gap=Math.max(0,+$('ppg').value||0),mar=Math.max(0,+$('ppmg').value||0),fpx=Math.max(0,+$('ppf').value||0),
- PGS={a4p:[210,297],lp:[215.9,279.4],p46:[101.6,152.4]},pg=$('ppp').value,[PW,PH]=PGS[pg],pp=typeof P=='function'?P(PW):P,
- cols=Math.max(1,Math.floor((PW-2*mar+gap)/(w+gap))),rows=Math.max(1,Math.floor((PH-2*mar+gap)/(h+gap))),cap=cols*rows,cnt=Math.min(n,cap),
- cv=tmp(Math.round(PW*pp),Math.round(PH*pp)),g=cv.getContext('2d'),it=items[+$('ppl').value];
- g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);
- if(!it)return{cv,pg,ok:false,warn:'⚠ Add the photo as Layer '+$('ppl').value+' first (Crop → right-click → Add as Layer).'};
- const pw=Math.max(1,Math.round(w*pp)),ph=Math.max(1,Math.round(h*pp)),t=tmp(pw,ph),tg=t.getContext('2d');tg.imageSmoothingQuality='high';drawCard(tg,it.cv,0,0,pw,ph,$('ppfit').value);
- if(fpx>0){const lw=Math.max(1,fpx*pp/(300/25.4));tg.strokeStyle=$('fc').value;tg.lineWidth=lw;tg.strokeRect(lw/2,lw/2,pw-lw,ph-lw)}
- const uc=Math.min(cols,cnt),ur=Math.ceil(cnt/cols),bw=uc*w+(uc-1)*gap,bh=ur*h+(ur-1)*gap,a=$('ppa').value,x0=a=='s'?mar:(PW-bw)/2,y0=a=='c'?(PH-bh)/2:mar;
- g.imageSmoothingQuality='high';for(let i=0;i<cnt;i++)g.drawImage(t,Math.round((x0+(i%cols)*(w+gap))*pp),Math.round((y0+Math.floor(i/cols)*(h+gap))*pp));
- let warn='';if(n>cap)warn='⚠ Only '+cap+' photos fit on this page ('+cols+' × '+rows+'). Printing '+cap+'.';
- if(w>PW-2*mar+.01||h>PH-2*mar+.01)warn+=' ⚠ Photo is larger than the page.';
- return{cv,pg,ok:true,warn}}
-function refreshPh(){const c=$('pps').value=='c';$('ppw').disabled=$('pph').disabled=!c;if(!c){const d=phDims();$('ppw').value=d[0];$('pph').value=d[1]}
- const r=photoSheet(pw=>300/pw),pv=$('ppv');pv.width=r.cv.width;pv.height=r.cv.height;const g=pv.getContext('2d');g.drawImage(r.cv,0,0);g.strokeStyle='#94a3b8';g.strokeRect(.5,.5,pv.width-1,pv.height-1);$('ppwarn').textContent=r.warn||''}
-['pps','ppw','pph','ppl','ppn','ppf','ppfit','ppp','ppg','ppmg','ppa'].forEach(id=>$(id).oninput=refreshPh);
-document.querySelectorAll('#php [data-n]').forEach(b=>b.onclick=()=>{$('ppn').value=b.dataset.n;refreshPh()});
-$('ppr').onclick=()=>{const r=photoSheet(300/25.4);if(r.ok)printCanvas(r.cv,PSZ[r.pg]);else toast(r.warn)};
-$('pps2').onclick=()=>{const r=photoSheet(300/25.4);if(!r.ok){toast(r.warn);return}r.cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='passport-photos.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png')};
-$('pcrop').onclick=()=>{commitAdj();commitFloat();const[w,h]=phDims();ratio=w/h;freeMode=false;$('cmode').value='r';
- const cs=$('crt');let op=[...cs.options].find(q=>Math.abs(+q.value-ratio)<.002);if(!op){op=new Option('Photo '+w+'×'+h,ratio.toFixed(4));cs.add(op)}cs.value=op.value;
- setTool('crop');const b=autoBounds(),cw=Math.min(b.w,b.h*ratio),ch=cw/ratio;sel={x:b.x+(b.w-cw)/2,y:b.y+(b.h-ch)/2,w:cw,h:ch};updateModeUI();drawOv();
- toast('Frame locked to '+w+' × '+h+' mm. Drag it, then right-click → Add as Layer '+$('ppl').value)};
-document.querySelectorAll('#php .sw').forEach(i=>i.onclick=()=>$('bgc').value=i.dataset.c);
-let bgMod=null;
-async function aiBg(){commitAdj();commitFloat();const l=AL(),b=$('bga');b.disabled=true;
- try{toast('Loading AI model. First time needs internet (about 40–80 MB)…');
-  if(!bgMod){try{bgMod=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.6.0/+esm')}catch(e){bgMod=await import('https://esm.sh/@imgly/background-removal@1.6.0')}}
-  const fn=bgMod.removeBackground||bgMod.default,blob=await new Promise(r=>l.cv.toBlob(r,'image/png'));let last=0;
-  const out=await fn(blob,{output:{format:'image/png'},progress:(k,c,t)=>{const n=Date.now();if(t&&n-last>700){last=n;toast('AI '+(String(k).includes('fetch')?'downloading ':'working ')+Math.round(c*100/t)+'%')}}});
-  const bmp=await createImageBitmap(out),g=l.ctx;g.save();g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.drawImage(bmp,0,0,W,H);g.restore();save();toast('Background removed. Pick a BG colour and press Apply')}
- catch(e){console.error(e);toast('AI remover could not run (it needs internet). Try Quick remove')}
- b.disabled=false}
-$('bga').onclick=aiBg;
-$('bgq').onclick=()=>{commitAdj();commitFloat();const g=AL().ctx,d=g.getImageData(0,0,W,H),a=d.data,tol=+$('bgt').value*3;let r0=0,g0=0,b0=0,c=0;
- const sm=(X,Y)=>{const i=(Y*W+X)*4;r0+=a[i];g0+=a[i+1];b0+=a[i+2];c++};
- for(let X=0;X<W;X+=Math.max(1,W>>6)){sm(X,0);sm(X,H-1)}for(let Y=0;Y<H;Y+=Math.max(1,H>>6)){sm(0,Y);sm(W-1,Y)}r0/=c;g0/=c;b0/=c;
- const seen=new Uint8Array(W*H),st=[];for(let X=0;X<W;X++){st.push(X,(H-1)*W+X)}for(let Y=0;Y<H;Y++){st.push(Y*W,Y*W+W-1)}let n=0;
- while(st.length){const p=st.pop();if(seen[p])continue;seen[p]=1;const i=p*4;if(Math.abs(a[i]-r0)+Math.abs(a[i+1]-g0)+Math.abs(a[i+2]-b0)>tol)continue;a[i+3]=0;n++;const X=p%W;if(X>0)st.push(p-1);if(X<W-1)st.push(p+1);if(p>=W)st.push(p-W);if(p<W*H-W)st.push(p+W)}
- if(!n){toast('Nothing to remove. Try a higher number');return}g.putImageData(d,0,0);save();toast('Plain background removed. Pick a BG colour and press Apply')};
-$('bgap').onclick=()=>{commitAdj();commitFloat();const col=$('bgc').value,base=L_[0],g=base.ctx;g.save();g.globalAlpha=1;g.fillStyle=col;
- if(ai>0){g.globalCompositeOperation='source-over';g.fillRect(0,0,W,H)}else{g.globalCompositeOperation='destination-over';g.fillRect(0,0,W,H)}g.restore();save();toast(ai>0?'Background layer set to '+col:'BG colour applied behind the photo')};
+$('sid').onclick=()=>{if(!order.some(n=>items[n]&&items[n].use)){toast('Add the front and back as Layer 1 and Layer 2 first');return}
+ $('ssz').value='id';$('spg').value='a4p';$('sdir').value='v';$('sgap').value=10;$('smar').value=10;$('sal').value='c';$('sbd').checked=true;refreshSheet();toast('Both sides set to 85.6 × 54 mm on A4');$('spr').onclick()};
 init(1000,600);setTool('pencil');
 </script></body></html>
