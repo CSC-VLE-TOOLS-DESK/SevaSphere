@@ -20,7 +20,6 @@
     { id: 'calc', name: 'Calculators', icon: 'fa-calculator' },
     { id: 'exam', name: 'Exam & Education', icon: 'fa-graduation-cap' },
     { id: 'studio', name: 'Scanner, Album & Wedding Studio', icon: 'fa-camera-retro' },
-    { id: 'citizen', name: 'Citizen Services', icon: 'fa-handshake-angle' },
     { id: 'promo', name: 'Promo Makers', icon: 'fa-bullhorn' },
     { id: 'util', name: 'Quick Utilities', icon: 'fa-bolt' },
     { id: 'kids', name: 'Kids Corner', icon: 'fa-child-reaching' }
@@ -48,85 +47,9 @@
     ['tools_whatsapp_image_print', 'WhatsApp Image Print', 'Enhance and print many images on A4 pages in a grid.', 'photo', 'fa-print'],
     // ID cards and print
     ['tools_admit_card_holder', 'Admit Card Holder', 'Printable admit card holder layouts.', 'id', 'fa-ticket'],
-    // Citizen Services (v4.19)
-    ['service_register', 'Service Register', 'Token, status and collection register for customers. Export to CSV.', 'citizen', 'fa-clipboard-list'],
-    ['service_rates', 'Service Rate Card', 'Set govt. fee and your service charge for all 72 services in one table.', 'citizen', 'fa-indian-rupee-sign'],
-    ['service_aadhaar_address_update', 'Aadhaar Address Update', 'Checklist, fee total, WhatsApp message and slip for Aadhaar Address Update.', 'citizen', 'fa-fingerprint'],
-    ['service_aadhaar_npci_link', 'Aadhaar NPCI Link', 'Checklist, fee total, WhatsApp message and slip for Aadhaar NPCI Link.', 'citizen', 'fa-fingerprint'],
-    ['service_aadhaar_pan_link', 'Aadhaar-PAN Link', 'Checklist, fee total, WhatsApp message and slip for Aadhaar-PAN Link.', 'citizen', 'fa-fingerprint'],
-    ['service_aadhaar_pvc_card', 'Aadhaar PVC Card', 'Checklist, fee total, WhatsApp message and slip for Aadhaar PVC Card.', 'citizen', 'fa-fingerprint'],
-    ['service_aadhaar_deactivation', 'Aadhaar Deactivation', 'Checklist, fee total, WhatsApp message and slip for Aadhaar Deactivation.', 'citizen', 'fa-fingerprint'],
-    ['service_voter_aadhaar_link', 'Voter Aadhaar Link', 'Checklist, fee total, WhatsApp message and slip for Voter Aadhaar Link.', 'citizen', 'fa-fingerprint'],
-    ['service_dl_aadhaar_link', 'DL Aadhaar Link', 'Checklist, fee total, WhatsApp message and slip for DL Aadhaar Link.', 'citizen', 'fa-fingerprint'],
-    ['service_rc_aadhaar_link', 'RC Aadhaar Link', 'Checklist, fee total, WhatsApp message and slip for RC Aadhaar Link.', 'citizen', 'fa-fingerprint'],
-    ['service_fastag_kyv', 'FASTag KYV', 'Checklist, fee total, WhatsApp message and slip for FASTag KYV.', 'citizen', 'fa-fingerprint'],
-    ['service_learners_license', 'Learners License', 'Checklist, fee total, WhatsApp message and slip for Learners License.', 'citizen', 'fa-car'],
-    ['service_permanent_dl', 'Permanent DL', 'Checklist, fee total, WhatsApp message and slip for Permanent DL.', 'citizen', 'fa-car'],
-    ['service_duplicate_driving_license', 'Duplicate Driving License', 'Checklist, fee total, WhatsApp message and slip for Duplicate Driving License.', 'citizen', 'fa-car'],
-    ['service_dl_address_change', 'DL Address Change', 'Checklist, fee total, WhatsApp message and slip for DL Address Change.', 'citizen', 'fa-car'],
-    ['service_international_driving_license_permit_idp', 'International Driving License Permit (IDP)', 'Checklist, fee total, WhatsApp message and slip for International Driving License Permit (IDP).', 'citizen', 'fa-car'],
-    ['service_hsrp', 'HSRP', 'Checklist, fee total, WhatsApp message and slip for HSRP.', 'citizen', 'fa-car'],
-    ['service_vehicle_challan_payment', 'Vehicle Challan Payment', 'Checklist, fee total, WhatsApp message and slip for Vehicle Challan Payment.', 'citizen', 'fa-car'],
-    ['service_vehicle_tax', 'Vehicle Tax', 'Checklist, fee total, WhatsApp message and slip for Vehicle Tax.', 'citizen', 'fa-car'],
-    ['service_color_code_sticker', 'Color Code Sticker', 'Checklist, fee total, WhatsApp message and slip for Color Code Sticker.', 'citizen', 'fa-car'],
-    ['service_puc_download_pollution', 'PUC Download (Pollution)', 'Checklist, fee total, WhatsApp message and slip for PUC Download (Pollution).', 'citizen', 'fa-car'],
-    ['service_caste_certificate_haryana', 'Caste Certificate - Haryana', 'Checklist, fee total, WhatsApp message and slip for Caste Certificate - Haryana.', 'citizen', 'fa-certificate'],
-    ['service_caste_certificate_maharashtra', 'Caste Certificate - Maharashtra', 'Checklist, fee total, WhatsApp message and slip for Caste Certificate - Maharashtra.', 'citizen', 'fa-certificate'],
-    ['service_karnataka_caste', 'Karnataka Caste', 'Checklist, fee total, WhatsApp message and slip for Karnataka Caste.', 'citizen', 'fa-certificate'],
-    ['service_income_certificate_haryana', 'Income Certificate - Haryana', 'Checklist, fee total, WhatsApp message and slip for Income Certificate - Haryana.', 'citizen', 'fa-certificate'],
-    ['service_income_certificate_maharashtra', 'Income Certificate - Maharashtra', 'Checklist, fee total, WhatsApp message and slip for Income Certificate - Maharashtra.', 'citizen', 'fa-certificate'],
-    ['service_karnataka_income', 'Karnataka Income', 'Checklist, fee total, WhatsApp message and slip for Karnataka Income.', 'citizen', 'fa-certificate'],
-    ['service_domicile_certificate_maharashtra', 'Domicile Certificate - Maharashtra', 'Checklist, fee total, WhatsApp message and slip for Domicile Certificate - Maharashtra.', 'citizen', 'fa-certificate'],
-    ['service_pcc', 'PCC', 'Checklist, fee total, WhatsApp message and slip for PCC.', 'citizen', 'fa-certificate'],
-    ['service_police_clearance_certificate', 'Police Clearance Certificate', 'Checklist, fee total, WhatsApp message and slip for Police Clearance Certificate.', 'citizen', 'fa-certificate'],
-    ['service_background_verification', 'Background Verification', 'Checklist, fee total, WhatsApp message and slip for Background Verification.', 'citizen', 'fa-certificate'],
-    ['service_senior_citizen_card_andhra_pradesh', 'Senior Citizen Card - Andhra Pradesh', 'Checklist, fee total, WhatsApp message and slip for Senior Citizen Card - Andhra Pradesh.', 'citizen', 'fa-certificate'],
-    ['service_senior_citizen_card_assam', 'Senior Citizen Card - Assam', 'Checklist, fee total, WhatsApp message and slip for Senior Citizen Card - Assam.', 'citizen', 'fa-certificate'],
-    ['service_senior_citizen_card_karnataka', 'Senior Citizen Card - Karnataka', 'Checklist, fee total, WhatsApp message and slip for Senior Citizen Card - Karnataka.', 'citizen', 'fa-certificate'],
-    ['service_senior_citizen_card_maharashtra', 'Senior Citizen Card - Maharashtra', 'Checklist, fee total, WhatsApp message and slip for Senior Citizen Card - Maharashtra.', 'citizen', 'fa-certificate'],
-    ['service_7_12_extract_8a_digital_property_card', '7/12 Extract, 8A & Digital Property Card', 'Checklist, fee total, WhatsApp message and slip for 7/12 Extract, 8A & Digital Property Card.', 'citizen', 'fa-certificate'],
-    ['service_abha_service', 'ABHA Service', 'Checklist, fee total, WhatsApp message and slip for ABHA Service.', 'citizen', 'fa-hand-holding-heart'],
-    ['service_apaar_id', 'Apaar ID', 'Checklist, fee total, WhatsApp message and slip for Apaar ID.', 'citizen', 'fa-hand-holding-heart'],
-    ['service_atal_pension_yojana', 'Atal Pension Yojana', 'Checklist, fee total, WhatsApp message and slip for Atal Pension Yojana.', 'citizen', 'fa-hand-holding-heart'],
-    ['service_ayushman_service', 'Ayushman Service', 'Checklist, fee total, WhatsApp message and slip for Ayushman Service.', 'citizen', 'fa-hand-holding-heart'],
-    ['service_e_shram_card', 'e-Shram Card', 'Checklist, fee total, WhatsApp message and slip for e-Shram Card.', 'citizen', 'fa-hand-holding-heart'],
-    ['service_farmer_id_creation', 'Farmer ID Creation', 'Checklist, fee total, WhatsApp message and slip for Farmer ID Creation.', 'citizen', 'fa-hand-holding-heart'],
-    ['service_pm_internship_registration', 'PM Internship Registration', 'Checklist, fee total, WhatsApp message and slip for PM Internship Registration.', 'citizen', 'fa-hand-holding-heart'],
-    ['service_pm_kisan_samman_nidhi', 'PM Kisan Samman Nidhi', 'Checklist, fee total, WhatsApp message and slip for PM Kisan Samman Nidhi.', 'citizen', 'fa-hand-holding-heart'],
-    ['service_pm_kisan_ekyc_mobile_update', 'PM-Kisan eKYC & Mobile Update', 'Checklist, fee total, WhatsApp message and slip for PM-Kisan eKYC & Mobile Update.', 'citizen', 'fa-hand-holding-heart'],
-    ['service_pmjjby', 'PMJJBY', 'Checklist, fee total, WhatsApp message and slip for PMJJBY.', 'citizen', 'fa-hand-holding-heart'],
-    ['service_pmsby', 'PMSBY', 'Checklist, fee total, WhatsApp message and slip for PMSBY.', 'citizen', 'fa-hand-holding-heart'],
-    ['service_udid_service', 'UDID Service', 'Checklist, fee total, WhatsApp message and slip for UDID Service.', 'citizen', 'fa-hand-holding-heart'],
-    ['service_lpg_kyc_pmuy', 'LPG KYC / PMUY', 'Checklist, fee total, WhatsApp message and slip for LPG KYC / PMUY.', 'citizen', 'fa-hand-holding-heart'],
-    ['service_maha_dbt_scholarship', 'MAHA DBT Scholarship', 'Checklist, fee total, WhatsApp message and slip for MAHA DBT Scholarship.', 'citizen', 'fa-hand-holding-heart'],
-    ['service_samagra_e_kyc', 'SAMAGRA e-KYC', 'Checklist, fee total, WhatsApp message and slip for SAMAGRA e-KYC.', 'citizen', 'fa-hand-holding-heart'],
-    ['service_epfo_nomination', 'EPFO Nomination', 'Checklist, fee total, WhatsApp message and slip for EPFO Nomination.', 'citizen', 'fa-hand-holding-heart'],
-    ['service_new_passport', 'New Passport', 'Checklist, fee total, WhatsApp message and slip for New Passport.', 'citizen', 'fa-passport'],
-    ['service_passport_renewal', 'Passport Renewal', 'Checklist, fee total, WhatsApp message and slip for Passport Renewal.', 'citizen', 'fa-passport'],
-    ['service_new_voter_card', 'New Voter Card', 'Checklist, fee total, WhatsApp message and slip for New Voter Card.', 'citizen', 'fa-passport'],
-    ['service_voter_card_correction', 'Voter Card Correction', 'Checklist, fee total, WhatsApp message and slip for Voter Card Correction.', 'citizen', 'fa-passport'],
-    ['service_fssai_food_license_renewal', 'FSSAI Food License Renewal', 'Checklist, fee total, WhatsApp message and slip for FSSAI Food License Renewal.', 'citizen', 'fa-briefcase'],
-    ['service_fssai_new_food_license', 'FSSAI New Food License', 'Checklist, fee total, WhatsApp message and slip for FSSAI New Food License.', 'citizen', 'fa-briefcase'],
-    ['service_gstin_verification', 'GSTIN Verification', 'Checklist, fee total, WhatsApp message and slip for GSTIN Verification.', 'citizen', 'fa-briefcase'],
-    ['service_gst_registration', 'GST Registration', 'Checklist, fee total, WhatsApp message and slip for GST Registration.', 'citizen', 'fa-briefcase'],
-    ['service_udyam_registration', 'Udyam Registration', 'Checklist, fee total, WhatsApp message and slip for Udyam Registration.', 'citizen', 'fa-briefcase'],
-    ['service_fti_ttp_registration', 'FTI-TTP Registration', 'Checklist, fee total, WhatsApp message and slip for FTI-TTP Registration.', 'citizen', 'fa-briefcase'],
-    ['service_llp_registration', 'LLP Registration', 'Checklist, fee total, WhatsApp message and slip for LLP Registration.', 'citizen', 'fa-briefcase'],
-    ['service_dsc_registration', 'DSC Registration', 'Checklist, fee total, WhatsApp message and slip for DSC Registration.', 'citizen', 'fa-briefcase'],
-    ['service_opc_registration', 'OPC Registration', 'Checklist, fee total, WhatsApp message and slip for OPC Registration.', 'citizen', 'fa-briefcase'],
-    ['service_shopact', 'SHOPACT', 'Checklist, fee total, WhatsApp message and slip for SHOPACT.', 'citizen', 'fa-briefcase'],
-    ['service_affidavit_creation', 'Affidavit Creation', 'Checklist, fee total, WhatsApp message and slip for Affidavit Creation.', 'citizen', 'fa-scale-balanced'],
-    ['service_rental_agreement_commercial_residential', 'Rental Agreement (Commercial/Residential)', 'Checklist, fee total, WhatsApp message and slip for Rental Agreement (Commercial/Residential).', 'citizen', 'fa-scale-balanced'],
-    ['service_will', 'Will', 'Checklist, fee total, WhatsApp message and slip for Will.', 'citizen', 'fa-scale-balanced'],
-    ['service_noc', 'NOC', 'Checklist, fee total, WhatsApp message and slip for NOC.', 'citizen', 'fa-scale-balanced'],
-    ['service_power_of_attorney', 'Power of Attorney', 'Checklist, fee total, WhatsApp message and slip for Power of Attorney.', 'citizen', 'fa-scale-balanced'],
-    ['service_ckyc', 'CKYC', 'Checklist, fee total, WhatsApp message and slip for CKYC.', 'citizen', 'fa-scale-balanced'],
-    ['service_name_change_gazette', 'Name Change Gazette', 'Checklist, fee total, WhatsApp message and slip for Name Change Gazette.', 'citizen', 'fa-scale-balanced'],
-    ['service_mobile_phone_lost_complaint', 'Mobile Phone Lost Complaint', 'Checklist, fee total, WhatsApp message and slip for Mobile Phone Lost Complaint.', 'citizen', 'fa-scale-balanced'],
     // PDF
     ['tools_jpg_to_pdf', 'JPG to PDF', 'Turn JPG and PNG images into one PDF.', 'pdf', 'fa-file-image'],
     ['tools_pdf_merger', 'PDF Merger', 'Join several PDF files into one.', 'pdf', 'fa-object-ungroup'],
-    ['tools_pdf_to_jpg', 'PDF to JPG', 'Convert PDF pages to JPG images or extract all pictures from a PDF.', 'pdf', 'fa-file-image'],
     ['tools_pdf_splitter', 'PDF Splitter', 'Split a PDF into pages or page ranges.', 'pdf', 'fa-scissors'],
     ['tools_pdf_watermark', 'PDF Watermark', 'Add a text watermark to every page of a PDF.', 'pdf', 'fa-droplet'],
     ['tools_pdf_compressor', 'PDF Compressor', 'Reduce PDF size to 100 KB, 200 KB, 500 KB or 1 MB for form upload.', 'pdf', 'fa-file-zipper'],
@@ -166,7 +89,7 @@
     // Exam
     ['tools_typing_test', 'Typing Test & Lessons', 'Learn typing with a keyboard guide, finger colours and lessons, then test your speed. English and Hindi (Inscript).', 'exam', 'fa-keyboard'],
     // Kids
-    ['kids-corner', 'Kids Corner', 'Picture games and lessons for KG to Class 5 in English and Hindi: letters, numbers, tables, stories and quizzes. Opens the Kids Corner website.', 'kids', 'fa-child-reaching'],
+    ['kids-corner', 'Kids Corner', 'Twenty-three picture games in English and Hindi for KG, UKG and Class 1: ABC, Hindi alphabet, numbers, counting, subtraction, spelling, balloon pop, train, memory match, opposites, days, shapes and colours.', 'kids', 'fa-child-reaching'],
     // Utilities
     ['tools_qr_code_generator', 'QR Code Generator', 'QR codes for text, links, UPI and WhatsApp.', 'util', 'fa-qrcode'],
     ['tools_promo_maker', 'Promo Maker', 'Poster and message maker for WhatsApp, Facebook, Instagram, X and Telegram with picture, points and a link button.', 'util', 'fa-bullhorn'],
@@ -218,7 +141,7 @@
     ['tools_website_planner', 'Website Planner', 'Lay out your website pages on a canvas with text, images and buttons, then download a ready index.html.', 'webgen', 'fa-diagram-project'],
     ['tools_website_studio', 'Free Website Studio', 'Design a multi-page website on a canvas with 3D buttons, sliders and images. Preview on computer, tablet and phone, then download as ZIP.', 'webgen', 'fa-laptop-code'],
     ['tools_screen_recorder', 'Screen Recorder', 'Record a tab, window or the whole screen in your browser, then play, edit and download the video. No API key needed.', 'util', 'fa-video'],
-    ['tools_paint', 'Paint', 'Draw and edit pictures: brush, shapes, text, fill, crop with 8 pins, layers, filters, save as PNG or JPG and print.', 'edit', 'fa-paintbrush'],
+    ['tools_paint', 'Paint', 'Draw and edit pictures: brush, shapes, text, crop, layers, brightness and contrast, AI background remover, passport photo and Aadhaar / PAN print, save as PNG or JPG.', 'edit', 'fa-paintbrush'],
     ['tools_smart_board', 'Smart Board', 'Digital whiteboard for teaching and meetings: pen, shapes, text, sticky notes, pictures fitted with 4 pins, pages, recording and PDF save.', 'exam', 'fa-chalkboard-user'],
     ['tools_word_counter', 'Word Counter', 'Count words, characters, sentences and paragraphs, with reading time. Hindi and English.', 'docs', 'fa-arrow-down-1-9'],
     ['tools_text_case_converter', 'Text Case Converter', 'Change text to UPPERCASE, lowercase, Title Case or Sentence case. Also removes extra spaces.', 'docs', 'fa-font'],
@@ -269,7 +192,7 @@
      ===================================================================== */
   var SITE = {
     name: 'SevaSphere',
-    url: 'https://csc-vle-tools-desk.github.io/SevaSphere/',
+    url: 'https://csc-vle-tools-desk.github.io/SewaSphere/',
     tagline: 'Free online tools for CSC & VLE centres',
     location: 'Rohtak, Haryana, India',
     hours: 'Mon - Sat, 9:00 AM - 7:00 PM',
@@ -285,7 +208,7 @@
       youtube: '',        // https://youtube.com/@yourchannel
       x: '',              // https://x.com/yourid
       linkedin: '',       // https://linkedin.com/in/yourid
-      github: 'https://github.com/CSC-VLE-TOOLS-DESK/SevaSphere',
+      github: 'https://github.com/CSC-VLE-TOOLS-DESK/SewaSphere',
       claude: 'https://claude.ai'   // Claude (Anthropic)
     }
   };
@@ -463,7 +386,7 @@
         (here === 'index.html' ? '' : '<span class="hdr-nav"><a class="hn" href="index.html" title="Go to the main home page"><b aria-hidden="true">&#127968;</b><span>Home</span></a><button class="hn" type="button" onclick="CSC.goBack()" title="Go back to the previous page"><b aria-hidden="true">&larr;</b><span>Back</span></button></span>') +
         '<button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>' +
         '<nav id="main-nav" aria-label="Main"><a href="index.html"' + cur('index.html') + '>Home</a>' +
-        '<a href="index.html#tools">Tools</a><a class="nav-daily" href="index.html#daily-use"><i class="fa-solid fa-star" aria-hidden="true"></i> Daily Use App</a><a href="prompt-studio.html"' + cur('prompt-studio.html') + '><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Prompt Studio</a><a class="nav-kids" href="https://csc-vle-tools-desk.github.io/Kids-Corner/"' + cur('kids-corner.html') + '><i class="fa-solid fa-child-reaching" aria-hidden="true"></i> Kids Corner</a><a href="web-search.html"' + cur('web-search.html') + '><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Web Search</a><a href="index.html#links">Portal Links</a>' +
+        '<a href="index.html#tools">Tools</a><a class="nav-daily" href="index.html#daily-use"><i class="fa-solid fa-star" aria-hidden="true"></i> Daily Use App</a><a href="prompt-studio.html"' + cur('prompt-studio.html') + '><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Prompt Studio</a><a class="nav-kids" href="kids-corner.html"' + cur('kids-corner.html') + '><i class="fa-solid fa-child-reaching" aria-hidden="true"></i> Kids Corner</a><a href="web-search.html"' + cur('web-search.html') + '><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Web Search</a><a href="index.html#links">Portal Links</a>' +
         '<a href="feedback.html"' + cur('feedback.html') + '>Feedback</a><a href="contact.html"' + cur('contact.html') + '>Contact</a></nav></div>';
       themePicker(h);
       var tg = h.querySelector('.nav-toggle'), nv = h.querySelector('nav');
@@ -477,7 +400,7 @@
         '<div class="ftr-brand"><a class="logo" href="index.html"><img src="favicon.svg" alt="" width="36" height="36"><span class="logo-t">Seva<b>Sphere</b></span></a>' +
         '<p>Free, fast online tools for CSC and VLE centres, cyber cafes and students: photo and signature resizer, ID card and passport photo print, PDF tools, resumes, applications and calculators.</p>' +
         '<div class="soc" aria-label="Social links">' + socialHTML() + '</div></div>' +
-        '<div><h4>Explore</h4><a href="index.html">Home</a><a href="index.html#tools">All Tools</a><a href="index.html#links">Portal Links</a><a href="pro-studio.html">Pro Studio</a><a href="shop-ledger.html">Shop Ledger</a><a href="stock-ledger.html">Stock Ledger</a><a href="house-expense.html">House Expense</a><a href="https://csc-vle-tools-desk.github.io/Kids-Corner/">Kids Corner</a><a href="prompt-studio.html">Prompt Studio</a><a href="my-step-guides.html">Step Guides</a><a href="web-search.html">Web Search</a><a href="tools_handwriting_converter.html">Handwriting Converter</a></div>' +
+        '<div><h4>Explore</h4><a href="index.html">Home</a><a href="index.html#tools">All Tools</a><a href="index.html#links">Portal Links</a><a href="pro-studio.html">Pro Studio</a><a href="shop-ledger.html">Shop Ledger</a><a href="stock-ledger.html">Stock Ledger</a><a href="house-expense.html">House Expense</a><a href="kids-corner.html">Kids Corner</a><a href="prompt-studio.html">Prompt Studio</a><a href="my-step-guides.html">Step Guides</a><a href="web-search.html">Web Search</a><a href="tools_handwriting_converter.html">Handwriting Converter</a></div>' +
         '<div><h4>Popular Tools</h4><a href="tools_photo_resizer.html">Photo Resizer</a><a href="tools_pdf_merger.html">PDF Merger</a><a href="tools_ai_passport_studio.html">Passport Photo Studio</a><a href="haryana-resume-generator.html">Resume Builder</a><a href="tools_loan_emi_calculator.html">Loan EMI Calculator</a></div>' +
         '<div><h4>Support</h4><a href="feedback.html">Send Feedback</a><a href="contact.html">Contact Us</a><a href="about.html">About Us</a><a href="disclaimer.html">Disclaimer</a><a href="privacy.html">Privacy Policy</a></div>' +
         '</div><div class="ftr-bar"><span>&copy; ' + yr + ' SevaSphere. All rights reserved.</span><span>Made with <span class="heart" aria-label="love">&#10084;</span> in Rohtak, Haryana</span></div>' +
@@ -791,7 +714,7 @@
   /* Mount a tool from the registry CSC.tools[name] into #tool-root.
      v28: if the tool's script did not load (missing file, stale cache, blocked download) it is fetched again with a cache-buster,
      and if that still fails the page names the exact file that is missing so it can be uploaded. */
-  var TOOL_JS = ['assets/data/citizen-services.js', 'assets/js/tools-citizen.js', 'assets/js/borders.js', 'assets/js/tools-album.js', 'assets/js/tools-scan.js', 'assets/js/tools-docs.js', 'assets/js/tools-calc.js', 'assets/js/tools-extra.js', 'assets/js/tools-image.js', 'assets/js/tools-pdf.js'];
+  var TOOL_JS = ['assets/js/borders.js', 'assets/js/tools-album.js', 'assets/js/tools-scan.js', 'assets/js/tools-docs.js', 'assets/js/tools-calc.js', 'assets/js/tools-extra.js', 'assets/js/tools-image.js', 'assets/js/tools-pdf.js'];
   var jsErrs = [];
   window.addEventListener('error', function (e) { if (e && e.filename && /assets\/js\//.test(e.filename)) jsErrs.push((e.filename.split('/').pop().split('?')[0]) + ': ' + e.message); });
   function runTool(name, root, fn) {

@@ -1,0 +1,10 @@
+v4.16 (30 Nov 2026) - Paint updated to the latest version
+- assets/apps/paint.html replaced with the latest SevaSphere Paint. tools_paint.html still opens it inside the site (and in a full window). The link now has ?v=416 so browsers load the new file.
+- Left tools panel: 3 columns instead of 2.
+- Left Adjust section: Brightness, Contrast, Saturation sliders (Apply / Reset), Auto Enhance, Sharpen.
+- Right panel now has 4 tabs: Layers, Sheet / Print, ID, Photo.
+- ID tab: Aadhaar (front + back) or PAN (front only), card size 86 x 54 mm, front near the top, back near the bottom (gap from top / from bottom, default 20 mm), card border, A4 or Letter, live preview, Print, Save PNG, Open on canvas. The old Print ID button on Sheet / Print uses the same layout.
+- Photo tab: photo frame (colour, default black), passport photo print (35 x 45 mm, 2 x 2 inch, 33 x 48 mm, 25 x 35 mm or custom), 5 px frame, 5 / 10 / 15 copies or any number, A4 / Letter / 4 x 6 inch, Crop to this photo size, AI background remover (needs internet the first time), Quick remove (offline), background colour.
+- Fix: right-click on the canvas opened two menus (Paint menu and the browser menu). Only the Paint menu opens now.
+- Text on tools_paint.html, Paint card (cat-edit.html), tool list (site.js), chatbot help (English + Hindi) and sitemap date updated.
+- Upload the whole zip. Keep the assets/apps folder. After upload press Ctrl+F5 once.
