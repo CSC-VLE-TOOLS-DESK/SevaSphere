@@ -1,0 +1,5 @@
+v4.20.1 (1 Dec 2026) - 2 small corrections to v4.20
+1. Passport & Stamp Photo Studio (tools_ai_passport_studio.html): the "Make sheet" and "Remove image" buttons now stay at the bottom of the screen.
+   v4.20 put this fix only on tools_passport_photo_sheet.html, which is a hidden twin page. The page people really use is tools_ai_passport_studio.html. Both have it now.
+2. sitemap.xml: removed 4 hidden twin pages that v4.20 added by mistake (tools_passport_photo_sheet, tools_photo_name_joiner, tools_photo_signature_joiner, tools_resume_builder). They are same-tool duplicates and should not be listed for search engines. Now 203 URLs.
+Only 2 files changed. Copy them over C:\Projects\SevaSphere, then git add / commit / push.
