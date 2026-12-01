@@ -72,7 +72,7 @@ main{max-width:900px}
 <script src="assets/js/app-theme.js?v=41"></script>
   <link rel="stylesheet" href="assets/css/candy3d.css?v=41">
   <script src="assets/js/candy3d.js?v=41" defer></script>
-<link rel="stylesheet" href="assets/css/mobile-fix.css">
+<link rel="stylesheet" href="assets/css/mobile-fix.css?v=420">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -432,10 +432,9 @@ $("phx").onclick=function(){PHOTO="";$("photo").value="";$("phx").style.display=
 $("photo").onchange=function(){var f=this.files[0];if(!f)return;if(f.size>3e6){note(L("Photo must be under 3 MB|फोटो 3 MB से छोटी होनी चाहिए"));this.value="";return}var r=new FileReader();r.onload=function(){PHOTO=r.result;$("phx").style.display="";$("phn").textContent=L("Photo added – it will print at the top right.|फोटो जुड़ गई – यह ऊपर दाईं ओर छपेगी।")};r.readAsDataURL(f)};
 render();
 </script>
-<script src="assets/js/site.js?v=414"></script>
-  <script src="assets/js/chatbot-data.js?v=414" defer></script>
-  <script src="assets/js/chatbot-hi.js?v=414" defer></script>
-  <script src="assets/js/chatbot.js?v=414" defer></script>
+<script src="assets/js/site.js?v=420"></script>
+  <script src="assets/js/chatbot-data.js?v=420" defer></script>
+  <script src="assets/js/chatbot.js?v=41" defer></script>
   <script src="assets/js/demo-mode.js?v=41" defer></script>
 </body>
 </html>

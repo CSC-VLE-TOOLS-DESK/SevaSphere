@@ -48,7 +48,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (max-width:900px){.tabs{display:flex;gap:6px;padding:6px 10px;background:var(--sf);border-bottom:1px solid var(--ln)}.main{display:block}.pn,.pc{display:none;height:100%}
 .main[data-show=l] .pl,.main[data-show=r] .pr{display:block}.main[data-show=c] .pc{display:flex}}
 </style><style>.ss-bar{position:relative;z-index:9999;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:8px 14px;background:linear-gradient(180deg,#14306f,#0d1b3d);color:#fff;font:700 13px/1.2 "Nunito","Segoe UI",system-ui,sans-serif;box-shadow:0 3px 0 #06102a}.ss-bar a{color:#fff;text-decoration:none;padding:5px 11px;border-radius:9px;background:rgba(255,255,255,.12)}.ss-bar a:hover,.ss-bar a:focus-visible{background:#ffc928;color:#2b1d00;outline:0}.ss-bar b{margin-right:auto;font-weight:800;letter-spacing:.2px}@media print{.ss-bar{display:none}}</style><link rel="icon" href="favicon.svg?v=42" type="image/svg+xml"><link rel="icon" href="favicon-32.png?v=42" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=42">
-<link rel="stylesheet" href="assets/css/mobile-fix.css">
+<link rel="stylesheet" href="assets/css/mobile-fix.css?v=420">
 </head>
 <body>
 <nav class="ss-bar" aria-label="SevaSphere navigation"><b>SevaSphere</b><a href="index.html">&larr; Home</a><a href="cat-webgen.html">Website Tools</a><a href="index.html#tools">All tools</a></nav>
@@ -257,4 +257,5 @@ $('#mDl').onclick=function(){saveFile('index.html',exportHTML(),'text/html')};
 try{var j=JSON.parse(localStorage.getItem(LS)||'null');if(j&&j.S&&j.S.pages&&j.S.pages.length){S=j.S;IM=j.IM||{}}}catch(e){}
 if(!S)S=starter();fit();all();
 })();
-</script></body></html>
+</script><script src="assets/js/theme-float.js?v=43"></script>
+</body></html>

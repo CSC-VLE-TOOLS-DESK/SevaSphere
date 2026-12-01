@@ -1,0 +1,27 @@
+/* Compact category pages: less scrolling (v4.19.1). Add class "compact" to <body class="n-cat"> */
+@media (min-width:900px){
+body.compact .crumb{margin:0 0 6px;font-size:12px}
+body.compact .chero{padding:8px 14px;margin:0 0 8px;gap:10px;min-height:0}
+body.compact .chero .chi{width:36px;height:36px;font-size:16px}
+body.compact .chero h1{font-size:1.2rem;margin:0;line-height:1.2}
+body.compact .chero p{margin:2px 0 0;font-size:12px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+body.compact .chero .cpill{display:none}
+body.compact .csrch{display:none}
+body.compact .gh{margin:6px 0;font-size:.95rem}
+body.compact .tgrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:0}
+body.compact .tc{display:grid;grid-template-columns:42px 1fr;column-gap:10px;align-items:center;padding:8px 10px;min-height:0;height:auto}
+body.compact .tc .ti{grid-row:1 / span 2;width:38px;height:38px;font-size:17px;margin:0}
+body.compact .tc b{font-size:.92rem;line-height:1.2;margin:0}
+body.compact .tc .td{font-size:11.5px;line-height:1.25;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body.compact .tc .go{display:none}
+body.compact .cabout{margin-top:8px;padding:8px 12px}
+body.compact .cabout h2{font-size:.95rem;margin:0 0 4px}
+body.compact .cabout p{font-size:12px;margin:0 0 4px;line-height:1.35}
+}
+@media (max-width:899px){
+body.compact .chero{padding:8px 12px}
+body.compact .chero p{display:none}
+body.compact .csrch{display:none}
+body.compact .tc .td{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body.compact .tc .go{display:none}
+}

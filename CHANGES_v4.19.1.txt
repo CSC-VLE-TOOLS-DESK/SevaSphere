@@ -1,0 +1,10 @@
+v4.19.1 (30 Nov 2026) = v4.19 + Paint + fixes from the 30 Nov test report
+DONE
+1. Paint: tools_paint.html is now the Final Touch version (Home button added). Already listed in Background & Photo Edit.
+2. Handwriting Remover: the 404 is fixed. tools_handwriting_remover.html is a Coming soon page, hidden from lists.
+3. Smart Board: hidden. tools_smart_board.html is now a Coming soon page. Removed from Exam & Education, New Tools bar and sitemap. Home card shows "Coming soon".
+   (The old working Smart Board is in git history: git log -- tools_smart_board.html)
+8. Photo Sheets & Print (cat-sheets.html) and 9. Cards, Stamps & Stickers (cat-cards.html): compact layout, less scrolling (assets/css/cat-compact.css, body class "compact").
+10. AI & Writing Tools: category shows Coming soon, tools hidden from All Tools and search (site.js HIDE), home card and sidebar show "Soon".
+New Tools bar: now lists Paint and a "Coming soon" note.
+NOT DONE (needs the files from the repo): 4 Photo Resizer face frame, 5 PAN & Aadhaar Print back gap, 6 Passport Photo Sheet face frame + button scrolling, 7 Resume Builder scrolling.

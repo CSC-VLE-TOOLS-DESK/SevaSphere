@@ -1,0 +1,5 @@
+v4.18 (29 Nov 2026)
+- New tool: PDF to JPG (tools_pdf_to_jpg.html), in PDF Tools. "Page to JPG" or "Extract images", Normal (150 DPI) or High (300 DPI), download each JPG or all as ZIP. Runs in the browser, files are not uploaded. Password-protected PDFs ask for the password.
+- Registered in assets/js/site.js, cat-pdf.html (7 tools), sitemap.xml and the PDF Tools count in every category sidebar.
+- Smart Notebook (tools_smart_notebook.html): the right-hand tools (Word completion, Sentence helper, Spelling, Save in a format) were wrapping under the left sidebar and making the page long. Now 3 columns: notes | editor | tools. On desktop the page no longer scrolls; sidebar, editor and tools each scroll inside their own box. Mobile layout is unchanged (stacked, normal scroll).
+- Files changed: tools_smart_notebook.html, assets/js/tools-pdf.js, assets/js/site.js, cat-pdf.html, sitemap.xml, all cat-*.html sidebars; new: tools_pdf_to_jpg.html, CHANGES_v4.18.txt

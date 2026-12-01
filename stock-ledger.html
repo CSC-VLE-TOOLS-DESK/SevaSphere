@@ -52,7 +52,11 @@ tr:hover td{background:#0f1a2e}.tag{padding:1px 6px;border-radius:5px;font-size:
 <script src="assets/js/app-nav.js?v=41"></script>
   <link rel="stylesheet" href="assets/css/candy3d.css?v=41">
   <script src="assets/js/candy3d.js?v=41" defer></script>
-<link rel="stylesheet" href="assets/css/mobile-fix.css">
+<link rel="stylesheet" href="assets/css/mobile-fix.css?v=420">
+<style id="theme-unify">/* v4.13: one look for every Theme button */
+.themebox>button,#themeBtn,button[data-a="look"],#theme-open{background:linear-gradient(160deg,#fde047,#eab308)!important;color:#422006!important;border:2px solid rgba(255,255,255,.5)!important;border-radius:11px!important;font-weight:800!important;box-shadow:0 4px 0 #854d0e,inset 0 2px 0 rgba(255,255,255,.5)!important;padding:6px 12px!important}
+#theme-open{--g1:#fde047;--g2:#eab308;--edge:#854d0e}
+.themebox>button:hover,#themeBtn:hover,button[data-a="look"]:hover,#theme-open:hover{filter:brightness(1.08)}</style>
 </head><body>
 <header><div style="display:flex;gap:8px;align-items:center"><a class="home" href="index.html">🏠 Home</a><h1>📈 Stock Market Ledger<span>F&amp;O • Stocks</span></h1></div>
 <div style="display:flex;gap:6px;flex-wrap:wrap"><button onclick="openCols()">🧩 Columns</button><button onclick="openSet()">⚙️ Charges &amp; Lots</button><button onclick="exportCSV()">⬇ CSV</button><button onclick="backup()">💾 Backup</button><button onclick="document.getElementById('rf').click()">📂 Restore</button><input id="rf" type="file" accept=".json" hidden onchange="restore(event)"><button class="pri" onclick="window.print()">🖨 Print</button></div></header>

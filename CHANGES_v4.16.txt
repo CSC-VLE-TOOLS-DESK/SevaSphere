@@ -1,0 +1,10 @@
+v4.16 (28 Nov 2026) - ONE Kids Corner for everyone
+Problem: SevaSphere had its own OLD copy of Kids Corner (kids-corner.html), so the menu link showed the old version while the separate site showed the latest.
+Fix:
+- Every "Kids Corner" link on the home page, the menu and all tool/category pages now opens the latest site:
+  https://csc-vle-tools-desk.github.io/Kids-Corner/
+- kids-corner.html, kids-classes.html and kids-corner-standalone.html are now small redirect pages, so old bookmarks and Google links still reach the new site.
+- Removed those 2 old Kids pages from sitemap.xml.
+- All addresses of this site now use /SevaSphere/ (the repo was renamed from SewaSphere): canonical, og:url, sitemap, robots, GitHub links and the upload guide commands.
+- Kids Corner tool description updated (picture games and lessons for KG to Class 5).
+From now on, change Kids Corner only in the Kids-Corner repo. Nothing to copy into SevaSphere.

@@ -1,0 +1,28 @@
+v4.20 (1 Dec 2026) - FULL SITE = v4.17 + v4.18 + v4.19 + v4.19.1 (Paint fixes) + review and refinement
+This zip is the COMPLETE site. Unzip over C:\Projects\SevaSphere (keep .git), then git add / commit / push.
+
+PAINT
+- tools_paint.html = Paint Final Touch (Home button, ID / Photo tabs, passport frame, background remove). Added canonical and social tags.
+- "Sheet / Print" tab was cut off ("Sheet / P..."); the tab now reads "Sheet".
+- Removed the old, unused assets/apps/paint.html (Paint is now one page).
+
+REVIEW (218 pages opened in a browser: 0 JavaScript errors, 0 broken local links, 0 empty pages)
+- Category numbers now match the real tool cards everywhere (sidebar on all pages, home cards, Exam page):
+  Resume, Documents & Text 5 -> 7 | Calculators 8 -> 10 | Quick Utilities 6/7 -> 8 | PDF Tools home card 6 -> 7 | Photo Sheets & Print home card 4 -> 3 | Exam & Education page 4 -> 3 | Citizen Services sidebar on its own page 7 -> 74.
+- Home "Ready tools" fallback number 90 -> 166 (the page still counts live).
+- Exam & Education page text no longer mentions the hidden Smart Board. Home Smart Board card button now says "Coming soon".
+- sitemap.xml: added 7 real pages that were missing (Promo Makers category, Passport Photo Sheet, Photo Name Joiner, Photo Signature Joiner, Resume Builder, Website Planner, Website Studio). 207 URLs.
+- Version tags: site.js, chatbot-data.js and mobile-fix.css now load as ?v=420 on every page, so visitors get the new files straight away (site.js had stayed on v=41).
+
+CHATBOT (English + Hindi)
+- Added Hindi names, search words and step-by-step help for PDF to JPG, Service Register, Service Rate Card and all 72 Citizen Services (before: none, so Hindi questions found nothing). Example: "आधार पैन लिंक कैसे करें", "आयुष्मान कार्ड", "वसीयत", "पीडीएफ से जेपीजी".
+
+PASSPORT PHOTO SHEET
+- "Make sheet" and "Remove image" now stay at the bottom of the screen (no scrolling down to press them).
+
+TESTED
+- Service page: total (govt fee + charge), Save to register (token), WhatsApp, Register page, CSV export, Rate card (72 rows).
+- Paint: draw, undo / redo, Save PNG, Home button.
+
+NOT CHANGED - need a screenshot or a one-line description of what looks wrong
+- Photo Resizer / Passport Photo Sheet "face frame", PAN & Aadhaar Print "back gap", Resume Builder scrolling. All three pages load and work; the exact problem could not be seen from the files.
