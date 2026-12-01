@@ -1,0 +1,9 @@
+v4.21 (1 Dec 2026) = v4.20 + face guide + single-frame tools
+FACE GUIDE (assets/js/site.js, CSC.cropper): dashed oval like Paint on portrait crops (35x45 mm etc). "Face guide" on/off button on the picture. Works in Photo Resizer, Passport & Stamp Photo Studio, Passport Photo Sheet, Image Crop Tool (also switchable for free crops) and the other crop-based photo tools. Off for Signature and Thumb resizers.
+SINGLE FRAME (assets/css/single-frame.css, loaded by site.js): photo tools fit one screen on desktop/laptop, thin title, one-line Pro Studio bar, small panes, pictures and A4 preview auto-fit the height, preview on the right, main buttons fixed at the bottom of the options pane, related tools as one small row. Phones keep the normal layout.
+Tools: Photo Resizer, Signature Resizer, Thumb Resizer, Image Compressor, Image Converter, Image Crop Tool, Background Remover, Passport & Stamp Photo Studio, Passport Photo Sheet, Name & Date on Photo, Photo+Name Joiner, Photo+Signature Joiners, PAN & Aadhaar Print.
+To add another tool: add its name to SF_TOOLS in site.js.
+PAN & AADHAAR PRINT: default gap between front and back 12 -> 25 mm (slider to 100); front and back panes side by side, A4 preview on the right.
+RESUME / BIODATA GENERATOR: form in its own scroll box on the left, preview on the right (screens 1100 px wide and up).
+NOT DONE: other ~200 pages (ledgers, PDF tools, calculators, category pages) still use the old layout; tools_whatsapp_image_print.html (standalone page).
+Files: assets/js/site.js, assets/js/tools-image.js, assets/js/tools-docs.js, assets/css/single-frame.css (new), haryana-resume-generator.html, CHANGES_v4.21.txt

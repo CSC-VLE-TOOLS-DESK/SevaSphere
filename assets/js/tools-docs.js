@@ -340,7 +340,7 @@
     root.innerHTML = '<div class="t-grid"><div class="card no-print"><div class="field"><label>Front side image</label><div id="d1"></div></div><div class="field"><label>Back side image (optional)</label><div id="d2"></div></div>' +
       '<div class="field"><label for="sz">Card size</label><select id="sz"><option value="85.6x54">Standard card 85.6 × 54 mm (PAN, ATM, PVC)</option><option value="90x58">Aadhaar print 90 × 58 mm</option><option value="100x65">Large 100 × 65 mm</option></select></div>' +
       '<div class="field"><label for="lay">Layout</label><select id="lay"><option value="side">Front and back side by side</option><option value="stack">Front above back</option></select></div><div class="field"><label for="bd">Border</label><select id="bd"><option value="1">Thin cut line</option><option value="0">No border</option></select></div>' +
-      '<div class="field"><label for="gp">Gap between front and back: <span id="gpv">12</span> mm</label><input type="range" id="gp" min="0" max="60" value="12"></div>' +
+      '<div class="field"><label for="gp">Gap between front and back: <span id="gpv">25</span> mm</label><input type="range" id="gp" min="0" max="100" value="25"></div>' +
       '<div class="field"><label><input type="checkbox" id="ns"> Remove shadow (even out the light)</label></div>' +
       '<div class="row2"><div class="field"><label for="br">Brightness: <span id="brv">0</span></label><input type="range" id="br" min="-60" max="60" value="0"></div><div class="field"><label for="ct">Contrast: <span id="ctv">0</span></label><input type="range" id="ct" min="-60" max="60" value="0"></div></div>' +
       '<div class="t-actions"><button class="btn alt" id="fxr" type="button">Reset light</button></div>' +

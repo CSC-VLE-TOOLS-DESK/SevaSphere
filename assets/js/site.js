@@ -677,6 +677,15 @@
     var cv = CSC.h('canvas', { width: cw, height: ch }), ctx = cv.getContext('2d');
     var wrap = CSC.h('div', { class: 't-crop' }, cv);
     var aspect = o.aspect || 0, r = { x: 0, y: 0, w: cw, h: ch }, drag = null, MIN = 12;
+    var faceOn = o.face !== false && CSC.faceGuide !== false, faceFree = !!CSC.faceGuideFree, fbtn = null;
+    function portrait() { return aspect >= 0.55 && aspect <= 1.1; }
+    function isFace() { return portrait() ? faceOn : (!aspect && faceFree); }
+    if (o.face !== false) { // small on/off switch on the picture
+      fbtn = CSC.h('button', { type: 'button', class: 't-face', title: 'Show or hide the face guide oval' }, '◯ Face guide');
+      fbtn.setAttribute('aria-pressed', 'true');
+      fbtn.onclick = function () { if (portrait()) { faceOn = !faceOn; CSC.faceGuide = faceOn; } else { faceFree = !faceFree; CSC.faceGuideFree = faceFree; } draw(); };
+      wrap.appendChild(fbtn);
+    }
     function fit() {
       if (!aspect) { r = { x: cw * 0.05, y: ch * 0.05, w: cw * 0.9, h: ch * 0.9 }; return; }
       var w = cw * 0.9, h = w / aspect; if (h > ch * 0.9) { h = ch * 0.9; w = h * aspect; }
@@ -695,6 +704,10 @@
       ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 1; ctx.beginPath();
       for (var i = 1; i < 3; i++) { ctx.moveTo(r.x + r.w * i / 3, r.y); ctx.lineTo(r.x + r.w * i / 3, r.y + r.h); ctx.moveTo(r.x, r.y + r.h * i / 3); ctx.lineTo(r.x + r.w, r.y + r.h * i / 3); } ctx.stroke();
       ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(r.x, r.y, r.w, r.h);
+      if (isFace()) { // face guide: oval where the face should sit (same as Paint)
+        ctx.save(); ctx.setLineDash([7, 5]); ctx.beginPath(); ctx.ellipse(r.x + r.w / 2, r.y + r.h * 0.46, r.w * 0.3, r.h * 0.34, 0, 0, 7);
+        ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.stroke(); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.stroke(); ctx.restore();
+      }
       handles().forEach(function (hd) {
         var corner = hd.k.length === 2, s = corner ? 8 : 6;
         ctx.fillStyle = '#fff'; ctx.strokeStyle = '#1a3fa6'; ctx.lineWidth = 2;
@@ -752,6 +765,8 @@
       draw(); if (o.onChange) o.onChange();
     });
     var end = function () { drag = null; }; cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+    function faceBtn() { if (fbtn) { fbtn.style.display = (portrait() || !aspect) ? '' : 'none'; fbtn.setAttribute('aria-pressed', isFace() ? 'true' : 'false'); } }
+    var _draw = draw; draw = function () { faceBtn(); _draw(); };
     fit(); draw();
     return {
       el: wrap,
@@ -797,12 +812,30 @@
   function runTool(name, root, fn) {
     try { fn(root); } catch (e) { console.error(e); root.innerHTML = '<p class="err">Something went wrong: ' + esc(e.message) + '</p>'; }
     proStudioFlash(name, root);
+    singleFrame(name, root);
   }
   function loadOnce(url) {
     return new Promise(function (res) {
       var s = document.createElement('script'); s.src = url + (url.indexOf('?') < 0 ? '?r=' : '&r=') + Date.now();
       s.onload = function () { res(true); }; s.onerror = function () { res(false); }; document.head.appendChild(s);
     });
+  }
+
+  /* Single-frame layout (v4.21): photo and image tools fit one screen. CSS in assets/css/single-frame.css; add a tool name here to include it. */
+  var SF_TOOLS = ['photo_resizer', 'sign_resizer', 'thumb_resizer', 'image_compressor', 'image_converter_pro', 'image_crop', 'bg_remover', 'ai_passport_studio', 'passport_photo_sheet', 'name_date_photo', 'photo_name_joiner', 'photo_sign_joiner', 'photo_signature_joiner', 'whatsapp_image_print', 'pan_aadhaar_print'];
+  function singleFrame(name, root) {
+    if (SF_TOOLS.indexOf(name) < 0 || !root) return;
+    document.body.classList.add('sf');
+    if (!document.getElementById('sf-css')) { var l = document.createElement('link'); l.id = 'sf-css'; l.rel = 'stylesheet'; l.href = 'assets/css/single-frame.css?v=421'; document.head.appendChild(l); }
+    var src = document.querySelector('.seo-about .rel'), nav = document.getElementById('sf-rel');
+    if (src && !nav) { nav = document.createElement('nav'); nav.id = 'sf-rel'; nav.className = 'sf-rel no-print'; nav.setAttribute('aria-label', 'Related tools'); nav.innerHTML = '<b>Related:</b>' + src.innerHTML; root.parentNode.insertBefore(nav, root.nextSibling); }
+    function size() {
+      var top = root.getBoundingClientRect().top + window.pageYOffset, rel = nav ? nav.offsetHeight + 8 : 0;
+      root.style.setProperty('--sf-h', Math.max(360, window.innerHeight - top - rel - 6) + 'px');
+    }
+    size(); [150, 600, 1500].forEach(function (t) { setTimeout(size, t); });
+    window.addEventListener('resize', size);
+    if (window.ResizeObserver) new ResizeObserver(size).observe(document.body.firstElementChild || document.body);
   }
   CSC.mount = function (name) {
     var root = $('#tool-root'); if (!root) return;

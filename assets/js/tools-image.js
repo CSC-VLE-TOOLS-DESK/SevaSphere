@@ -135,7 +135,7 @@
       var $ = function (s) { return root.querySelector(s); }, cr = null, out = null, srcName = 'image', cur = null, srcImg = null;
       function mountCrop() {
         var host = $('#cropHost'); host.innerHTML = ''; var w = parseFloat($('#w').value), hh = parseFloat($('#hh').value);
-        cr = CSC.cropper(srcImg, { aspect: w > 0 && hh > 0 ? w / hh : 0, maxWidth: 420 }); host.appendChild(cr.el); $('#rotRow').style.display = 'flex';
+        cr = CSC.cropper(srcImg, { aspect: w > 0 && hh > 0 ? w / hh : 0, maxWidth: 420, face: !(cfg.sign || cfg.bgfix) }); host.appendChild(cr.el); $('#rotRow').style.display = 'flex';
       }
       function rotateSrc(deg) {
         if (!srcImg) return; var w = srcImg.naturalWidth, h = srcImg.naturalHeight, c = document.createElement('canvas'); c.width = h; c.height = w;
