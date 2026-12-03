@@ -190,5 +190,6 @@ $("trDl").onclick=()=>{const v=$("trOut").value;if(!v)return;const a=document.cr
 $("trSay").onclick=()=>{const v=$("trOut").value,s=window.speechSynthesis;if(!v)return;if(!s){$("trSt").textContent="Listening is not supported in this browser.";return}s.cancel();const u=new SpeechSynthesisUtterance(v);u.lang=VOICE[$("trDst").value];s.speak(u);$("trSt").textContent="Speaking. If you hear nothing, your computer may not have a voice for this language."};
 })();</script>
   <script src="assets/js/demo-mode.js?v=44"></script>
+<script src="assets/js/ck-widget.js?v=420" defer></script>
 </body>
 </html>

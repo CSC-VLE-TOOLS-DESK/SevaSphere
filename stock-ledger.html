@@ -278,4 +278,5 @@ function backup(){dl('stock-ledger-backup-'+today()+'.json',JSON.stringify(D),'a
 function restore(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.trades)throw 0;D=d;D.cols=D.cols||[];D.hidden=D.hidden||[];save();buildForm();render()}catch(x){alert('Invalid backup file')}};r.readAsText(f)}
 function dl(n,c,t){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:t}));a.download=n;a.click()}
 D.cols=D.cols||[];D.hidden=D.hidden||[];buildForm();render();
-</script></body></html>
+</script><script src="assets/js/ck-widget.js?v=420" defer></script>
+</body></html>

@@ -372,4 +372,5 @@ function loadSample(){if((D.items.length||D.sales.length||D.purch.length)&&!conf
 <script>
 (function(){try{var t=$('tabs');t.innerHTML=TABS.map(function(x){return '<button data-t="'+x[0]+'" onclick="APP.go(\''+x[0]+'\')">'+x[1]+'</button>'}).join('');document.title=(D.shop.name?D.shop.name+' – ':'')+CFG.title;APP.go('dash')}catch(e){console.error(e);document.getElementById('view').innerHTML='<div class="box"><b>This ledger could not start: '+String(e.message).replace(/</g,'&lt;')+'</b><p class="note">Press Ctrl+F5. Your saved data is not deleted.</p></div>'}})();
 </script>
+<script src="assets/js/ck-widget.js?v=420" defer></script>
 </body></html>
