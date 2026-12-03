@@ -49,8 +49,8 @@
       (s === 'bad' ? '<label>What went wrong?</label><textarea id="ssck-n" rows="2" placeholder="e.g. download button did nothing">' + esc(d.n) + '</textarea>' +
         '<label>Your idea: how can we fix it?</label><textarea id="ssck-x" rows="2" placeholder="e.g. move the gap lower, make the button bigger">' + esc(d.x) + '</textarea>' +
         '<div class="th">' + th + '</div>' +
-        (SHOTS.length < 3 ? '<div class="r"><button id="ssck-pick">📷 Choose picture</button>' + (CAP ? '<button id="ssck-cap">🖥 Capture screen</button>' : '') + '</div>' : '') +
-        '<p class="m">Phone: take a screenshot first (Power + Volume down), then tap Choose picture. PC: press Win + Shift + S, then Ctrl + V here.</p>' : '') +
+        (SHOTS.length < 3 ? '<div class="r"><button id="ssck-pick">📷 Choose picture</button>' + '<button id="ssck-cap">📸 Capture</button>' + '</div>' : '') +
+        '<p class="m"><b>Capture</b> takes a picture of this page for you. On a phone it is a close copy of the page, so if something looks missing, take a phone screenshot (Power + Volume down) and tap Choose picture. PC: Win + Shift + S, then Ctrl + V here.</p>' : '') +
       '<div class="r"><button id="ssck-back" class="pri">' + (C.b ? '💾 Save &amp; back to checklist' : '💾 Saved. Close') + '</button></div>' +
       '<p class="m"><a href="#" id="ssck-stop">Stop test mode</a></p>';
   }
@@ -86,7 +86,27 @@
     im.src = src;
   }
   function pt(e) { var r = document.getElementById('ssck-cv').getBoundingClientRect(); return [(e.clientX - r.left) * ED.cw / r.width, (e.clientY - r.top) * ED.ch / r.height]; }
-  function capture() {
+  function capture() { if (CAP) capturePc(); else snapshot(); }
+  function loadH2C(cb) {
+    if (window.html2canvas) return cb(true);
+    var urls = ['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js', 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'], i = 0;
+    (function next() {
+      if (i >= urls.length) return cb(false);
+      var s = document.createElement('script'); s.src = urls[i++]; s.onload = function () { cb(!!window.html2canvas); }; s.onerror = next; document.head.appendChild(s);
+    })();
+  }
+  function snapshot() {
+    P.style.display = 'none'; pill.style.display = 'none'; toast('Taking a picture of the page…');
+    var back = function (m) { openP(true); if (m) toast(m); };
+    loadH2C(function (ok) {
+      if (!ok) return back('Could not load the capture tool (needs internet). Use Choose picture.');
+      setTimeout(function () {
+        window.html2canvas(document.body, { x: window.pageXOffset, y: window.pageYOffset, width: window.innerWidth, height: window.innerHeight, scrollX: 0, scrollY: 0, useCORS: true, logging: false, backgroundColor: '#ffffff', scale: Math.min(2, window.devicePixelRatio || 1), ignoreElements: function (el) { return !!(el.id && el.id.indexOf('ssck-') === 0); } })
+          .then(function (c) { openEd(c.toDataURL('image/png')); }, function () { back('Capture did not work on this page. Use Choose picture.'); });
+      }, 200);
+    });
+  }
+  function capturePc() {
     P.style.display = 'none'; pill.style.display = 'none';
     var back = function () { openP(true); };
     navigator.mediaDevices.getDisplayMedia({ video: true }).then(function (st) {
