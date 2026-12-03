@@ -1,13 +1,14 @@
 /* SevaSphere test bar. It only appears when a page is opened from test-checklist.html (link has ?ck=1). */
 (function () {
   'use strict';
-  var C = null;
+  var C = null, openNow = false;
   try {
     var q = new URLSearchParams(location.search);
     if (q.get('ck') === '1' && q.get('ckf')) {
+      openNow = q.get('ckp') === '1';
       C = { f: q.get('ckf'), n: q.get('ckn') || q.get('ckf'), i: q.get('cki') || '', k: q.get('ckk') || '', b: q.get('ckb') || '' };
       sessionStorage.setItem('ss_ck', JSON.stringify(C));
-      ['ck', 'ckf', 'ckn', 'cki', 'ckk', 'ckb'].forEach(function (n) { q.delete(n); });
+      ['ck', 'ckf', 'ckn', 'cki', 'ckk', 'ckb', 'ckp'].forEach(function (n) { q.delete(n); });
       var qs = q.toString();
       history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
     } else {
@@ -177,7 +178,7 @@
       var d = cv.toDataURL('image/jpeg', .85); SHOTS = SHOTS.concat([d]).slice(0, 3); saveShots(); E.className = ''; openP(true); toast('Screenshot saved');
     };
     window.addEventListener('resize', function () { if (E.className === 'on') fitEd(); });
-    loadShots(function (a) { SHOTS = a; });
+    loadShots(function (a) { SHOTS = a; if (openNow) { openNow = false; openP(true); } });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();
