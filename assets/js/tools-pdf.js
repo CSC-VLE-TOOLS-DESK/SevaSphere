@@ -44,37 +44,81 @@
     return out;
   }
 
-  /* ================= PDF Merger ================= */
+  /* ================= PDF Merger (merge + sort + images + compress) ================= */
   T.pdf_merger = function (root) {
-    root.innerHTML = '<div class="card" style="max-width:760px;margin:0 auto"><div id="dz"></div><ul class="t-list" id="ls"></ul>' +
-      '<p class="hint" id="info">Add two or more PDF files. Use the arrows to set the order.</p>' +
-      '<div class="t-actions"><button class="btn" id="go" disabled><i class="fa-solid fa-object-group"></i> Merge PDFs</button></div></div>';
+    root.innerHTML = '<div class="card" style="max-width:820px;margin:0 auto"><div id="dz"></div><ul class="t-list" id="ls"></ul>' +
+      '<p class="hint" id="info">Add two or more PDF files (or JPG / PNG pictures). Use the arrows to set the order.</p>' +
+      '<div id="opts" style="display:none;margin-top:10px"><div class="row2" style="display:flex;flex-wrap:wrap;gap:10px">' +
+      '<div class="field" style="flex:1;min-width:200px"><label>Output file name</label><input type="text" id="nm" value="merged"></div>' +
+      '<div class="field" style="flex:1;min-width:200px"><label>Page size</label><select id="ps"><option value="keep">Keep each page as it is</option><option value="a4">Fit every page on A4</option></select></div>' +
+      '<div class="field" style="flex:1;min-width:200px"><label>Compress after merge</label><select id="cm"><option value="none">No compression</option><option value="light" selected>Light (keeps text, small saving)</option><option value="smart">Smart (try Light, then Medium, keep the smallest)</option><option value="med">Medium (pages become pictures, about 150 dpi)</option><option value="high">Strong (pages become pictures, about 100 dpi)</option></select></div></div>' +
+      '<div class="t-actions" style="margin-top:8px"><button type="button" class="btn ghost" id="srt"><i class="fa-solid fa-arrow-down-a-z"></i> Sort A to Z</button> <button type="button" class="btn ghost" id="rev"><i class="fa-solid fa-arrows-up-down"></i> Reverse order</button> <button type="button" class="btn ghost" id="clr"><i class="fa-solid fa-trash"></i> Clear all</button></div></div>' +
+      '<p class="hint" id="cinfo"></p><div class="t-actions"><button class="btn" id="go" disabled><i class="fa-solid fa-object-group"></i> Merge PDFs</button></div></div>';
     var $ = function (s) { return root.querySelector(s); }, items = [];
     function draw() {
-      fileList($('#ls'), items, draw, function (it) { return it.pages ? ' (' + it.pages + ' pages, ' + CSC.fmtBytes(it.file.size) + ')' : ''; });
-      $('#go').disabled = items.length < 2;
-      $('#info').textContent = items.length ? items.length + ' file(s), ' + items.reduce(function (a, b) { return a + (b.pages || 0); }, 0) + ' pages, ' + CSC.fmtBytes(items.reduce(function (a, b) { return a + b.file.size; }, 0)) + ' in total before merging.' : 'Add two or more PDF files. Use the arrows to set the order.';
+      fileList($('#ls'), items, draw, function (it) { return it.pages ? ' (' + it.pages + ' page' + (it.pages > 1 ? 's' : '') + ')' : ''; });
+      $('#go').disabled = items.length < 2; $('#opts').style.display = items.length ? '' : 'none';
+      $('#info').textContent = items.length ? items.length + ' file(s), ' + items.reduce(function (a, b) { return a + (b.pages || 0); }, 0) + ' pages, ' + CSC.fmtBytes(items.reduce(function (a, b) { return a + b.file.size; }, 0)) + ' in total before merging.' : 'Add two or more PDF files (or JPG / PNG pictures). Use the arrows to set the order.';
     }
+    $('#srt').onclick = function () { items.sort(function (a, b) { return a.file.name.localeCompare(b.file.name, undefined, { numeric: true }); }); draw(); };
+    $('#rev').onclick = function () { items.reverse(); draw(); };
+    $('#clr').onclick = function () { items.length = 0; $('#cinfo').textContent = ''; draw(); };
     $('#dz').appendChild(CSC.dropzone({
-      accept: 'application/pdf,.pdf', multiple: true, icon: 'fa-file-pdf', label: 'Choose PDF files or drop them here',
+      accept: 'application/pdf,.pdf,image/jpeg,image/png,.jpg,.jpeg,.png', multiple: true, icon: 'fa-file-pdf', label: 'Choose PDF files or pictures, or drop them here',
       onFiles: async function (fs) {
         for (var i = 0; i < fs.length; i++) {
-          if (!/\.pdf$/i.test(fs[i].name) && fs[i].type !== 'application/pdf') { CSC.toast(fs[i].name + ' is not a PDF', true); continue; }
-          try { var d = await loadPdf(fs[i]); items.push({ file: fs[i], pages: d.getPageCount() }); } catch (e) { CSC.toast(e.message, true); }
+          var f = fs[i], isImg = /\.(jpe?g|png)$/i.test(f.name) || /^image\/(jpeg|png)$/.test(f.type);
+          if (!isImg && !/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') { CSC.toast(f.name + ' is not a PDF or a JPG / PNG picture', true); continue; }
+          try { if (isImg) items.push({ file: f, pages: 1, img: true }); else { var d = await loadPdf(f); items.push({ file: f, pages: d.getPageCount() }); } } catch (e) { CSC.toast(e.message, true); }
         }
         draw();
       }
     }));
-    $('#go').onclick = async function () {
-      var btn = this; btn.disabled = true;
-      try {
-        var out = await PDFLib.PDFDocument.create();
-        for (var i = 0; i < items.length; i++) {
-          var src = await loadPdf(items[i].file), pgs = await out.copyPages(src, src.getPageIndices());
-          pgs.forEach(function (p) { out.addPage(p); });
+    async function build(fit) {
+      await CSC.loadScript(CSC.libs.pdflib);
+      var out = await PDFLib.PDFDocument.create();
+      function place(pg, w, h) { return pg; }
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].img) {
+          var bytes = await readBuf(items[i].file), im = /png/i.test(items[i].file.type + items[i].file.name) ? await out.embedPng(bytes) : await out.embedJpg(bytes), pg;
+          if (fit) { pg = out.addPage(A4); var k = Math.min((A4[0] - 40) / im.width, (A4[1] - 40) / im.height); pg.drawImage(im, { x: (A4[0] - im.width * k) / 2, y: (A4[1] - im.height * k) / 2, width: im.width * k, height: im.height * k }); }
+          else { pg = out.addPage([im.width, im.height]); pg.drawImage(im, { x: 0, y: 0, width: im.width, height: im.height }); }
+        } else if (!fit) {
+          var src = await loadPdf(items[i].file), pgs = await out.copyPages(src, src.getPageIndices()); pgs.forEach(function (p) { out.addPage(p); });
+        } else {
+          var src2 = await loadPdf(items[i].file), n = src2.getPageCount();
+          for (var j = 0; j < n; j++) { var emb = await out.embedPage(src2.getPage(j)), kk = Math.min(A4[0] / emb.width, A4[1] / emb.height), pp = out.addPage(A4); pp.drawPage(emb, { x: (A4[0] - emb.width * kk) / 2, y: (A4[1] - emb.height * kk) / 2, width: emb.width * kk, height: emb.height * kk }); }
         }
-        var mb = pdfBlob(await out.save()); CSC.download(mb, 'merged.pdf'); CSC.toast('Merged PDF downloaded'); $('#info').innerHTML = '<span class="t-stat">Final merged PDF: ' + CSC.fmtBytes(mb.size) + '</span> <span class="t-stat">' + out.getPageCount() + ' pages</span> <span class="t-stat">Files added: ' + CSC.fmtBytes(items.reduce(function (a, b) { return a + b.file.size; }, 0)) + '</span> <a class="btn alt" href="tools_pdf_compressor.html">Too big? Compress the merged PDF</a>' + (mb.size > 5242880 ? ' <span class="t-stat" style="background:#fff3cd">Over 5 MB: many portals need a smaller file. Use PDF Compressor.</span>' : '');
-      } catch (e) { CSC.toast(e.message, true); }
+      }
+      out.setTitle('Merged PDF'); out.setProducer('SevaSphere'); return out;
+    }
+    async function rasterise(bytes, dpi, q, onp) {
+      await CSC.loadScript(PDFJS); pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+      var pj = await pdfjsLib.getDocument({ data: bytes.slice(0) }).promise, out = await PDFLib.PDFDocument.create();
+      for (var n = 1; n <= pj.numPages; n++) {
+        var page = await pj.getPage(n), vp1 = page.getViewport({ scale: 1 }), vp = page.getViewport({ scale: dpi / 72 }), cv = document.createElement('canvas'); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+        var g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); await page.render({ canvasContext: g, viewport: vp }).promise;
+        var jb = await new Promise(function (r) { cv.toBlob(r, 'image/jpeg', q); }), im = await out.embedJpg(await jb.arrayBuffer()), pg = out.addPage([vp1.width, vp1.height]); pg.drawImage(im, { x: 0, y: 0, width: vp1.width, height: vp1.height });
+        onp && onp(n, pj.numPages); cv.width = cv.height = 1;
+      }
+      return out.save();
+    }
+    $('#go').onclick = async function () {
+      var btn = this; btn.disabled = true; var mode = $('#cm').value, fit = $('#ps').value === 'a4', info = $('#cinfo');
+      try {
+        var total = items.reduce(function (a, b) { return a + b.file.size; }, 0), doc = await build(fit), plain = await doc.save({ useObjectStreams: mode !== 'none' }), best = plain, label = mode === 'none' ? 'No compression' : 'Light';
+        if (mode === 'med' || mode === 'high' || mode === 'smart') {
+          var tries = mode === 'smart' ? [[150, 0.72, 'Medium'], [100, 0.55, 'Strong']] : mode === 'med' ? [[150, 0.72, 'Medium']] : [[100, 0.55, 'Strong']];
+          for (var t = 0; t < tries.length; t++) {
+            info.textContent = 'Compressing (' + tries[t][2] + ')...';
+            var r = await rasterise(plain, tries[t][0], tries[t][1], function (n, m) { info.textContent = 'Compressing (' + tries[t][2] + '): page ' + n + ' of ' + m + '...'; });
+            if (r.length < best.length) { best = r; label = tries[t][2]; if (mode === 'smart' && best.length < total * 0.7) break; } else if (mode !== 'smart') { label = 'Light (' + tries[t][2] + ' made the file bigger, so it was not used)'; }
+          }
+        }
+        var mb = pdfBlob(best), fn = ($('#nm').value || 'merged').replace(/[\\\/:*?"<>|]+/g, '').trim() || 'merged'; CSC.download(mb, fn + '.pdf'); CSC.toast('Merged PDF downloaded');
+        var saved = total - mb.size, pc = total ? Math.round(saved / total * 100) : 0;
+        info.innerHTML = '<span class="t-stat">Original files: ' + CSC.fmtBytes(total) + '</span> <span class="t-stat">Merged PDF: ' + CSC.fmtBytes(mb.size) + '</span> <span class="t-stat">' + (saved > 0 ? 'Saved ' + CSC.fmtBytes(saved) + ' (' + pc + '%)' : 'Bigger by ' + CSC.fmtBytes(-saved)) + '</span> <span class="t-stat">' + doc.getPageCount() + ' pages</span> <span class="t-stat">Compression: ' + esc(label) + '</span>';
+      } catch (e) { CSC.toast(e.message || String(e), true); info.textContent = ''; }
       btn.disabled = items.length < 2;
     };
     draw();

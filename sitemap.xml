@@ -22,6 +22,9 @@
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/haryana-application-generator.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/haryana-resume-generator.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/house-expense.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/daily-expense.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/school-record.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/university-record.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/</loc><lastmod>2026-11-13</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/insurance-ledger.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/kirana-store-ledger.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -54,14 +57,12 @@
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_document_album.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_farmer_id_maker.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_gold_silver_rate.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_handwriting_converter.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_id_card_print.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_idcard_album_cover.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_image_compressor.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_image_converter_pro.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_image_crop.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_image_merger.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_image_text_extractor.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_invoice_generator.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_jpg_png_converter.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_jpg_to_pdf.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -201,6 +202,10 @@
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_name_change_gazette.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/service_mobile_phone_lost_complaint.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/cat-promo.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_passport_photo_sheet.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_photo_name_joiner.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_photo_signature_joiner.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_resume_builder.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_website_planner.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://csc-vle-tools-desk.github.io/SevaSphere/tools_website_studio.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

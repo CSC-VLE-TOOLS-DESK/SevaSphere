@@ -29,8 +29,6 @@
     tools_bg_remover: "remove background white background bg remove",
     tools_ai_passport_studio: "passport photo stamp photo photo sheet passport size photos print photos a4",
     tools_whatsapp_image_print: "whatsapp photo print whatsapp image print",
-    tools_handwriting_converter: "handwriting hindi typing handwritten to text scan notes",
-    tools_image_text_extractor: "ocr text from image image to text extract text copy text",
     "haryana-resume-generator": "resume cv biodata job bio data naukri",
     "haryana-application-generator": "application arzi letter patra leave application haryana application",
     tools_biodata_maker: "marriage biodata shaadi vivah matrimony",
@@ -153,6 +151,9 @@
   /* ---------- UI ---------- */
   var css = "#cscbot{position:fixed;right:18px;bottom:16px;z-index:9990;font:14px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}" +
     "#cscbot .cb-fab{width:58px;height:58px;border:0;border-radius:50%;cursor:pointer;color:#fff;font-size:26px;background:linear-gradient(135deg,#1a3fa6,#0f2a73);box-shadow:0 6px 18px rgba(15,42,115,.45);border:3px solid #ff9800;transition:transform .15s}" +
+    "#cscbot .cb-fab{padding:0;overflow:hidden;position:relative}#cscbot .cb-fab img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}" +
+    "#cscbot .cb-hov{position:absolute;right:0;bottom:70px;width:210px;background:#fff;color:#0f2a73;border:2px solid #ff9800;border-radius:16px;padding:10px;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(8px) scale(.96);transition:.18s;pointer-events:none;font-weight:600;font-size:13px}#cscbot .cb-hov img{width:110px;height:110px;border-radius:50%;border:3px solid #1a3fa6;display:block;margin:0 auto 6px}" +
+    "#cscbot:not(.open):hover .cb-hov,#cscbot:not(.open) .cb-fab:focus-visible~.cb-hov{opacity:1;visibility:visible;transform:none}#cscbot.open .cb-hov{display:none}#cscbot .cb-head img{width:38px;height:38px;border-radius:50%;border:2px solid #ff9800;background:#fff}" +
     "#cscbot .cb-fab:hover{transform:scale(1.08)}#cscbot .cb-fab:focus-visible,#cscbot button:focus-visible,#cscbot input:focus-visible{outline:3px solid #ff9800;outline-offset:2px}" +
     "#cscbot .cb-tip{position:absolute;right:68px;bottom:12px;background:#fff;color:#0f2a73;padding:7px 12px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.2);font-weight:600;white-space:nowrap;display:none}" +
     "#cscbot .cb-panel{position:absolute;right:0;bottom:70px;width:370px;max-width:calc(100vw - 24px);height:540px;max-height:calc(100vh - 100px);display:none;flex-direction:column;background:#fff;color:#1e293b;border-radius:16px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.35);border:2px solid #1a3fa6}" +
@@ -178,10 +179,10 @@
   var root = document.createElement("div"); root.id = "cscbot"; root.className = "no-print";
   root.innerHTML = '<span class="cb-tip" id="cb-tip">Need help? Ask me 👋</span>' +
     '<section class="cb-panel" role="dialog" aria-label="SevaSphere help chat">' +
-    '<div class="cb-head"><span aria-hidden="true" style="font-size:26px">🤖</span><div><b>' + esc(SITE.name || "SevaSphere") + ' Helper</b><small>Find tools, steps and help</small></div><button class="cb-x" type="button" aria-label="Close chat">×</button></div>' +
+    '<div class="cb-head"><img src="assets/img/helper-girl.svg" alt="" width="38" height="38"><div><b>' + esc(SITE.name || "SevaSphere") + ' Helper</b><small>Find tools, steps and help</small></div><button class="cb-x" type="button" aria-label="Close chat">×</button></div>' +
     '<div class="cb-msgs" aria-live="polite"></div><div class="cb-chips"></div>' +
     '<form class="cb-in"><input type="text" autocomplete="off" aria-label="Type your question" placeholder="Ask here, e.g. open Prompt Studio"><button type="submit">Send</button></form></section>' +
-    '<button class="cb-fab" type="button" aria-label="Open help chat" aria-expanded="false">💬</button>';
+    '<button class="cb-fab" type="button" aria-label="Open help chat" aria-expanded="false"><img src="assets/img/helper-girl.svg" alt="Helper girl"></button><div class="cb-hov" aria-hidden="true"><img src="assets/img/helper-girl.svg" alt="">Hi! I am your SevaSphere helper. Click to ask me anything 👋</div>';
   document.body.appendChild(root);
 
   var panel = root.querySelector(".cb-panel"), msgs = root.querySelector(".cb-msgs"), chips = root.querySelector(".cb-chips"),
@@ -299,7 +300,7 @@
   var started = false;
   function toggle(force) {
     var open = typeof force === "boolean" ? force : !root.classList.contains("open");
-    root.classList.toggle("open", open); fab.textContent = open ? "×" : "💬"; fab.setAttribute("aria-expanded", open ? "true" : "false");
+    root.classList.toggle("open", open); fab.innerHTML = open ? "×" : '<img src="assets/img/helper-girl.svg" alt="Helper girl">'; fab.setAttribute("aria-expanded", open ? "true" : "false");
     if (open && !started) {
       started = true;
       add((name ? "Welcome back, <b>" + esc(name) + "</b>! 👋" : "Hello Dear Visitor! 👋 <span lang=\"hi\">नमस्ते!</span>") +

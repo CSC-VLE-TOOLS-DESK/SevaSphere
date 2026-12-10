@@ -42,7 +42,7 @@
 @media(max-width:620px){#nt .two{grid-template-columns:1fr}}</style>
   <link rel="stylesheet" href="assets/css/candy3d.css?v=44">
   <script src="assets/js/candy3d.js?v=44" defer></script>
-<link rel="stylesheet" href="assets/css/mobile-fix.css?v=420">
+<link rel="stylesheet" href="assets/css/mobile-fix.css?v=421">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -81,8 +81,8 @@
     <h3 style="margin:16px 0 10px;color:var(--brand);font-size:1rem">More in AI &amp; Writing Tools</h3><div class="rel"><a href="tools_prompt_generator.html">AI Prompt Generator</a><a href="tools_ai_voice_generator.html">AI Voice Studio</a><a href="tools_smart_notebook.html">Smart Notebook</a></div>
   </div></section>
   <footer id="site-footer"></footer>
-  <script src="assets/js/site.js?v=420"></script>
-  <script src="assets/js/chatbot-data.js?v=420" defer></script>
+  <script src="assets/js/site.js?v=421"></script>
+  <script src="assets/js/chatbot-data.js?v=421" defer></script>
   <script src="assets/js/chatbot.js?v=44" defer></script>
   <script>(function(){
 const $=id=>document.getElementById(id);
@@ -190,6 +190,5 @@ $("trDl").onclick=()=>{const v=$("trOut").value;if(!v)return;const a=document.cr
 $("trSay").onclick=()=>{const v=$("trOut").value,s=window.speechSynthesis;if(!v)return;if(!s){$("trSt").textContent="Listening is not supported in this browser.";return}s.cancel();const u=new SpeechSynthesisUtterance(v);u.lang=VOICE[$("trDst").value];s.speak(u);$("trSt").textContent="Speaking. If you hear nothing, your computer may not have a voice for this language."};
 })();</script>
   <script src="assets/js/demo-mode.js?v=44"></script>
-<script src="assets/js/ck-widget.js?v=420" defer></script>
 </body>
 </html>

@@ -42,7 +42,7 @@
 @media(max-width:620px){#nt .two{grid-template-columns:1fr}}</style>
   <link rel="stylesheet" href="assets/css/candy3d.css?v=41">
   <script src="assets/js/candy3d.js?v=41" defer></script>
-<link rel="stylesheet" href="assets/css/mobile-fix.css?v=420">
+<link rel="stylesheet" href="assets/css/mobile-fix.css?v=421">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -74,8 +74,8 @@
     <h3 style="margin:16px 0 10px;color:var(--brand);font-size:1rem">More in Photo &amp; Image Tools</h3><div class="rel"><a href="tools_bg_remover_pro.html">Background Remover Pro</a><a href="tools_bg_remover.html">Background Remover</a><a href="tools_ai_passport_studio.html">Passport Photo Studio</a><a href="tools_photo_resizer.html">Photo Resizer</a></div>
   </div></section>
   <footer id="site-footer"></footer>
-  <script src="assets/js/site.js?v=420"></script>
-  <script src="assets/js/chatbot-data.js?v=420" defer></script>
+  <script src="assets/js/site.js?v=421"></script>
+  <script src="assets/js/chatbot-data.js?v=421" defer></script>
   <script src="assets/js/chatbot.js?v=41" defer></script>
   <script>(function(){
 
@@ -91,8 +91,9 @@ window.addEventListener("error",e=>st("Page error: "+e.message));
 window.addEventListener("unhandledrejection",e=>st("Error: "+(e.reason&&e.reason.message||e.reason)));
 let TF=null;
 async function loadLib(){if(TF)return TF;st("Loading AI library…");
-  try{TF=await import("https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2")}
-  catch(e){throw new Error("Could not load the AI library ("+e.message+"). Open this page from your website with internet on. It will not run inside a preview window or offline.")}
+  var U=["https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2","https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js","https://unpkg.com/@xenova/transformers@2.17.2"],le;
+  for(var k=0;k<U.length&&!TF;k++){try{TF=await import(U[k])}catch(e){le=e}}
+  if(!TF)throw new Error("AI library could not be loaded ("+(le&&le.message)+"). Check your internet and try again. If it still fails, use Background Remover Pro (works offline): tools_bg_remover_pro.html");
   TF.env.allowLocalModels=false;try{TF.env.backends.onnx.wasm.numThreads=1}catch(e){}return TF}
 const bc=$("bgC"),bx=bc.getContext("2d",{willReadFrequently:true}),oc=$("bgO"),ox=oc.getContext("2d");
 let model,proc,photoName="photo",W=0,H=0,D=null,M=null,fillC=null;
@@ -116,6 +117,7 @@ $("aiIn").onchange=async e=>{const f=e.target.files[0];if(!f)return;photoName=ba
     M=m.data;render();$("bgDl").style.display="inline-block";st("Done. Choose a background colour or download.")}
   catch(err){st("AI error: "+err.message)}};
 $("aiEc").oninput=render;
+window.addEventListener("online",()=>{if(!M)st("Internet is back. Choose your photo again.")});
 $("aiClear").onclick=()=>{D=M=null;$("aiIn").value="";bx.clearRect(0,0,bc.width,bc.height);ox.clearRect(0,0,oc.width,oc.height);$("bgDl").style.display="none";st("Photo cleared. Choose a new photo.")};
 const SW=[["Transparent",null],["White","#ffffff"],["Sky blue","#87ceeb"],["Light blue","#bfe0f7"],["Blue","#1f5fd6"],["Red","#d32f2f"],["Light grey","#e6e6e6"],["Green","#2e9e5b"],["Yellow","#ffe14d"]];
 function setFill(c){fillC=c;bc.style.background=c||"";[...$("fillBox").children].forEach(b=>b.style.outline=b.dataset.c==(c||"")?"3px solid var(--brand,#1a3fa6)":"none")}
@@ -128,6 +130,5 @@ $("bgDl").onclick=async()=>{if(!D)return;const jpg=$("bgFmt").value=="jpeg",c=do
 
 })();</script>
   <script src="assets/js/demo-mode.js?v=41"></script>
-<script src="assets/js/ck-widget.js?v=420" defer></script>
 </body>
 </html>

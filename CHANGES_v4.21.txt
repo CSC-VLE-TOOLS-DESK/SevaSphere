@@ -1,9 +1,16 @@
-v4.21 (1 Dec 2026) = v4.20 + face guide + single-frame tools
-FACE GUIDE (assets/js/site.js, CSC.cropper): dashed oval like Paint on portrait crops (35x45 mm etc). "Face guide" on/off button on the picture. Works in Photo Resizer, Passport & Stamp Photo Studio, Passport Photo Sheet, Image Crop Tool (also switchable for free crops) and the other crop-based photo tools. Off for Signature and Thumb resizers.
-SINGLE FRAME (assets/css/single-frame.css, loaded by site.js): photo tools fit one screen on desktop/laptop, thin title, one-line Pro Studio bar, small panes, pictures and A4 preview auto-fit the height, preview on the right, main buttons fixed at the bottom of the options pane, related tools as one small row. Phones keep the normal layout.
-Tools: Photo Resizer, Signature Resizer, Thumb Resizer, Image Compressor, Image Converter, Image Crop Tool, Background Remover, Passport & Stamp Photo Studio, Passport Photo Sheet, Name & Date on Photo, Photo+Name Joiner, Photo+Signature Joiners, PAN & Aadhaar Print.
-To add another tool: add its name to SF_TOOLS in site.js.
-PAN & AADHAAR PRINT: default gap between front and back 12 -> 25 mm (slider to 100); front and back panes side by side, A4 preview on the right.
-RESUME / BIODATA GENERATOR: form in its own scroll box on the left, preview on the right (screens 1100 px wide and up).
-NOT DONE: other ~200 pages (ledgers, PDF tools, calculators, category pages) still use the old layout; tools_whatsapp_image_print.html (standalone page).
-Files: assets/js/site.js, assets/js/tools-image.js, assets/js/tools-docs.js, assets/css/single-frame.css (new), haryana-resume-generator.html, CHANGES_v4.21.txt
+SevaSphere v4.21 (from Test Report v4.20)
+REMOVED: Smart Board, Handwriting Remover/Image Cleaner, Image Text Extractor (OCR), Handwriting to Text.
+LIVE NOW: Translator, AI Prompt Generator, AI Voice Studio, Smart Notebook, WhatsApp/Facebook/Instagram/X/Telegram Promo Makers, AI & Writing Tools category page.
+PDF Merge: rebuilt - reorder/sort/reverse, page ranges, compress (none/light/smart/medium/high), size info.
+Percentage Calculator: 18 modes (commission, GST add/remove, discount, profit/loss, marks, target, increase...).
+Typing Test: zoom - / 100% / + / Fit.
+Background Remover Pro: background-colour picker, seed/source choice, edge refine, speck clean; keeps all people in group photos.
+Paint: phone layout (tools/layers as drawers, no overlapping colour boxes, compact bars).
+AI Background Remover: 3 CDN fallbacks + clear offline message.
+Website Planner: loads and works on phone; no error found (no detail was given in report).
+NEW: Daily Expense (daily-expense.html), University Record (school-university-record.html, switch School/University mode) - both in Ledger & Khata Books. House Expense is still live (house-expense.html).
+Chatbot: cartoon helper-girl avatar on the chat button and header; big hover card with greeting.
+WhatsApp Image Print: desktop no-scroll workbench (controls left, upload/crop/clean preview right, fits the screen); phone layout unchanged.
+Screen Recorder: desktop one-screen layout (settings left, preview right).
+NEW BIG TOOLS: School Record (school-record.html) and University Record (university-record.html): dashboard, admission enquiry, students master roll (+CSV import/export, promote), daily attendance + monthly report, teachers/staff master + staff attendance + salary slips, fee structure, fee collection with printed receipts, dues list, expenses, exams + marks grid + results + report card / SGPA marksheet, WhatsApp messages to parents (fee due, absent, result, notice), backup/restore. Replaces the earlier combined School/University tool.
+Pro Studio: vivid background/buttons/panes, phone top bar swipeable (no sideways page overflow), dark-mode fixes, hint no longer overlaps sliders.

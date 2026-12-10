@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Expense Manager — SevaSphere</title>
+<meta name="description" content="Free daily expense register: add daily spending by category, see today, month and year totals, print and export. Data stays on your device.">
+<link rel="canonical" href="https://csc-vle-tools-desk.github.io/SevaSphere/daily-expense.html">
+<style>
+:root{--bg:#0b0f19;--p:#131c2e;--b:#1e293b;--t:#f1f5f9;--m:#8294ad;--g:#10b981;--r:#ef4444;--bl:#2563eb}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:var(--bg);color:var(--t);font-size:13px;padding-bottom:40px}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;background:#0f172a;border-bottom:1px solid var(--b);position:sticky;top:0;z-index:50}
+h1{font-size:17px}h1 span{color:var(--g);font-size:12px;border:1px solid #10b98155;padding:2px 7px;border-radius:6px;margin-left:6px}
+button,select,input{background:#1e293b;color:var(--t);border:1px solid #334155;border-radius:6px;padding:6px 9px;font-size:12px}
+button{cursor:pointer;font-weight:600}button:hover{background:#334155}
+.pri{background:var(--g);color:#022c22;border-color:var(--g)}.dng{background:#ef444426;color:#fca5a5}.inc{background:#2563eb;border-color:#3b82f6}
+a.home{background:var(--bl);color:#fff;text-decoration:none;padding:6px 11px;border-radius:7px;font-weight:700}
+.wrap{padding:12px 14px;max-width:1400px;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.card{background:var(--p);border:1px solid var(--b);border-radius:10px;padding:10px}.card small{color:var(--m);display:block;font-size:10px;text-transform:uppercase;letter-spacing:.5px}.card b{font-size:18px}
+.pos{color:#34d399}.neg{color:#f87171}
+.box{background:var(--p);border:1px solid var(--b);border-radius:10px;padding:10px;margin-bottom:12px}.box h2{font-size:13px;margin-bottom:8px;color:#cbd5e1}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.form label{display:flex;flex-direction:column;gap:3px;color:var(--m);font-size:10px;font-weight:600}.form input,.form select{width:100%;color:#fff}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;align-items:center}.tabs button.on{background:var(--g);color:#022c22}
+.tw{overflow:auto;max-height:400px;border:1px solid var(--b);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:700px}th,td{padding:6px 8px;border-bottom:1px solid var(--b);text-align:right;white-space:nowrap}
+th{position:sticky;top:0;background:#16213a;color:#a5b4cf;font-size:11px}td:first-child,th:first-child,td.l,th.l{text-align:left}tr:hover td{background:#0f1a2e}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:900px){.two{grid-template-columns:1fr}}
+.bar{height:8px;background:#1e293b;border-radius:5px;overflow:hidden;min-width:90px}.bar i{display:block;height:100%;background:var(--g)}.bar i.over{background:var(--r)}
+.tag{padding:1px 6px;border-radius:5px;font-size:10px;font-weight:700}.I{background:#2563eb33;color:#93c5fd}.E{background:#ef444426;color:#f87171}
+.note{color:var(--m);font-size:11px;margin-top:6px}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:100;padding:10px}.modal.on{display:flex}
+.mc{background:var(--p);border:1px solid #334155;border-radius:12px;padding:14px;max-width:760px;width:100%;max-height:90vh;overflow:auto}.mc table{min-width:0}.mc td input{width:90px}
+.printhead{display:none}
+@media print{header,.noprint,.form,.modal{display:none!important}body{background:#fff;color:#000}.card,.box{background:#fff;border-color:#999;color:#000}th{background:#eee;color:#000;position:static}td,th{border-color:#bbb;color:#000}.tw{max-height:none;overflow:visible}.printhead{display:block;margin-bottom:8px}.pos{color:#060}.neg{color:#b00}.two{grid-template-columns:1fr 1fr}}
+
+.row-act button{padding:2px 7px}.sel{min-width:150px}
+</style></head><body>
+<header><h1>Daily Expense Manager<span>Free</span></h1><div><a class="home" href="index.html">← Home</a></div></header>
+<div class="wrap">
+<div class="cards"><div class="card"><small>Today</small><b id="kT">0</b></div><div class="card"><small>This month</small><b id="kM">0</b></div><div class="card"><small>This year</small><b id="kY">0</b></div><div class="card"><small>Average / day (month)</small><b id="kA">0</b></div></div>
+<div class="box noprint"><h2>Add daily expense</h2><div class="form">
+<label>Date<input type="date" id="fd"></label><label>Category<select id="fc"></select></label><label>Item / details<input id="fi" placeholder="e.g. Vegetables"></label>
+<label>Amount (₹)<input type="number" id="fa" min="0" step="0.01"></label><label>Paid by<select id="fp"><option>Cash</option><option>UPI</option><option>Card</option><option>Bank</option><option>Credit</option></select></label>
+<label>&nbsp;<button class="pri" id="add">+ Add</button></label></div>
+<div class="note">Tip: press Enter in the amount box to add quickly. <button id="nc" class="noprint">+ New category</button></div></div>
+<div class="box"><div class="tabs noprint"><label>Month <input type="month" id="fm"></label><label>Category <select id="ff"></select></label><label>Search <input id="fs" placeholder="item"></label>
+<button id="tdy">Today</button><button id="pr">🖨 Print</button><button id="csv">⬇ CSV</button><button id="bk">Backup</button><button id="rs">Restore</button><button class="dng" id="clr">Clear month</button><input type="file" id="rf" accept=".json" hidden></div>
+<div class="printhead"><h2>Daily Expense Report</h2><div id="ph"></div></div>
+<div class="tw"><table><thead><tr><th>Date</th><th class="l">Category</th><th class="l">Item</th><th class="l">Paid by</th><th>Amount</th><th class="noprint"></th></tr></thead><tbody id="tb"></tbody><tfoot><tr><th colspan="4">Total</th><th id="tt">0</th><th class="noprint"></th></tr></tfoot></table></div></div>
+<div class="box"><h2>Category-wise (selected month)</h2><div id="cat"></div></div><p class="note noprint">Your data is saved only in this browser on this device. Use Backup to keep a copy.</p></div>
+<script src="assets/js/app-nav.js?v=41"></script><script src="assets/js/candy3d.js?v=41" defer></script>
+<script>
+(function(){var K="ss_daily_expense_v1",$=function(i){return document.getElementById(i)},D;
+try{D=JSON.parse(localStorage[K]||"null")}catch(e){}D=D||{cats:["Food & Grocery","Vegetables & Fruits","Milk","Transport / Fuel","Mobile & Recharge","Electricity / Bills","Education","Medical","Shopping","Entertainment","Other"],rows:[]};
+function save(){try{localStorage[K]=JSON.stringify(D)}catch(e){}}
+var td=new Date(),iso=function(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)};
+function money(n){return "₹"+(Math.round(n*100)/100).toLocaleString("en-IN")}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function cats(){var o=D.cats.map(function(c){return"<option>"+esc(c)+"</option>"}).join("");$("fc").innerHTML=o;var v=$("ff").value;$("ff").innerHTML="<option value=''>All</option>"+o;$("ff").value=v}
+$("fd").value=iso(td);$("fm").value=iso(td).slice(0,7);cats();
+function sum(f){return D.rows.filter(f).reduce(function(a,r){return a+r.a},0)}
+function draw(){var m=$("fm").value,c=$("ff").value,q=$("fs").value.toLowerCase(),t=iso(td);
+$("kT").textContent=money(sum(function(r){return r.d==t}));$("kM").textContent=money(sum(function(r){return r.d.slice(0,7)==t.slice(0,7)}));$("kY").textContent=money(sum(function(r){return r.d.slice(0,4)==t.slice(0,4)}));
+var dm=m?new Date(m.slice(0,4),m.slice(5,7),0).getDate():30;$("kA").textContent=money(m?sum(function(r){return r.d.slice(0,7)==m})/dm:0);
+var L=D.rows.filter(function(r){return(!m||r.d.slice(0,7)==m)&&(!c||r.c==c)&&(!q||(r.i+r.c).toLowerCase().indexOf(q)>-1)}).sort(function(a,b){return a.d<b.d?1:-1});
+$("tb").innerHTML=L.map(function(r){return"<tr><td>"+r.d.split("-").reverse().join("-")+"</td><td class=l>"+esc(r.c)+"</td><td class=l>"+esc(r.i)+"</td><td class=l>"+esc(r.p)+"</td><td>"+money(r.a)+'</td><td class="noprint row-act"><button data-x="'+r.id+'">✕</button></td></tr>'}).join("")||"<tr><td colspan=6 class=l>No entries</td></tr>";
+var tot=L.reduce(function(a,r){return a+r.a},0);$("tt").textContent=money(tot);$("ph").textContent=(m||"All dates")+(c?" · "+c:"");
+var by={};L.forEach(function(r){by[r.c]=(by[r.c]||0)+r.a});var mx=Math.max.apply(null,Object.values(by).concat([1]));
+$("cat").innerHTML=Object.keys(by).sort(function(a,b){return by[b]-by[a]}).map(function(k){return'<div style="display:flex;gap:8px;align-items:center;margin:4px 0"><span style="width:160px">'+esc(k)+'</span><div class="bar" style="flex:1"><i style="width:'+by[k]/mx*100+'%"></i></div><b style="width:110px;text-align:right">'+money(by[k])+" ("+Math.round(by[k]/tot*100)+"%)</b></div>"}).join("")||"<span class=note>Nothing to show</span>"}
+function add(){var a=parseFloat($("fa").value);if(!(a>0)){$("fa").focus();return}D.rows.push({id:Date.now()+Math.random(),d:$("fd").value||iso(td),c:$("fc").value,i:$("fi").value.trim(),a:a,p:$("fp").value});save();$("fa").value="";$("fi").value="";$("fi").focus();if(D.rows[D.rows.length-1].d.slice(0,7)!=$("fm").value)$("fm").value=D.rows[D.rows.length-1].d.slice(0,7);draw()}
+$("add").onclick=add;$("fa").onkeydown=function(e){if(e.key=="Enter")add()};
+$("tb").onclick=function(e){var x=e.target.getAttribute("data-x");if(x&&confirm("Delete this entry?")){D.rows=D.rows.filter(function(r){return String(r.id)!=x});save();draw()}};
+["fm","ff","fs"].forEach(function(i){$(i).oninput=draw});$("tdy").onclick=function(){$("fm").value=iso(td).slice(0,7);$("ff").value="";$("fs").value="";draw()};
+$("nc").onclick=function(){var n=(prompt("New category name")||"").trim();if(n&&D.cats.indexOf(n)<0){D.cats.push(n);save();cats();$("fc").value=n}};
+$("pr").onclick=function(){window.print()};
+function dl(name,txt,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+$("csv").onclick=function(){var m=$("fm").value;dl("daily-expense-"+(m||"all")+".csv","Date,Category,Item,Paid by,Amount\n"+D.rows.filter(function(r){return!m||r.d.slice(0,7)==m}).map(function(r){return[r.d,r.c,r.i,r.p,r.a].map(function(v){return'"'+String(v).replace(/"/g,'""')+'"'}).join(",")}).join("\n"),"text/csv")};
+$("bk").onclick=function(){dl("daily-expense-backup.json",JSON.stringify(D),"application/json")};
+$("rs").onclick=function(){$("rf").click()};$("rf").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x.rows&&x.cats){D=x;save();cats();draw()}else alert("Not a valid backup")}catch(e){alert("Not a valid backup")}};r.readAsText(f)};
+$("clr").onclick=function(){var m=$("fm").value;if(m&&confirm("Delete ALL entries of "+m+"?")){D.rows=D.rows.filter(function(r){return r.d.slice(0,7)!=m});save();draw()}};
+draw()})();</script></body></html>

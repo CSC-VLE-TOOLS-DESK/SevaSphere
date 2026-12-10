@@ -57,7 +57,18 @@ input[type=range]{width:90px}input[type=number]{width:62px}#sg input[type=number
 #cm{position:fixed;z-index:10000;background:#fff;border:1px solid #c5d0e0;border-radius:8px;box-shadow:0 6px 24px #0004;padding:4px;min-width:210px}#cm div{padding:6px 12px;cursor:pointer;border-radius:5px}#cm div:hover{background:#e3efff}#cm hr{border:0;border-top:1px solid #dbe3ef;margin:4px 0}
 #sv{border-top:2px solid #1976d2;max-height:52%;overflow:auto;background:#f7faff;flex:none;padding:0 4px 4px}#sv .sh{padding:6px 2px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}#sv .sh b{width:100%;color:#0b3d91;font-size:12px}#sv .sh .b{padding:3px 7px;font-size:11px}
 #ppls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.pl{display:flex;align-items:center;gap:3px;border:1px solid #dbe3ef;border-radius:6px;padding:2px 4px;background:#fafcff;font-size:11px;cursor:pointer}.pl.empty{opacity:.4}.pl canvas{width:34px;height:24px;border:1px solid #c5d0e0;background:#fff;flex:none}
-@media(max-width:700px){#tools{width:90px}#lay{width:150px}}
+@media(max-width:700px){
+main{position:relative}
+#tools,#lay{position:absolute;top:0;bottom:0;z-index:30;box-shadow:0 0 14px rgba(0,0,0,.35)}
+#tools{left:0;width:150px!important}#lay{right:0;width:78vw!important;max-width:300px}
+#rz1,#rz2{display:none!important}
+header{gap:4px;padding:4px 6px}header h1{font-size:14px}header .b{padding:4px 6px;font-size:12px}
+.bar{padding:4px 6px;gap:6px}.g{padding-right:6px;border-right:0;max-width:100%}
+#pal{width:100%;gap:3px}#pal i,#rc i{width:24px;height:24px}
+#cur{width:52px;height:40px;margin-right:6px}#cur input{width:30px;height:30px}#cur input+input{left:20px;top:10px}
+.bar input[type=range]{max-width:120px}
+footer{font-size:11px;gap:4px 10px;padding:3px 6px}footer span:last-child{display:none}
+}
 </style></head><body>
 <header><a class="b" href="index.html" title="Back to SevaSphere home" style="text-decoration:none">← Home</a><h1>🎨 SevaSphere Paint</h1>
 <button class="b" id="nw">New</button><button class="b" id="op">Open</button><button class="b" id="sp">Save PNG</button><button class="b" id="sj">Save JPG</button><button class="b" id="pr" title="Ctrl+P">🖨 Print</button>
@@ -373,6 +384,7 @@ function rz(h,target,side,key,def,min,max){try{if(localStorage[key])target.style
 rz($('rz1'),$('tools'),1,'sp_tw3',142,100,300);rz($('rz2'),$('lay'),-1,'sp_lw2',270,170,Math.max(520,Math.round(innerWidth*.65)));
 function panel(btn,p,rzh){btn.onclick=()=>{const on=p.classList.toggle('hide');rzh.classList.toggle('hide',on);btn.classList.toggle('on',!on)}}
 panel($('tt'),$('tools'),$('rz1'));panel($('tl'),$('lay'),$('rz2'));
+if(innerWidth<=700){[['tt','tools','rz1'],['tl','lay','rz2']].forEach(a=>{$(a[1]).classList.add('hide');$(a[2]).classList.add('hide');$(a[0]).classList.remove('on')})}
 /* crop-to-layer slots (1-6), sheet layout, print */
 const items={},order=[1,2,3,4,5,6],PSZ={a4p:'A4 portrait',a4l:'A4 landscape',lp:'letter portrait',ll:'letter landscape',fit:'auto'};
 function clearPins(){quad=null;Object.values(items).forEach(i=>{i.rect=null;i.poly=null})}
@@ -661,5 +673,4 @@ $('padd').onclick=addPhotoFromCanvas;
 $('pcr').onclick=()=>{if(blank){toast('Open a photo first (Open or Ctrl+V)');return}
  if(tool!='crop'||!sel){setTool('crop');applyPhotoLock();drawOv();toast('Place the frame on the face, then press this button again');return}cropEdit()};
 init(1000,600);setTool('pencil');
-</script><script src="assets/js/ck-widget.js?v=420" defer></script>
-</body></html>
+</script></body></html>

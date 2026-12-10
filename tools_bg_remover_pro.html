@@ -42,7 +42,7 @@
 @media(max-width:620px){#nt .two{grid-template-columns:1fr}}</style>
   <link rel="stylesheet" href="assets/css/candy3d.css?v=41">
   <script src="assets/js/candy3d.js?v=41" defer></script>
-<link rel="stylesheet" href="assets/css/mobile-fix.css?v=420">
+<link rel="stylesheet" href="assets/css/mobile-fix.css?v=421">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -62,6 +62,7 @@
 <div class="row"><label>Colour match <span id="tv">30</span><input type="range" id="bgTol" min="5" max="150" value="30"></label>
 <label>Hair detail <span id="hv">8</span><input type="range" id="bgHair" min="0" max="30" value="8"></label><label>Edge softness (if hair detail 0)<input type="range" id="bgSf" min="0" max="40" value="10"></label>
 <label>Brush size <span id="bsv">30</span><input type="range" id="bgBs" min="5" max="120" value="30"></label></div>
+<div class="row"><label>Subject finding<select id="bgSeed"><option value="all">Everything that is not background (group photos, 2 or more people)</option><option value="centre">Centre person only</option></select></label><label>Background colour taken from<select id="bgSrc"><option value="top">Top and upper sides</option><option value="all">All four edges</option><option value="none">Only the colours I tap</option></select></label><label>Edge: shrink / grow <span id="ev">0</span><input type="range" id="bgEdge" min="-6" max="6" value="0"></label><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="bgSpeck" checked> Clean small specks and holes</label></div>
 <div class="note" id="bgPal">Colours being removed: –</div>
 <div class="note">How to use: (1) Upload. The top and upper sides of the photo are treated as background and the centre as the subject. (2) If something is wrongly removed (for example a white shirt on a white wall), choose <b>Mark SUBJECT</b> and paint a few strokes inside it, then it re-calculates. (3) If background is left, paint it with <b>Mark BACKGROUND</b>. (4) Use Hair detail 6–20 for hair edges. Tap a colour chip to remove it from the list.</div>
 <button class="btn g" id="bgReset">Reset settings</button><button class="btn g" id="bgClear">Clear photo</button><span id="bgMsg" class="note" style="margin-left:6px"></span><button class="btn" id="bgDl" style="display:none">Download</button>
@@ -79,8 +80,8 @@
     <h3 style="margin:16px 0 10px;color:var(--brand);font-size:1rem">More in Photo &amp; Image Tools</h3><div class="rel"><a href="tools_bg_remover.html">Background Remover</a><a href="tools_ai_bg_remover.html">AI Background Remover</a><a href="tools_ai_passport_studio.html">Passport Photo Studio</a><a href="tools_photo_resizer.html">Photo Resizer</a></div>
   </div></section>
   <footer id="site-footer"></footer>
-  <script src="assets/js/site.js?v=420"></script>
-  <script src="assets/js/chatbot-data.js?v=420" defer></script>
+  <script src="assets/js/site.js?v=421"></script>
+  <script src="assets/js/chatbot-data.js?v=421" defer></script>
   <script src="assets/js/chatbot.js?v=41" defer></script>
   <script>(function(){
 
@@ -94,11 +95,12 @@ const base=f=>f.name.replace(/\.[^.]+$/,"");
 const bc=$("bgC"),bx=bc.getContext("2d",{willReadFrequently:true}),oc=$("bgO"),ox=oc.getContext("2d");let P;
 let bgImg=null,bgName="image",D,O,A0,ov,W,H,N,pal=[];
 const hx=c=>"#"+c.map(v=>Math.round(v).toString(16).padStart(2,"0")).join("");
-function corners(){const a=D.data,m=new Map(),add=(x,y)=>{const j=(y*W+x)*4,k=(a[j]>>4)*256+(a[j+1]>>4)*16+(a[j+2]>>4);let e=m.get(k);if(!e){e=[0,0,0,0];m.set(k,e)}e[0]++;e[1]+=a[j];e[2]+=a[j+1];e[3]+=a[j+2]};
+function corners(mode){mode=mode||($("bgSrc")&&$("bgSrc").value)||"top";if(mode=="none")return[];const a=D.data,m=new Map(),add=(x,y)=>{const j=(y*W+x)*4,k=(a[j]>>4)*256+(a[j+1]>>4)*16+(a[j+2]>>4);let e=m.get(k);if(!e){e=[0,0,0,0];m.set(k,e)}e[0]++;e[1]+=a[j];e[2]+=a[j+1];e[3]+=a[j+2]};
   const th=Math.max(2,Math.round(H*.05)),tw=Math.max(2,Math.round(W*.03));
   for(let y=0;y<th;y++)for(let x=0;x<W;x+=2)add(x,y);
-  for(let y=0;y<H*.5;y+=2)for(let x=0;x<tw;x++){add(x,y);add(W-1-x,y)}
-  const L=[...m.values()].sort((p,q)=>q[0]-p[0]),top=L[0][0];
+  for(let y=0;y<(mode=="all"?H:H*.5);y+=2)for(let x=0;x<tw;x++){add(x,y);add(W-1-x,y)}
+  if(mode=="all")for(let y=H-th;y<H;y++)for(let x=0;x<W;x+=2)add(x,y);
+  if(!m.size)return[];const L=[...m.values()].sort((p,q)=>q[0]-p[0]),top=L[0][0];
   return L.filter(e=>e[0]>=top*.25).slice(0,3).map(e=>[e[1]/e[0],e[2]/e[0],e[3]/e[0]])}
 function showPal(){$("bgPal").innerHTML="Background colours (tap to remove): "+pal.map((c,i)=>`<span data-i="${i}" title="Remove" style="display:inline-block;width:20px;height:20px;border-radius:4px;border:1px solid #888;vertical-align:middle;cursor:pointer;background:${hx(c)}"></span>`).join(" ")}
 $("bgPal").onclick=e=>{const i=e.target.dataset&&e.target.dataset.i;if(i!=null&&pal.length>1){pal.splice(+i,1);showPal();bgRun()}};
@@ -114,6 +116,7 @@ function segment(dist,tol){
   for(const i of bord)if(dist[i]<=tol){seed(i,1);hasBorder=true}
   if(!hasBorder){const all=[];for(let x=0;x<W;x++)all.push(x,(H-1)*W+x);for(let y=0;y<H;y++)all.push(y*W,y*W+W-1);
     for(const i of all)if(dist[i]<=tol*.6){seed(i,1);hasBorder=true}if(!hasBorder)for(const i of all)seed(i,1)}
+  if(!hasFg&&$("bgSeed").value=="all"&&pal.length){let n=0;for(let i=0;i<N;i+=3)if(dist[i]>tol*1.6+12){seed(i,2);n++}hasFg=n>0}
   if(!hasFg){const cx=W>>1,rx=Math.round(W*.08),y0=Math.round(H*.4),y1=Math.round(H*.85);
     for(let y=y0;y<=y1;y++)for(let x=cx-rx;x<=cx+rx;x++){const i=y*W+x;if(x>=0&&y>=0&&x<W&&y<H&&dist[i]>tol*.6)seed(i,2)}}
   const cost=(i,j)=>{const p=i*4,q=j*4,d=Math.max(Math.abs(a[p]-a[q]),Math.abs(a[p+1]-a[q+1]),Math.abs(a[p+2]-a[q+2]));return d>3?d-3:0};
@@ -122,7 +125,14 @@ function segment(dist,tol){
     if(x<W-1&&!lab[i+1]){lab[i+1]=l;B[Math.max(L,cost(i,i+1))].push(i+1)}
     if(i>=W&&!lab[i-W]){lab[i-W]=l;B[Math.max(L,cost(i,i-W))].push(i-W)}
     if(i<N-W&&!lab[i+W]){lab[i+W]=l;B[Math.max(L,cost(i,i+W))].push(i+W)}}}
-  const rem=new Uint8Array(N);for(let i=0;i<N;i++)rem[i]=lab[i]==1?1:0;return rem}
+  const rem=new Uint8Array(N);for(let i=0;i<N;i++)rem[i]=lab[i]==1?1:0;if($("bgSpeck").checked)clean(rem);return rem}
+/* remove small subject specks and fill small background holes (marked areas are never changed) */
+function clean(rem){const lim=Math.max(30,Math.round(N*.0015)),seen=new Uint8Array(N),st=new Int32Array(N);
+  for(let s0=0;s0<N;s0++){if(seen[s0])continue;const v=rem[s0];let sp=0,cnt=0,edge=false;const comp=[];st[sp++]=s0;seen[s0]=1;
+    while(sp){const i=st[--sp];comp.push(i);cnt++;const x=i%W;if(x==0||x==W-1||i<W||i>=N-W)edge=true;
+      if(x>0&&!seen[i-1]&&rem[i-1]==v){seen[i-1]=1;st[sp++]=i-1}if(x<W-1&&!seen[i+1]&&rem[i+1]==v){seen[i+1]=1;st[sp++]=i+1}
+      if(i>=W&&!seen[i-W]&&rem[i-W]==v){seen[i-W]=1;st[sp++]=i-W}if(i<N-W&&!seen[i+W]&&rem[i+W]==v){seen[i+W]=1;st[sp++]=i+W}}
+    if(cnt<lim&&(v==0||!edge)){let mk=false;for(const i of comp)if(ov[i]){mk=true;break}if(!mk)for(const i of comp)rem[i]=v?0:1}}}
 function drawOrig(){P.data.set(D.data);const p=P.data;for(let i=0;i<N;i++){const m=ov[i];if(m){const j=i*4;if(m==2){p[j]*=.5;p[j+1]=p[j+1]*.5+127;p[j+2]*=.5}else{p[j]=p[j]*.5+127;p[j+1]*=.5;p[j+2]*=.5}}}ox.putImageData(P,0,0)}
 function bgRun(){
   if(!bgImg)return;$("tv").textContent=$("bgTol").value;$("bsv").textContent=$("bgBs").value;$("hv").textContent=$("bgHair").value;
@@ -151,6 +161,8 @@ function bgRun(){
       for(let c=0;c<3;c++)o[i*4+c]=al2<.1?F[c]:Math.min(255,Math.max(0,(C[c]-(1-al2)*Bc[c])/al2))}
   }else if(sf){
     for(let i=0;i<N;i++)if(!rem[i]){const x=i%W,nr=(x>0&&rem[i-1])||(x<W-1&&rem[i+1])||(i>=W&&rem[i-W])||(i<N-W&&rem[i+W]);if(nr)al[i]=A0[i]*Math.min(1,.5+dist[i]/(sf*4))}}
+  const eg=+$("bgEdge").value;$("ev").textContent=eg;
+  if(eg){const k=Math.abs(eg),sh=eg>0;let cur=al;for(let r=0;r<k;r++){const nx=new Float32Array(N);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;let v=cur[i];const t=y>0?cur[i-W]:(sh?0:v),b=y<H-1?cur[i+W]:(sh?0:v),l=x>0?cur[i-1]:(sh?0:v),rr=x<W-1?cur[i+1]:(sh?0:v);v=sh?Math.min(v,t,b,l,rr):Math.max(v,t,b,l,rr);nx[i]=sh?v:Math.min(v,A0[i])}cur=nx}for(let i=0;i<N;i++)al[i]=cur[i]}
   for(let i=0;i<N;i++){let v=al[i];if(ov[i]==1)v=0;else if(ov[i]==2){v=A0[i];o[i*4]=a[i*4];o[i*4+1]=a[i*4+1];o[i*4+2]=a[i*4+2]}o[i*4+3]=v}
   bx.putImageData(O,0,0);drawOrig();
 }
@@ -159,8 +171,8 @@ $("bgIn").onchange=async e=>{const f=e.target.files[0];if(!f)return;bgName=base(
   bx.clearRect(0,0,W,H);bx.drawImage(bgImg,0,0,W,H);D=bx.getImageData(0,0,W,H);O=bx.createImageData(W,H);oc.width=W;oc.height=H;P=ox.createImageData(W,H);
   A0=new Uint8Array(N);for(let i=0;i<N;i++)A0[i]=D.data[i*4+3];ov=new Uint8Array(N);pal=corners();showPal();$("bgDl").style.display="inline-block";bgRun()};
 let tm=0;const lazy=()=>{clearTimeout(tm);$("tv").textContent=$("bgTol").value;$("hv").textContent=$("bgHair").value;tm=setTimeout(bgRun,150)};
-["bgTol","bgSf","bgHair"].forEach(id=>$(id).oninput=lazy);$("bgBs").oninput=()=>$("bsv").textContent=$("bgBs").value;
-const DEF={bgTol:30,bgHair:8,bgSf:10,bgBs:30};
+["bgTol","bgSf","bgHair","bgEdge"].forEach(id=>$(id).oninput=lazy);["bgSeed","bgSpeck"].forEach(id=>$(id).onchange=()=>{if(bgImg)bgRun()});$("bgSrc").onchange=()=>{if(bgImg){pal=corners();showPal();bgRun()}};$("bgBs").oninput=()=>$("bsv").textContent=$("bgBs").value;
+const DEF={bgTol:30,bgHair:8,bgSf:10,bgBs:30,bgEdge:0};
 const msg=t=>{$("bgMsg").textContent=t;setTimeout(()=>{$("bgMsg").textContent=""},3000)};
 $("bgReset").onclick=()=>{try{for(const k in DEF)$(k).value=DEF[k];$("bgTool").value="pick";$("tv").textContent=30;$("hv").textContent=8;$("bsv").textContent=30;if(bgImg){ov.fill(0);pal=corners();showPal();bgRun()}msg("Reset done ✔ settings and brush marks cleared")}catch(e){msg("Reset error: "+e.message)}};
 $("bgClear").onclick=()=>{bgImg=null;$("bgIn").value="";bx.clearRect(0,0,bc.width,bc.height);ox.clearRect(0,0,oc.width,oc.height);$("bgPal").textContent="";$("bgDl").style.display="none";msg("Photo cleared. Choose a new photo.")};
@@ -187,6 +199,5 @@ $("bgDl").onclick=async()=>{const jpg=$("bgFmt").value=="jpeg",c=document.create
 
 })();</script>
   <script src="assets/js/demo-mode.js?v=41"></script>
-<script src="assets/js/ck-widget.js?v=420" defer></script>
 </body>
 </html>

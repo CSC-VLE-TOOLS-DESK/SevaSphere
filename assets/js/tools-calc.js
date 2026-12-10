@@ -27,18 +27,38 @@
 
   /* ================= Percentage ================= */
   T.percentage_calculator = function (root) {
-    var $ = wrap(root, sel('mode', 'What do you want to find?', [['of', 'X% of Y'], ['what', 'X is what % of Y'], ['chg', '% change from A to B'], ['add', 'Add X% to Y'], ['sub', 'Subtract X% from Y']], 'of') +
-      '<div class="field"><label for="a" id="la">X</label><input id="a" type="number" step="any" value="20"></div><div class="field"><label for="b" id="lb">Y</label><input id="b" type="number" step="any" value="500"></div>');
-    var lab = { of: ['Percentage (X)', 'Number (Y)'], what: ['Number (X)', 'Total (Y)'], chg: ['Old value (A)', 'New value (B)'], add: ['Percentage (X)', 'Number (Y)'], sub: ['Percentage (X)', 'Number (Y)'] };
+    var modes = [['of', 'X% of Y (example: 20% of 500)'], ['what', 'X is what % of Y'], ['whole', 'X is Y% of what number (find the total)'], ['chg', '% change from A to B'], ['pdiff', '% difference between A and B (against their average)'], ['add', 'Add X% to Y'], ['sub', 'Subtract X% from Y'],
+      ['comm', 'Commission / adviser income: rate % of business'], ['commr', 'Commission rate: commission is what % of business'], ['commb', 'Business needed to earn a commission at a rate'],
+      ['gstadd', 'GST: add GST to an amount'], ['gstrem', 'GST: take GST out of an amount (price includes GST)'], ['disc', 'Discount: price and discount %'], ['pl', 'Profit or loss %: cost and selling price'], ['sell', 'Selling price for a profit % on cost'], ['marks', 'Marks percentage: marks and total'], ['target', 'Marks needed for a target %'], ['inc', 'Increase by X% then bring back (reverse %)']];
+    var $ = wrap(root, sel('mode', 'What do you want to find?', modes, 'of') +
+      '<div class="field"><label for="a" id="la">X</label><input id="a" type="number" step="any" value="20"></div><div class="field"><label for="b" id="lb">Y</label><input id="b" type="number" step="any" value="500"></div><p class="hint" id="ex"></p>');
+    var lab = { of: ['Percentage (X)', 'Number (Y)', 'Example: 20% of 500 = 100'], what: ['Number (X)', 'Total (Y)', 'Example: 45 is 9% of 500'], whole: ['Number (X)', 'Percentage (Y)', 'Example: 50 is 25% of 200'], chg: ['Old value (A)', 'New value (B)', 'Example: 80 to 100 = 25% increase'], pdiff: ['Value A', 'Value B', 'Example: 80 and 120 differ by 40%'],
+      add: ['Percentage (X)', 'Number (Y)', 'Example: add 18% to 1000 = 1180'], sub: ['Percentage (X)', 'Number (Y)', 'Example: subtract 10% from 1000 = 900'],
+      comm: ['Commission rate % ', 'Business amount (Rs)', 'Example: an adviser gets 12.5% commission. In June he did Rs 100000 business, so he gets Rs 12500'], commr: ['Commission received (Rs)', 'Business amount (Rs)', 'Example: Rs 12500 on Rs 100000 business = 12.5%'], commb: ['Commission rate %', 'Commission wanted (Rs)', 'Example: to earn Rs 12500 at 12.5% he needs Rs 100000 business'],
+      gstadd: ['GST rate %', 'Amount without GST (Rs)', 'Example: 18% on Rs 1000 = Rs 180 GST, total Rs 1180'], gstrem: ['GST rate %', 'Amount with GST (Rs)', 'Example: Rs 1180 with 18% GST = Rs 1000 + Rs 180'], disc: ['Discount %', 'Price (Rs)', 'Example: 15% off Rs 2000 = you pay Rs 1700'],
+      pl: ['Cost price (Rs)', 'Selling price (Rs)', 'Example: cost 800, sold 1000 = 25% profit'], sell: ['Profit % wanted', 'Cost price (Rs)', 'Example: 20% profit on cost 500 = sell at 600'], marks: ['Marks obtained', 'Total marks', 'Example: 432 out of 500 = 86.4%'], target: ['Target %', 'Total marks', 'Example: 60% of 500 marks = 300 marks needed'], inc: ['Percentage (X)', 'Number (Y)', 'Example: 1000 up 25% = 1250. To come back, it must fall 20%'] };
     bind(root, ['mode', 'a', 'b'], function () {
-      var m = $('#mode').value, a = num($('#a').value), b = num($('#b').value); $('#la').textContent = lab[m][0]; $('#lb').textContent = lab[m][1];
+      var m = $('#mode').value, a = num($('#a').value), b = num($('#b').value); $('#la').textContent = lab[m][0]; $('#lb').textContent = lab[m][1]; $('#ex').textContent = lab[m][2];
       if (isNaN(a) || isNaN(b)) { $('#out').innerHTML = '<p class="hint">Enter both numbers.</p>'; return; }
-      var f = function (v) { return (Math.round(v * 10000) / 10000).toLocaleString('en-IN'); }, r;
+      var f = function (v) { return (Math.round(v * 10000) / 10000).toLocaleString('en-IN'); }, rs = function (v) { return 'Rs ' + f(v); }, r, z = function (t) { $('#out').innerHTML = '<p class="err">' + t + '</p>'; };
       if (m === 'of') r = [[a + '% of ' + b, f(a * b / 100)]];
-      else if (m === 'what') { if (b === 0) { $('#out').innerHTML = '<p class="err">Total cannot be zero.</p>'; return; } r = [[a + ' is what % of ' + b, f(a / b * 100) + '%']]; }
-      else if (m === 'chg') { if (a === 0) { $('#out').innerHTML = '<p class="err">Old value cannot be zero.</p>'; return; } var c = (b - a) / Math.abs(a) * 100; r = [[c >= 0 ? 'Increase' : 'Decrease', f(Math.abs(c)) + '%'], ['Difference', f(b - a)]]; }
+      else if (m === 'what') { if (b === 0) return z('Total cannot be zero.'); r = [[a + ' is what % of ' + b, f(a / b * 100) + '%']]; }
+      else if (m === 'whole') { if (b === 0) return z('Percentage cannot be zero.'); r = [['The total number', f(a / b * 100)]]; }
+      else if (m === 'chg') { if (a === 0) return z('Old value cannot be zero.'); var c = (b - a) / Math.abs(a) * 100; r = [[c >= 0 ? 'Increase' : 'Decrease', f(Math.abs(c)) + '%'], ['Difference', f(b - a)]]; }
+      else if (m === 'pdiff') { var av = (a + b) / 2; if (av === 0) return z('The average cannot be zero.'); r = [['Percentage difference', f(Math.abs(a - b) / Math.abs(av) * 100) + '%'], ['Average of the two', f(av)], ['Difference', f(Math.abs(a - b))]]; }
       else if (m === 'add') r = [['Amount added', f(b * a / 100)], ['Final value', f(b * (1 + a / 100))]];
-      else r = [['Amount removed', f(b * a / 100)], ['Final value', f(b * (1 - a / 100))]];
+      else if (m === 'sub') r = [['Amount removed', f(b * a / 100)], ['Final value', f(b * (1 - a / 100))]];
+      else if (m === 'comm') r = [['Commission earned', rs(b * a / 100)], ['Business amount', rs(b)], ['Business left after commission', rs(b - b * a / 100)]];
+      else if (m === 'commr') { if (b === 0) return z('Business amount cannot be zero.'); r = [['Commission rate', f(a / b * 100) + '%']]; }
+      else if (m === 'commb') { if (a === 0) return z('Rate cannot be zero.'); r = [['Business needed', rs(b / a * 100)]]; }
+      else if (m === 'gstadd') r = [['GST amount', rs(b * a / 100)], ['Total with GST', rs(b * (1 + a / 100))], ['CGST + SGST (half each)', rs(b * a / 200) + ' + ' + rs(b * a / 200)]];
+      else if (m === 'gstrem') { var base = b / (1 + a / 100); r = [['Amount without GST', rs(base)], ['GST amount', rs(b - base)], ['CGST + SGST (half each)', rs((b - base) / 2) + ' + ' + rs((b - base) / 2)]]; }
+      else if (m === 'disc') r = [['You save', rs(b * a / 100)], ['You pay', rs(b * (1 - a / 100))]];
+      else if (m === 'pl') { if (a === 0) return z('Cost price cannot be zero.'); var pf = b - a; r = [[pf >= 0 ? 'Profit' : 'Loss', rs(Math.abs(pf))], [pf >= 0 ? 'Profit % on cost' : 'Loss % on cost', f(Math.abs(pf) / a * 100) + '%'], ['Margin on selling price', b ? f(pf / b * 100) + '%' : '-']]; }
+      else if (m === 'sell') r = [['Selling price', rs(b * (1 + a / 100))], ['Profit', rs(b * a / 100)]];
+      else if (m === 'marks') { if (b === 0) return z('Total marks cannot be zero.'); var pc = a / b * 100; r = [['Percentage', f(pc) + '%'], ['Marks lost', f(b - a)], ['Division', pc >= 60 ? 'First (60% and above)' : pc >= 45 ? 'Second (45% to 59.99%)' : pc >= 33 ? 'Third (33% to 44.99%)' : 'Below pass marks']]; }
+      else if (m === 'target') r = [['Marks needed', f(b * a / 100)], ['Out of', f(b)]];
+      else { var up = b * (1 + a / 100); r = [['After increase', f(up)], ['To come back to ' + f(b) + ' it must fall by', f(a / (100 + a) * 100) + '%']]; }
       $('#out').innerHTML = res(r);
     });
   };

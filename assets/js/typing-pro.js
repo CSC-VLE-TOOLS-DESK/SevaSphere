@@ -51,6 +51,7 @@
     '.tp .k small{font-size:.62rem;opacity:.7}.tp .k.on{transform:translateY(2px) scale(1.08);box-shadow:0 0 0 4px rgba(245,158,11,.55);background:#fef3c7!important;animation:tpp .7s infinite}.tp .k.wide{max-width:none;flex:2.2 1 0}.tp .k.space{max-width:none;flex:7 1 0}@keyframes tpp{50%{box-shadow:0 0 0 7px rgba(245,158,11,.25)}}' +
     '.tp .hint{background:#eef3ff;border:2px solid #d8e3ff;border-radius:14px;padding:10px 14px;margin-top:10px;font-weight:700;color:#1a3fa6;text-align:center}.tp .hands{max-width:520px;margin:8px auto 0;display:block}.tp .fing{transition:all .12s}.tp .fing.on{stroke:#111;stroke-width:3;filter:drop-shadow(0 0 6px #f59e0b)}' +
     '.tp .res{background:#ecfdf5;border:3px solid #22c55e;border-radius:18px;padding:16px;margin-top:12px;text-align:center}.tp .res h3{margin:0 0 8px;color:#15803d}.tp .leg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px;font-size:.78rem}.tp .leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}' +
+    '.tp .zm{display:inline-flex;gap:4px;margin-right:8px}.tp .zm .btn2{padding:4px 10px;min-width:34px}'+
     '@media(max-width:560px){.tp .k{height:38px;font-size:.7rem}.tp .k small{display:none}.tp .st b{font-size:1.15rem}.tp .text{font-size:1.15rem}}';
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function rnd(n) { return Math.floor(Math.random() * n); }
@@ -75,12 +76,20 @@
   window.TypingPro = function (root) {
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var S = { mode: 'lesson', lang: 'en', dur: 60, li: 0, target: '', start: 0, keys: 0, bad: 0, done: false, timer: 0, builtin: true };
-    root.innerHTML = '<div class="tp"><div class="row" id="tp-m"><button class="tab" data-m="lesson" type="button">Lessons</button><button class="tab" data-m="test" type="button">Speed Test</button><span style="flex:1"></span><button class="tab" data-l="en" type="button">English</button><button class="tab" data-l="hi" type="button">हिंदी</button></div>' +
+    root.innerHTML = '<div class="tp"><div class="row" id="tp-m"><button class="tab" data-m="lesson" type="button">Lessons</button><button class="tab" data-m="test" type="button">Speed Test</button><span style="flex:1"></span><span class="zm" role="group" aria-label="Screen size"><button class="btn2" id="zm-m" type="button" aria-label="Smaller" title="Make the whole page smaller">&minus;</button><button class="btn2" id="zm-v" type="button" title="Back to 100%">100%</button><button class="btn2" id="zm-p" type="button" aria-label="Bigger" title="Make the whole page bigger">+</button><button class="btn2" id="zm-f" type="button" title="Fit to this screen">Fit</button></span><button class="tab" data-l="en" type="button">English</button><button class="tab" data-l="hi" type="button">हिंदी</button></div>' +
       '<div class="row"><select id="tp-sel" aria-label="Choose lesson or time"></select><button class="btn2" id="tp-new" type="button">New text</button><label id="tp-bl" style="font-size:.85rem"><input type="checkbox" id="tp-bi" checked> Built-in Hindi keyboard (Inscript)</label></div>' +
       '<div class="stats"><div class="st"><b id="s-w">0</b><small>Speed (WPM)</small></div><div class="st"><b id="s-a">100%</b><small>Accuracy</small></div><div class="st"><b id="s-e">0</b><small>Mistakes</small></div><div class="st"><b id="s-t">0:00</b><small id="s-tl">Time</small></div></div>' +
       '<div class="text" id="tp-text" aria-live="off"></div><textarea id="tp-in" rows="3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type here" placeholder="Click here and start typing. The timer starts with your first key."></textarea>' +
       '<div class="hint" id="tp-hint"></div><div class="kb" id="tp-kb"></div><svg class="hands" id="tp-hands" viewBox="0 0 420 150" role="img" aria-label="Finger guide"></svg><div class="leg" id="tp-leg"></div><div id="tp-res"></div></div>';
     var $ = function (s) { return root.querySelector(s); };
+    /* screen size: + / - / Fit, remembered on this device */
+    (function () {
+      var tp = root.querySelector('.tp'), z = 1, key = 'typing_zoom';
+      try { z = parseFloat(localStorage.getItem(key)) || 1; } catch (e) { }
+      function set(v, keep) { z = Math.max(0.5, Math.min(2, Math.round(v * 20) / 20)); tp.style.zoom = z; if (!('zoom' in document.documentElement.style)) { tp.style.transform = 'scale(' + z + ')'; tp.style.transformOrigin = 'top center'; } $('#zm-v').textContent = Math.round(z * 100) + '%'; if (!keep) { try { localStorage.setItem(key, z); } catch (e) { } } }
+      function fit() { var w = Math.min(root.clientWidth || window.innerWidth, window.innerWidth), h = window.innerHeight, need = 780; set(Math.max(0.5, Math.min(1.3, Math.min(w / need, h / 820)))); }
+      $('#zm-m').onclick = function () { set(z - 0.1); }; $('#zm-p').onclick = function () { set(z + 0.1); }; $('#zm-v').onclick = function () { set(1); }; $('#zm-f').onclick = fit; set(z, true);
+    })();
     /* keyboard */
     var kb = $('#tp-kb'), keyEls = {};
     function buildKB() {
