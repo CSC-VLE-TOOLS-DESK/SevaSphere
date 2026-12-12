@@ -1,0 +1,6 @@
+v43 (12 Dec 2026)
+- New tool: Punya Hisab (punya-hisab.html), in Ledger & Khata Books.
+  * Partners (with optional share weight), contributions, shared purchases paid from the common fund or by a partner.
+  * Final settlement: each partner's share, what they gave, who pays whom, and a WhatsApp summary to copy.
+  * Hindi and English labels. Many programmes can be kept. Data is saved in this browser only.
+- Card added to cat-ledger.html and sitemap.xml.

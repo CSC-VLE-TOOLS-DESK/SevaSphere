@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Punya Hisab – Satsang &amp; Holy Work Expense Ledger — SevaSphere</title>
+<meta name="description" content="Free expense ledger for partners organising a satsang, sawamani, parents’ death ceremony or yearly programme. Record contributions and shared purchases and get the final equal settlement. Hindi and English.">
+<link rel="canonical" href="https://csc-vle-tools-desk.github.io/SevaSphere/punya-hisab.html">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0b0f19;--card:#131c2e;--ink:#f1f5f9;--mute:#8294ad;--line:#1e293b;--acc:#fb923c;--ok:#34d399;--bad:#f87171;--chip:#1e293b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Noto Sans Devanagari","Segoe UI",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:14px}
+h1{font-size:20px;margin:4px 0 2px;color:var(--acc)} h2{font-size:16px;margin:0 0 8px}
+.sub{color:var(--mute);font-size:13px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+input,select,button,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-width:0}
+input,select{flex:1 1 120px} button{cursor:pointer;background:var(--chip)} button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.scroll{overflow-x:auto} table{border-collapse:collapse;width:100%;min-width:420px} th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);font-size:14px} th{color:var(--mute);font-weight:600}
+.num{text-align:right;white-space:nowrap}.ok{color:var(--ok)}.bad{color:var(--bad)}.x{padding:0 6px;color:var(--bad)}
+.total{display:flex;flex-wrap:wrap;gap:8px}.total div{flex:1 1 130px;background:var(--chip);border-radius:8px;padding:8px}.total b{display:block;font-size:17px}
+textarea{width:100%;min-height:120px;box-sizing:border-box}
+header{display:flex;gap:10px;align-items:center;padding:10px 14px;background:#0f172a;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+a.home{background:#2563eb;color:#fff;text-decoration:none;padding:6px 11px;border-radius:7px;font-weight:700}
+header b{font-size:16px}
+button.p{color:#1c0a00}
+</style>
+</head>
+<body>
+<header><a class="home" href="index.html">🏠 Home</a><b>🪔 Punya Hisab</b></header>
+<main>
+<h1>🪔 पुण्य कार्य हिसाब बही</h1>
+<div class="sub">Holy Work Expense Ledger · सत्संग, सवामणी, माता-पिता का मृत्यु कार्य, वार्षिक कार्यक्रम, आदि</div>
+<div id="app"></div>
+</main>
+<script>
+const KEY = 'punya-hisab-v1';
+const TYPES = ['सत्संग / Satsang', 'सवामणी / Sawamani', 'माता-पिता मृत्यु कार्य / Parents’ death ceremony', 'वार्षिक कार्यक्रम / Yearly programme', 'अन्य / Other'];
+const CATS = ['भोजन / Food', 'सामग्री / Samagri', 'टेंट-सजावट / Tent & decor', 'दान-दक्षिणा / Daan', 'यातायात / Transport', 'अन्य / Other'];
+let db = { programs: [], active: '' };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.programs) db = s; } catch (e) {}
+const uid = () => Math.random().toString(36).slice(2, 9);
+const today = () => new Date().toISOString().slice(0, 10);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const money = (n) => '₹' + Number(n).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} };
+if (!db.programs.length) newProgram();
+function newProgram() {
+  const p = { id: uid(), name: 'नया कार्यक्रम / New programme', type: TYPES[0], date: today(), place: '', holder: '', partners: [], contribs: [], items: [] };
+  db.programs.push(p); db.active = p.id;
+}
+const prog = () => db.programs.find((p) => p.id === db.active) || db.programs[0];
+const nameOf = (p, id) => (id === 'fund' ? 'साझा कोष / Common fund' : (p.partners.find((x) => x.id === id) || { name: '?' }).name);
+
+// Equal (or weighted) final settlement.
+function compute(p) {
+  const expense = p.items.reduce((n, i) => n + i.amt, 0);
+  const cash = p.contribs.reduce((n, c) => n + c.amt, 0) - p.items.filter((i) => i.by === 'fund').reduce((n, i) => n + i.amt, 0);
+  const weight = p.partners.reduce((n, x) => n + x.w, 0) || 1;
+  const holder = p.holder || (p.partners[0] && p.partners[0].id);
+  const rows = p.partners.map((x) => {
+    const gave = p.contribs.filter((c) => c.pid === x.id).reduce((n, c) => n + c.amt, 0);
+    const paid = p.items.filter((i) => i.by === x.id).reduce((n, i) => n + i.amt, 0);
+    const share = expense * x.w / weight;
+    return { x, gave, paid, share, net: gave + paid - share - (x.id === holder ? cash : 0) };
+  });
+  const give = rows.filter((r) => r.net < -0.005).map((r) => ({ id: r.x.id, left: -r.net }));
+  const get = rows.filter((r) => r.net > 0.005).map((r) => ({ id: r.x.id, left: r.net }));
+  const moves = [];
+  give.forEach((g) => get.forEach((r) => {
+    const a = Math.min(g.left, r.left);
+    if (a > 0.005) { moves.push({ from: g.id, to: r.id, amt: Math.round(a * 100) / 100 }); g.left -= a; r.left -= a; }
+  }));
+  return { expense, cash, rows, moves, holder, contrib: p.contribs.reduce((n, c) => n + c.amt, 0) };
+}
+
+function summary(p, r) {
+  const L = [`🪔 ${p.name}`, `${p.type} · ${p.date}${p.place ? ' · ' + p.place : ''}`, '',
+    `कुल खर्च / Total expense: ${money(r.expense)}`, `कुल सहयोग / Total contributions: ${money(r.contrib)}`, '', 'हिसाब / Settlement:'];
+  r.rows.forEach((x) => L.push(`• ${x.x.name}: हिस्सा ${money(x.share)}, दिया ${money(x.gave + x.paid)} → ${x.net >= 0.005 ? 'पाएंगे ' + money(x.net) : x.net <= -0.005 ? 'देना है ' + money(-x.net) : 'बराबर'}`));
+  if (r.moves.length) { L.push('', 'किसको कितना देना है / Who pays whom:'); r.moves.forEach((m) => L.push(`${nameOf(p, m.from)} → ${nameOf(p, m.to)}: ${money(m.amt)}`)); }
+  return L.join('\n');
+}
+
+function render() {
+  const p = prog(), r = compute(p), pOpts = p.partners.map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join('');
+  const sel = (arr, v) => arr.map((o) => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('');
+  document.getElementById('app').innerHTML = `
+  <div class="card"><h2>कार्यक्रम / Programme</h2>
+    <div class="row"><select data-f="pick">${db.programs.map((q) => `<option value="${q.id}"${q.id === p.id ? ' selected' : ''}>${esc(q.name)}</option>`).join('')}</select>
+      <button data-a="newp">＋ नया / New</button><button data-a="delp">🗑 हटाएं / Delete</button></div>
+    <div class="row"><input data-f="name" value="${esc(p.name)}" placeholder="नाम / Name"><select data-f="type">${sel(TYPES, p.type)}</select></div>
+    <div class="row"><input type="date" data-f="date" value="${p.date}"><input data-f="place" value="${esc(p.place)}" placeholder="स्थान / Place"></div></div>
+
+  <div class="card"><h2>साझेदार / Partners</h2>
+    <div class="row"><input id="pn" placeholder="नाम / Name"><input id="pw" type="number" min="0.5" step="0.5" value="1" title="हिस्सा / Share weight (1 = बराबर / equal)"><button class="p" data-a="addpartner">जोड़ें / Add</button></div>
+    <div class="scroll"><table><tr><th>नाम</th><th class="num">हिस्सा / Weight</th><th></th></tr>
+    ${p.partners.map((x) => `<tr><td>${esc(x.name)}</td><td class="num">${x.w}</td><td><button class="x" data-a="delpartner" data-id="${x.id}">✕</button></td></tr>`).join('') || '<tr><td colspan="3">पहले साझेदार जोड़ें / Add partners first</td></tr>'}</table></div>
+    ${p.partners.length ? `<div class="row">कोष किसके पास है / Fund held by: <select data-f="holder">${p.partners.map((x) => `<option value="${x.id}"${x.id === r.holder ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>` : ''}</div>
+
+  <div class="card"><h2>सहयोग राशि / Contributions</h2>
+    <div class="row"><select id="cp">${pOpts}</select><input id="ca" type="number" min="0" placeholder="राशि / Amount ₹"><input id="cn" placeholder="नोट / Note"><button class="p" data-a="addc">जोड़ें / Add</button></div>
+    <div class="scroll"><table>${p.contribs.map((c) => `<tr><td>${esc(nameOf(p, c.pid))}</td><td>${esc(c.note)}</td><td class="num">${money(c.amt)}</td><td><button class="x" data-a="delc" data-id="${c.id}">✕</button></td></tr>`).join('') || '<tr><td>अभी कोई सहयोग नहीं / None yet</td></tr>'}</table></div></div>
+
+  <div class="card"><h2>खरीदारी व खर्च / Purchases &amp; expenses</h2>
+    <div class="row"><input id="in" placeholder="वस्तु / Item (जैसे घी, टेंट)"><input id="ia" type="number" min="0" placeholder="राशि / Amount ₹"></div>
+    <div class="row"><select id="ib"><option value="fund">साझा कोष से / From common fund</option>${p.partners.map((x) => `<option value="${x.id}">${esc(x.name)} ने दिया / paid</option>`).join('')}</select><select id="ic">${sel(CATS)}</select><button class="p" data-a="addi">जोड़ें / Add</button></div>
+    <div class="scroll"><table><tr><th>वस्तु</th><th>श्रेणी</th><th>भुगतान</th><th class="num">राशि</th><th></th></tr>
+    ${p.items.map((i) => `<tr><td>${esc(i.name)}</td><td>${esc(i.cat)}</td><td>${esc(nameOf(p, i.by))}</td><td class="num">${money(i.amt)}</td><td><button class="x" data-a="deli" data-id="${i.id}">✕</button></td></tr>`).join('') || '<tr><td colspan="5">अभी कोई खर्च नहीं / No expenses yet</td></tr>'}</table></div></div>
+
+  <div class="card"><h2>अंतिम हिसाब / Final settlement</h2>
+    <div class="total"><div>कुल खर्च / Expense<b>${money(r.expense)}</b></div><div>कुल सहयोग / Contributions<b>${money(r.contrib)}</b></div><div>कोष में शेष / Fund cash left<b>${money(r.cash)}</b></div></div>
+    <div class="scroll"><table><tr><th>साझेदार</th><th class="num">हिस्सा / Share</th><th class="num">दिया / Gave</th><th class="num">हिसाब / Balance</th></tr>
+    ${r.rows.map((x) => `<tr><td>${esc(x.x.name)}</td><td class="num">${money(x.share)}</td><td class="num">${money(x.gave + x.paid)}</td><td class="num ${x.net > 0.005 ? 'ok' : x.net < -0.005 ? 'bad' : ''}">${x.net > 0.005 ? 'पाएंगे ' + money(x.net) : x.net < -0.005 ? 'देना है ' + money(-x.net) : 'बराबर'}</td></tr>`).join('')}</table></div>
+    <h2 style="margin-top:10px">किसको कितना देना है / Who pays whom</h2>
+    ${r.moves.map((m) => `<div>➜ <b>${esc(nameOf(p, m.from))}</b> → <b>${esc(nameOf(p, m.to))}</b>: ${money(m.amt)}</div>`).join('') || '<div>सब बराबर है / All settled</div>'}
+    <h2 style="margin-top:10px">WhatsApp सारांश / Summary</h2>
+    <textarea id="sum" readonly>${esc(summary(p, r))}</textarea>
+    <div class="row"><button data-a="copy">📋 कॉपी / Copy</button><span id="cs" class="sub"></span></div></div>`;
+}
+
+function num(id) { const v = parseFloat(document.getElementById(id).value); return v > 0 ? v : 0; }
+const actions = {
+  newp() { newProgram(); },
+  delp() { if (db.programs.length > 1 && confirmTwice('delp')) { db.programs = db.programs.filter((q) => q.id !== db.active); db.active = db.programs[0].id; } },
+  addpartner() { const n = document.getElementById('pn').value.trim(), w = num('pw') || 1; if (n) prog().partners.push({ id: uid(), name: n, w }); },
+  delpartner(id) { const p = prog(); p.partners = p.partners.filter((x) => x.id !== id); p.contribs = p.contribs.filter((c) => c.pid !== id); p.items.forEach((i) => { if (i.by === id) i.by = 'fund'; }); },
+  addc() { const a = num('ca'), pid = document.getElementById('cp').value; if (a && pid) prog().contribs.push({ id: uid(), pid, amt: a, note: document.getElementById('cn').value.trim() }); },
+  delc(id) { const p = prog(); p.contribs = p.contribs.filter((c) => c.id !== id); },
+  addi() { const a = num('ia'), n = document.getElementById('in').value.trim(); if (a && n) prog().items.push({ id: uid(), name: n, amt: a, by: document.getElementById('ib').value, cat: document.getElementById('ic').value }); },
+  deli(id) { const p = prog(); p.items = p.items.filter((i) => i.id !== id); },
+  copy() {
+    const t = document.getElementById('sum'), s = document.getElementById('cs'); t.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => { s.textContent = 'कॉपी हो गया / Copied'; }, () => { s.textContent = 'ऊपर का टेक्स्ट चुनकर कॉपी करें / Select the text and copy'; });
+  }
+};
+// Two-click confirmation, because dialogs are blocked in published pages.
+let armed = '';
+function confirmTwice(k) { if (armed === k) { armed = ''; return true; } armed = k; setTimeout(() => { armed = ''; }, 3000); alertBtn(); return false; }
+function alertBtn() { const b = document.querySelector('[data-a=delp]'); if (b) b.textContent = 'फिर दबाएं / Click again'; }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-a]'); if (!b || !actions[b.dataset.a]) return;
+  const keep = b.dataset.a === 'copy' || (b.dataset.a === 'delp' && armed);
+  actions[b.dataset.a](b.dataset.id); if (!keep) { save(); render(); }
+});
+document.addEventListener('change', (e) => {
+  const f = e.target.dataset.f, p = prog(); if (!f) return;
+  if (f === 'pick') db.active = e.target.value; else p[f] = f === 'holder' ? e.target.value : e.target.value;
+  save(); render();
+});
+render();
+</script>
+</body>
+</html>
