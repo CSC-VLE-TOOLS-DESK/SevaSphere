@@ -38,6 +38,7 @@ button.p{color:#1c0a00}
 const KEY = 'punya-hisab-v1';
 const TYPES = ['सत्संग / Satsang', 'सवामणी / Sawamani', 'माता-पिता मृत्यु कार्य / Parents’ death ceremony', 'वार्षिक कार्यक्रम / Yearly programme', 'अन्य / Other'];
 const CATS = ['भोजन / Food', 'सामग्री / Samagri', 'टेंट-सजावट / Tent & decor', 'दान-दक्षिणा / Daan', 'यातायात / Transport', 'अन्य / Other'];
+const MODES = ['नकद / Cash', 'UPI', 'चेक / Cheque', 'बैंक / Bank'];
 let db = { programs: [], active: '' };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.programs) db = s; } catch (e) {}
 const uid = () => Math.random().toString(36).slice(2, 9);
@@ -45,6 +46,18 @@ const today = () => new Date().toISOString().slice(0, 10);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const money = (n) => '₹' + Number(n).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} };
+db.lists = db.lists || {}; db.last = db.last || {};
+['type', 'cat', 'mode', 'item'].forEach((k) => { db.lists[k] = db.lists[k] || []; });
+const DEF = { type: TYPES, cat: CATS, mode: MODES };
+const options = (k) => DEF[k].concat(db.lists[k]);
+let adding = '', held = {};
+// Drop-down with a built-in "Add new" choice; new names are remembered for next time.
+function picker(k, attrs, value) {
+  if (adding === k) return `<span class="row" style="flex:1 1 240px"><input id="addv" placeholder="नया नाम / New name"><button class="p" data-a="addopt" data-id="${k}">OK</button><button data-a="cancelopt">✕</button>${db.lists[k].map((x, i) => `<button class="x" data-a="rmopt" data-id="${k}:${i}" title="हटाएं / Remove">${esc(x)} ✕</button>`).join('')}</span>`;
+  const list = options(k), v = value || db.last[k] || list[0];
+  return `<select ${attrs} data-pick="${k}">${(list.includes(v) ? list : list.concat(v)).map((o) => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}<option value="__new__">＋ नया जोड़ें / Add new…</option></select>`;
+}
+const uniq = (a) => [...new Set(a.filter(Boolean))];
 if (!db.programs.length) newProgram();
 function newProgram() {
   const p = { id: uid(), name: 'नया कार्यक्रम / New programme', type: TYPES[0], date: today(), place: '', holder: '', partners: [], contribs: [], items: [] };
@@ -90,8 +103,8 @@ function render() {
   <div class="card"><h2>कार्यक्रम / Programme</h2>
     <div class="row"><select data-f="pick">${db.programs.map((q) => `<option value="${q.id}"${q.id === p.id ? ' selected' : ''}>${esc(q.name)}</option>`).join('')}</select>
       <button data-a="newp">＋ नया / New</button><button data-a="delp">🗑 हटाएं / Delete</button></div>
-    <div class="row"><input data-f="name" value="${esc(p.name)}" placeholder="नाम / Name"><select data-f="type">${sel(TYPES, p.type)}</select></div>
-    <div class="row"><input type="date" data-f="date" value="${p.date}"><input data-f="place" value="${esc(p.place)}" placeholder="स्थान / Place"></div></div>
+    <div class="row"><input data-f="name" value="${esc(p.name)}" placeholder="नाम / Name">${picker('type', 'data-f="type"', p.type)}</div>
+    <div class="row"><input type="date" data-f="date" value="${p.date}"><input data-f="place" list="dl-place" value="${esc(p.place)}" placeholder="स्थान / Place"></div></div>
 
   <div class="card"><h2>साझेदार / Partners</h2>
     <div class="row"><input id="pn" placeholder="नाम / Name"><input id="pw" type="number" min="0.5" step="0.5" value="1" title="हिस्सा / Share weight (1 = बराबर / equal)"><button class="p" data-a="addpartner">जोड़ें / Add</button></div>
@@ -100,12 +113,12 @@ function render() {
     ${p.partners.length ? `<div class="row">कोष किसके पास है / Fund held by: <select data-f="holder">${p.partners.map((x) => `<option value="${x.id}"${x.id === r.holder ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>` : ''}</div>
 
   <div class="card"><h2>सहयोग राशि / Contributions</h2>
-    <div class="row"><select id="cp">${pOpts}</select><input id="ca" type="number" min="0" placeholder="राशि / Amount ₹"><input id="cn" placeholder="नोट / Note"><button class="p" data-a="addc">जोड़ें / Add</button></div>
-    <div class="scroll"><table>${p.contribs.map((c) => `<tr><td>${esc(nameOf(p, c.pid))}</td><td>${esc(c.note)}</td><td class="num">${money(c.amt)}</td><td><button class="x" data-a="delc" data-id="${c.id}">✕</button></td></tr>`).join('') || '<tr><td>अभी कोई सहयोग नहीं / None yet</td></tr>'}</table></div></div>
+    <div class="row"><select id="cp">${pOpts}</select><input id="ca" type="number" min="0" placeholder="राशि / Amount ₹"><input id="cn" placeholder="नोट / Note">${picker('mode', 'id="cm"')}<button class="p" data-a="addc">जोड़ें / Add</button></div>
+    <div class="scroll"><table>${p.contribs.map((c) => `<tr><td>${esc(nameOf(p, c.pid))}</td><td>${esc(c.note)}${c.mode ? ' · ' + esc(c.mode) : ''}</td><td class="num">${money(c.amt)}</td><td><button class="x" data-a="delc" data-id="${c.id}">✕</button></td></tr>`).join('') || '<tr><td>अभी कोई सहयोग नहीं / None yet</td></tr>'}</table></div></div>
 
   <div class="card"><h2>खरीदारी व खर्च / Purchases &amp; expenses</h2>
-    <div class="row"><input id="in" placeholder="वस्तु / Item (जैसे घी, टेंट)"><input id="ia" type="number" min="0" placeholder="राशि / Amount ₹"></div>
-    <div class="row"><select id="ib"><option value="fund">साझा कोष से / From common fund</option>${p.partners.map((x) => `<option value="${x.id}">${esc(x.name)} ने दिया / paid</option>`).join('')}</select><select id="ic">${sel(CATS)}</select><button class="p" data-a="addi">जोड़ें / Add</button></div>
+    <div class="row"><input id="in" list="dl-item" placeholder="वस्तु / Item (जैसे घी, टेंट)"><input id="ia" type="number" min="0" placeholder="राशि / Amount ₹"></div>
+    <div class="row"><select id="ib"><option value="fund">साझा कोष से / From common fund</option>${p.partners.map((x) => `<option value="${x.id}">${esc(x.name)} ने दिया / paid</option>`).join('')}</select>${picker('cat', 'id="ic"')}<button class="p" data-a="addi">जोड़ें / Add</button></div>
     <div class="scroll"><table><tr><th>वस्तु</th><th>श्रेणी</th><th>भुगतान</th><th class="num">राशि</th><th></th></tr>
     ${p.items.map((i) => `<tr><td>${esc(i.name)}</td><td>${esc(i.cat)}</td><td>${esc(nameOf(p, i.by))}</td><td class="num">${money(i.amt)}</td><td><button class="x" data-a="deli" data-id="${i.id}">✕</button></td></tr>`).join('') || '<tr><td colspan="5">अभी कोई खर्च नहीं / No expenses yet</td></tr>'}</table></div></div>
 
@@ -117,7 +130,11 @@ function render() {
     ${r.moves.map((m) => `<div>➜ <b>${esc(nameOf(p, m.from))}</b> → <b>${esc(nameOf(p, m.to))}</b>: ${money(m.amt)}</div>`).join('') || '<div>सब बराबर है / All settled</div>'}
     <h2 style="margin-top:10px">WhatsApp सारांश / Summary</h2>
     <textarea id="sum" readonly>${esc(summary(p, r))}</textarea>
-    <div class="row"><button data-a="copy">📋 कॉपी / Copy</button><span id="cs" class="sub"></span></div></div>`;
+    <div class="row"><button data-a="copy">📋 कॉपी / Copy</button><span id="cs" class="sub"></span></div></div>
+  <datalist id="dl-item">${uniq(db.lists.item.concat(db.programs.flatMap((q) => q.items.map((i) => i.name)))).map((n) => `<option value="${esc(n)}">`).join('')}</datalist>
+  <datalist id="dl-place">${uniq(db.programs.map((q) => q.place)).map((n) => `<option value="${esc(n)}">`).join('')}</datalist>`;
+  Object.keys(held).forEach((id) => { const el = document.getElementById(id); if (el && id !== 'sum') el.value = held[id]; });
+  if (!adding) held = {};
 }
 
 function num(id) { const v = parseFloat(document.getElementById(id).value); return v > 0 ? v : 0; }
@@ -126,10 +143,17 @@ const actions = {
   delp() { if (db.programs.length > 1 && confirmTwice('delp')) { db.programs = db.programs.filter((q) => q.id !== db.active); db.active = db.programs[0].id; } },
   addpartner() { const n = document.getElementById('pn').value.trim(), w = num('pw') || 1; if (n) prog().partners.push({ id: uid(), name: n, w }); },
   delpartner(id) { const p = prog(); p.partners = p.partners.filter((x) => x.id !== id); p.contribs = p.contribs.filter((c) => c.pid !== id); p.items.forEach((i) => { if (i.by === id) i.by = 'fund'; }); },
-  addc() { const a = num('ca'), pid = document.getElementById('cp').value; if (a && pid) prog().contribs.push({ id: uid(), pid, amt: a, note: document.getElementById('cn').value.trim() }); },
+  addc() { const a = num('ca'), pid = document.getElementById('cp').value; if (a && pid) prog().contribs.push({ id: uid(), pid, amt: a, note: document.getElementById('cn').value.trim(), mode: document.getElementById('cm').value }); },
   delc(id) { const p = prog(); p.contribs = p.contribs.filter((c) => c.id !== id); },
-  addi() { const a = num('ia'), n = document.getElementById('in').value.trim(); if (a && n) prog().items.push({ id: uid(), name: n, amt: a, by: document.getElementById('ib').value, cat: document.getElementById('ic').value }); },
+  addi() { const a = num('ia'), n = document.getElementById('in').value.trim(); if (a && n && !uniq(db.lists.item).some((x) => x.toLowerCase() === n.toLowerCase())) db.lists.item.push(n); if (a && n) prog().items.push({ id: uid(), name: n, amt: a, by: document.getElementById('ib').value, cat: document.getElementById('ic').value }); },
   deli(id) { const p = prog(); p.items = p.items.filter((i) => i.id !== id); },
+  addopt(k) {
+    const v = document.getElementById('addv').value.trim();
+    if (v) { const old = options(k).find((o) => o.toLowerCase() === v.toLowerCase()); const use = old || v; if (!old) db.lists[k].push(v); if (k === 'type') prog().type = use; else db.last[k] = use; }
+    adding = '';
+  },
+  cancelopt() { adding = ''; },
+  rmopt(id) { const [k, i] = id.split(':'); db.lists[k].splice(+i, 1); },
   copy() {
     const t = document.getElementById('sum'), s = document.getElementById('cs'); t.select();
     (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => { s.textContent = 'कॉपी हो गया / Copied'; }, () => { s.textContent = 'ऊपर का टेक्स्ट चुनकर कॉपी करें / Select the text and copy'; });
@@ -145,10 +169,16 @@ document.addEventListener('click', (e) => {
   actions[b.dataset.a](b.dataset.id); if (!keep) { save(); render(); }
 });
 document.addEventListener('change', (e) => {
-  const f = e.target.dataset.f, p = prog(); if (!f) return;
-  if (f === 'pick') db.active = e.target.value; else p[f] = f === 'holder' ? e.target.value : e.target.value;
+  const t = e.target, k = t.dataset.pick, f = t.dataset.f, p = prog();
+  if (k && t.value === '__new__') {
+    document.querySelectorAll('#app [id]').forEach((el) => { if (el.id !== 'addv' && el.id !== 'sum' && !el.dataset.pick) held[el.id] = el.value; });
+    adding = k; render(); const box = document.getElementById('addv'); if (box) box.focus(); return;
+  }
+  if (k && k !== 'type') db.last[k] = t.value;
+  if (f === 'pick') db.active = t.value; else if (f) p[f] = t.value; else { save(); return; }
   save(); render();
 });
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'addv') document.querySelector('[data-a=addopt]').click(); });
 render();
 </script>
 </body>

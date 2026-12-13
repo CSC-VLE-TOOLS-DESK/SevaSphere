@@ -4,3 +4,4 @@ v43 (12 Dec 2026)
   * Final settlement: each partner's share, what they gave, who pays whom, and a WhatsApp summary to copy.
   * Hindi and English labels. Many programmes can be kept. Data is saved in this browser only.
 - Card added to cat-ledger.html and sitemap.xml.
+- Punya Hisab: drop-downs for programme type, expense category and payment mode now have "Add new" (saved in the browser, can be removed with ✕). Item names and places are remembered and suggested while typing. Contributions have a payment mode (Cash, UPI, Cheque, Bank or your own).
