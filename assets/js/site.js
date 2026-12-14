@@ -892,3 +892,14 @@
   function init() { chrome(); home(); tagline(); pageIcon(); tilt(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+(function() {
+  if (window.gtag) return;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-G7ZJN6J8G7';
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', 'G-G7ZJN6J8G7');
+})();
