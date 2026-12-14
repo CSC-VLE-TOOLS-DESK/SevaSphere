@@ -1,0 +1,4 @@
+v46 (14 Dec 2026) - search visibility round 2, part 2
+- New guides built from the Haryana SEWA Department pages (updated 4 Aug 2026): lado-lakshmi-yojana-haryana.html and old-age-samman-allowance-haryana.html, each with Hindi summary, 5 FAQs and FAQ structured data.
+- Links from the Saral guide and Citizen Services page; sitemap now 214 addresses.
+- Includes the v45 Haryana Saral portal guide. No centre fees are published anywhere.

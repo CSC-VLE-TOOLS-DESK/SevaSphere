@@ -1,0 +1,7 @@
+v44 (13 Dec 2026) - search visibility round 1
+- Service pages (74): titles now say what the tool gives (e.g. "CKYC Documents Checklist & Fee Slip | SevaSphere"); long repeated descriptions shortened.
+- Open Graph, Twitter card and structured data (WebApplication) added to Punya Hisab, Daily Expense, School Record, Screen Recorder, Smart Notebook and AI Prompt Generator.
+- Descriptions added to Screen Recorder and Smart Notebook; canonical added to Screen Recorder, Smart Notebook and AI Prompt Generator.
+- Punya Hisab description shortened to fit search results.
+- sitemap.xml: added tools_handwriting_converter.html and tools_image_text_extractor.html (indexable but were missing). Now 211 addresses.
+- Not changed on purpose: shortcut pages with noindex (they point to the main tool), Kids Corner pages, Website Planner and Website Studio.
