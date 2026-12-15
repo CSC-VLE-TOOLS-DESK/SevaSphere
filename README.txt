@@ -1,21 +1,20 @@
-SEVASPHERE SEO TITLES - BATCH 1 (12 tools)
-Copy these 12 .html files into C:\\Projects\\SevaSphere (replace the old ones), then:
+SEVASPHERE SEO TITLES - BATCH 2 (91 pages: 76 tools + 15 ledger / manager pages)
+Copy all .html files from this zip into C:\\Projects\\SevaSphere (replace the old ones), then:
   git add .
-  git commit -m "SEO titles batch 1"
+  git commit -m "SEO titles batch 2"
   git push
-After about a minute, check the page source or the browser tab title.
-Then in Google Search Console use URL Inspection > Request indexing for the 12 pages.
+Do this after batch 1. Then in Google Search Console use URL Inspection > Request indexing for your most important pages (Google allows about 10 a day).
+before-after.csv lists old and new text for every page (opens in Excel).
 
-Changed in each file (all four match): <title>, meta description, og:title / og:description,
-twitter:title / twitter:description, the JSON-LD description, and the visible H1.
-Nothing else was touched: canonical links, tool code, tool names on the cards and site.js are the same.
-Every title is 60 characters or less, ends with | SevaSphere and is different from the others.
-before-after.csv lists the old and new text (opens in Excel).
+Changed on each page (all match): <title>, meta description, og and twitter title/description, the JSON-LD description, and the visible H1 on tool pages.
+Rules kept: main keyword first, 60 characters or less, ends with | SevaSphere, every title different, descriptions 132 to 159 characters.
+Nothing else changed: tool code, canonical links, card names and site.js are the same.
 
-Words changed from your guide so every claim is true for the tool:
-- "exact 20KB/50KB" -> "under 20KB, 50KB or 100KB" (the tool fits under your limit).
-- "works offline" removed (the site has no offline mode). Used "files stay in your browser, no upload" (checked: no upload code).
-- Resume title: "Haryana & Indian Format" -> "Hindi & English" (what the page really offers).
+Ledger pages (shop, kirana, medical, sweet, book, cloth, garment, insurance): these pages put the shop owner's name in the browser tab.
+They used to replace the title for every visitor with a plain name like "Shop Ledger". Now the new SEO title stays unless the owner has typed their own shop name.
+(Tested: a custom shop name still shows in the tab.) Their big page heading is left as it is.
 
-Pages left alone on purpose: tools_pdf_merge, tools_pdf_split, tools_passport_photo_sheet, tools_resume_builder and
-tools_photo_signature_joiner are copies that point (canonical) to a main page, so Google ignores their titles.
+Left alone on purpose:
+- tools_website_planner, tools_website_studio, tools_handwriting_remover, tools_smart_board: marked noindex or coming soon, so Google does not list them.
+- tools_pdf_merge, tools_pdf_split, tools_passport_photo_sheet, tools_resume_builder, tools_photo_signature_joiner, tools_photo_name_joiner: copies that point (canonical) to a main page.
+- service_*.html checklist pages, category pages (cat-*.html), About, Contact, Privacy: not tools. Say the word and I will do the service pages next.

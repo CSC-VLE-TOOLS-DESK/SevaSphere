@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#172554">
-<title>Free Online Smart Notebook with Auto-Save | SevaSphere</title>
-<meta name="description" content="Write, format, and organize daily notes and checklists in your browser with automatic local save and print support. 100% free and private.">
+<title>Online Notebook – Write &amp; Save Notes Free | SevaSphere</title>
+<meta name="description" content="Free online notebook to write, format and organise notes, with auto-save in your browser and export. No sign-up. Smart Notebook by SevaSphere.">
 <style>
 :root{--bg:#f3f6ff;--paper:#fff;--ink:#17213b;--muted:#687493;--line:#e3e8f4;--blue:#4169e1;--purple:#7954d8;--teal:#14b8a6;--shadow:0 14px 40px #24386d12}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#eef4ff,#f9f3ff 55%,#effcf9);font-family:Inter,system-ui,"Segoe UI",sans-serif;color:var(--ink)}
@@ -66,15 +66,15 @@ body{display:flex;flex-direction:column}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SevaSphere">
 <meta property="og:locale" content="en_IN">
-<meta property="og:title" content="Free Online Smart Notebook with Auto-Save | SevaSphere">
-<meta property="og:description" content="Write, format, and organize daily notes and checklists in your browser with automatic local save and print support. 100% free and private.">
+<meta property="og:title" content="Online Notebook – Write &amp; Save Notes Free | SevaSphere">
+<meta property="og:description" content="Free online notebook to write, format and organise notes, with auto-save in your browser and export. No sign-up. Smart Notebook by SevaSphere.">
 <meta property="og:url" content="https://csc-vle-tools-desk.github.io/SevaSphere/tools_smart_notebook.html">
 <meta property="og:image" content="https://csc-vle-tools-desk.github.io/SevaSphere/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Free Online Smart Notebook with Auto-Save | SevaSphere">
-<meta name="twitter:description" content="Write, format, and organize daily notes and checklists in your browser with automatic local save and print support. 100% free and private.">
+<meta name="twitter:title" content="Online Notebook – Write &amp; Save Notes Free | SevaSphere">
+<meta name="twitter:description" content="Free online notebook to write, format and organise notes, with auto-save in your browser and export. No sign-up. Smart Notebook by SevaSphere.">
 <meta name="twitter:image" content="https://csc-vle-tools-desk.github.io/SevaSphere/og-image.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Smart Notebook", "url": "https://csc-vle-tools-desk.github.io/SevaSphere/tools_smart_notebook.html", "description": "Free online notebook to write, format and organise notes, with auto-save in your browser and export. No sign-up.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "en-IN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@type": "Organization", "name": "SevaSphere", "url": "https://csc-vle-tools-desk.github.io/SevaSphere/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Smart Notebook", "url": "https://csc-vle-tools-desk.github.io/SevaSphere/tools_smart_notebook.html", "description": "Free online notebook to write, format and organise notes, with auto-save in your browser and export. No sign-up. Smart Notebook by SevaSphere.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "en-IN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@type": "Organization", "name": "SevaSphere", "url": "https://csc-vle-tools-desk.github.io/SevaSphere/"}}</script>
 </head>
 <body>
 <nav class="ss-bar" aria-label="SevaSphere navigation"><b>SevaSphere</b><a href="index.html">&larr; Home</a><a href="cat-ai.html">AI &amp; Writing Tools</a><a href="index.html#tools">All tools</a></nav>
@@ -198,7 +198,7 @@ function exportAs(format){
  save();const plain=getPlain(),base=safeName();let content,type,ext;
  switch(format){
   case"txt":content=plain;type="text/plain;charset=utf-8";ext="txt";break;
-  case"html":content=`<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(title.value)}</title></head><body><h1>${escapeHtml(title.value)}</h1>${editor.innerHTML}</body></html>`;type="text/html;charset=utf-8";ext="html";break;
+  case"html":content=`<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(title.value)}</title></head><body><h1>Online Notebook: Write, Save &amp; Export Notes</h1>${editor.innerHTML}</body></html>`;type="text/html;charset=utf-8";ext="html";break;
   case"md":content="# "+title.value+"\n\n"+markdownFromHtml(editor);type="text/markdown;charset=utf-8";ext="md";break;
   case"json":content=JSON.stringify({title:title.value,content:plain,html:editor.innerHTML,updated:new Date().toISOString()},null,2);type="application/json;charset=utf-8";ext="json";break;
   case"rtf":content="{\\rtf1\\ansi\\deff0 {\\fonttbl{\\f0 Arial;}}\\f0\\fs24 "+escapeRtf(title.value)+"\\par\\par "+plain.split(/\n/).map(escapeRtf).join("\\par ")+"}";type="application/rtf";ext="rtf";break;

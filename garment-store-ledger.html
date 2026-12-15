@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Garment &amp; Readymade Store Ledger Free | SevaSphere</title>
-<meta name="description" content="Free garment store Bahi Khata: size-wise stock for men, women, and kids wear, brand/colour tracking, sales bills, udhaar, and profit reports.">
+<title>Garment Store Ledger – Size Stock &amp; Billing | SevaSphere</title>
+<meta name="description" content="Garment store ledger: size-wise stock for men, women, kids and winter wear, colour and brand, billing, returns, udhaar khata, staff salary and reports.">
 <link rel="canonical" href="https://csc-vle-tools-desk.github.io/SevaSphere/garment-store-ledger.html">
 <meta name="robots" content="index,follow">
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="manifest" href="site.webmanifest">
-<meta property="og:type" content="website"><meta property="og:site_name" content="SevaSphere"><meta property="og:title" content="Garment &amp; Readymade Store Ledger Free | SevaSphere"><meta property="og:description" content="Free garment store Bahi Khata: size-wise stock for men, women, and kids wear, brand/colour tracking, sales bills, udhaar, and profit reports."><meta property="og:url" content="https://csc-vle-tools-desk.github.io/SevaSphere/garment-store-ledger.html"><meta property="og:image" content="https://csc-vle-tools-desk.github.io/SevaSphere/og-image.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SevaSphere"><meta property="og:title" content="Garment Store Ledger – Size Stock &amp; Billing | SevaSphere"><meta property="og:description" content="Garment store ledger: size-wise stock for men, women, kids and winter wear, colour and brand, billing, returns, udhaar khata, staff salary and reports."><meta property="og:url" content="https://csc-vle-tools-desk.github.io/SevaSphere/garment-store-ledger.html"><meta property="og:image" content="https://csc-vle-tools-desk.github.io/SevaSphere/og-image.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#11296c">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Garment Store Ledger", "url": "https://csc-vle-tools-desk.github.io/SevaSphere/garment-store-ledger.html", "description": "Garment store ledger: size-wise stock for men, women, kids and winter wear, colour and brand, billing, returns, udhaar khata, staff salary and reports.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "inLanguage": "en-IN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@type": "Organization", "name": "SevaSphere"}}</script>
 <style>
@@ -176,7 +176,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden
 const TABS=[['dash','🏠','Dashboard','डैशबोर्ड'],['bill','🧾','Billing','बिलिंग'],['bills','📋','Bills','बिल लिस्ट'],['stock','📦','Stock','स्टॉक'],['buy','🚚','Purchase','खरीद'],['cust','👥','Customers','ग्राहक / उधार'],['sup','🏭','Suppliers','सप्लायर'],['exp','💸','Expenses','खर्च'],['staff','🧑‍💼','Staff','स्टाफ'],['rep','📊','Reports','रिपोर्ट']];
 function render(){
   $('#nav').innerHTML=TABS.map(t=>'<button data-a="go" data-p="'+t[0]+'" class="'+(UI.tab===t[0]?'on':'')+'"><span>'+t[1]+'</span>'+t[2]+'<small>'+t[3]+'</small></button>').join('');
-  $('#brandName').textContent=db.shop.name||CFG.defName;document.title=(db.shop.name||CFG.defName)+' — SevaSphere';
+  $('#brandName').textContent=db.shop.name||CFG.defName;document.title=(db.shop.name&&db.shop.name!==CFG.defName)?db.shop.name+' — SevaSphere':document.title;
   const f=R[UI.tab];$('#main').innerHTML=f?f():'';
   if(UI.tab==='bill')renderRes();
 }
