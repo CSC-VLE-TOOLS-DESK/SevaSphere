@@ -2,29 +2,81 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
+<<<<<<< HEAD
 <title>Punya Hisab – Satsang Expense Ledger in Hindi | SevaSphere</title>
 <meta name="description" content="Free Hindi and English ledger for a satsang, sawamani, death ceremony or yearly programme: contributions, shared purchases and final settlement.">
+=======
+<title>Punya Hisab – Satsang &amp; Holy Work Expense Ledger — SevaSphere</title>
+<meta name="description" content="Free partner fund & expense ledger for satsang, sawamani, parents' death ceremony or yearly programme. Track common fund, per-partner target contribution, own-pocket spending, pending balance, final settlement and printable per-partner statements. Hindi and English.">
+>>>>>>> a0f7925 (Punya Hisab ledger)
 <link rel="canonical" href="https://csc-vle-tools-desk.github.io/SevaSphere/punya-hisab.html">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#0b0f19;--card:#131c2e;--ink:#f1f5f9;--mute:#8294ad;--line:#1e293b;--acc:#fb923c;--ok:#34d399;--bad:#f87171;--chip:#1e293b;color-scheme:dark}
+:root{--bg:#0b0f19;--card:#131c2e;--ink:#f1f5f9;--mute:#8294ad;--line:#1e293b;--acc:#fb923c;--ok:#34d399;--bad:#f87171;--warn:#fbbf24;--chip:#1e293b;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Noto Sans Devanagari","Segoe UI",system-ui,sans-serif}
-main{max-width:860px;margin:0 auto;padding:14px}
-h1{font-size:20px;margin:4px 0 2px;color:var(--acc)} h2{font-size:16px;margin:0 0 8px}
+main{max-width:960px;margin:0 auto;padding:14px}
+h1{font-size:21px;margin:4px 0 2px;color:var(--acc)} h2{font-size:16px;margin:0 0 8px}
 .sub{color:var(--mute);font-size:13px;margin-bottom:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
 .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.lbl{font-size:13px;color:var(--mute);white-space:nowrap}
 input,select,button,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-width:0}
-input,select{flex:1 1 120px} button{cursor:pointer;background:var(--chip)} button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
-.scroll{overflow-x:auto} table{border-collapse:collapse;width:100%;min-width:420px} th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);font-size:14px} th{color:var(--mute);font-weight:600}
-.num{text-align:right;white-space:nowrap}.ok{color:var(--ok)}.bad{color:var(--bad)}.x{padding:0 6px;color:var(--bad)}
-.total{display:flex;flex-wrap:wrap;gap:8px}.total div{flex:1 1 130px;background:var(--chip);border-radius:8px;padding:8px}.total b{display:block;font-size:17px}
-textarea{width:100%;min-height:120px;box-sizing:border-box}
-header{display:flex;gap:10px;align-items:center;padding:10px 14px;background:#0f172a;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+input,select{flex:1 1 120px}
+button{cursor:pointer;background:var(--chip)}
+button:hover{filter:brightness(1.12)}
+button.p{background:var(--acc);color:#1c0a00;border-color:var(--acc);font-weight:700}
+button.sm{padding:3px 8px;font-size:12.5px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--mute);font-weight:600}
+.num{text-align:right;white-space:nowrap}
+.ok{color:var(--ok);font-weight:600}
+.bad{color:var(--bad);font-weight:600}
+.warn{color:var(--warn);font-weight:600}
+.x{padding:0 6px;color:var(--bad)}
+.total{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.total div{flex:1 1 150px;background:var(--chip);border-radius:8px;padding:9px 10px;border:1px solid var(--line)}
+.total span{display:block;font-size:12px;color:var(--mute)}
+.total b{display:block;font-size:18px;margin-top:2px}
+.badge{display:inline-block;font-size:12px;padding:2px 7px;border-radius:999px;background:var(--chip);color:var(--mute)}
+.badge.ok{background:rgba(52,211,153,.14);color:var(--ok)}
+.badge.bad{background:rgba(248,113,113,.14);color:var(--bad)}
+.badge.warn{background:rgba(251,191,36,.14);color:var(--warn)}
+textarea{width:100%;min-height:140px;box-sizing:border-box}
+header{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;background:#0f172a;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.hdr-left{display:flex;gap:10px;align-items:center}
 a.home{background:#2563eb;color:#fff;text-decoration:none;padding:6px 11px;border-radius:7px;font-weight:700}
 header b{font-size:16px}
-button.p{color:#1c0a00}
+.note-box{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.3);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--ink);margin-top:6px}
+
+/* Print Statement Modal */
+.modal-bg{position:fixed;inset:0;background:rgba(2,6,23,.82);z-index:200;display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
+.modal-bg.hide{display:none}
+.sheet{background:#fff;color:#0f172a;width:100%;max-width:760px;border-radius:10px;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.6);max-height:92vh;overflow:auto}
+.sheet h2,.sheet h3{color:#0f172a;margin:0 0 6px}
+.sheet .s-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0f172a;padding-bottom:10px;margin-bottom:12px;gap:12px}
+.sheet .s-meta{font-size:13px;color:#475569}
+.sheet .s-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0}
+.sheet .s-box{border:1px solid #cbd5e1;border-radius:6px;padding:8px 10px;background:#f8fafc}
+.sheet .s-box span{display:block;font-size:11.5px;color:#475569}
+.sheet .s-box b{display:block;font-size:16px;color:#0f172a;margin-top:2px}
+.sheet table{min-width:0;width:100%;border-collapse:collapse;margin:8px 0 14px}
+.sheet th,.sheet td{border:1px solid #cbd5e1;padding:6px 8px;font-size:13px;color:#0f172a}
+.sheet th{background:#f1f5f9;color:#334155}
+.sheet .s-foot{display:flex;justify-content:space-between;margin-top:24px;padding-top:10px;font-size:13px;color:#334155}
+.sheet .s-actions{display:flex;gap:8px;justify-content:flex-end;margin-bottom:12px}
+.sheet .s-actions button{background:#0f172a;color:#fff;border-color:#0f172a}
+.sheet .s-actions button.sec{background:#e2e8f0;color:#0f172a;border-color:#cbd5e1}
+
+@media print{
+  body{background:#fff;color:#000}
+  header,main,.no-print{display:none !important}
+  .modal-bg{position:static;background:#fff;padding:0;display:block !important}
+  .sheet{box-shadow:none;max-width:100%;max-height:none;padding:0;border-radius:0}
+  .sheet .s-actions{display:none !important}
+}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SevaSphere">
@@ -40,56 +92,92 @@ button.p{color:#1c0a00}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Punya Hisab", "url": "https://csc-vle-tools-desk.github.io/SevaSphere/punya-hisab.html", "description": "Free Hindi and English ledger for a satsang, sawamani, death ceremony or yearly programme: contributions, shared purchases and final settlement.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "en-IN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@type": "Organization", "name": "SevaSphere", "url": "https://csc-vle-tools-desk.github.io/SevaSphere/"}}</script>
 </head>
 <body>
-<header><a class="home" href="index.html">🏠 Home</a><b>🪔 Punya Hisab</b></header>
+<header>
+  <div class="hdr-left"><a class="home" href="index.html">🏠 Home</a><b>🪔 Punya Hisab</b></div>
+  <span class="badge">Partner Fund &amp; Expense Ledger</span>
+</header>
 <main>
-<h1>🪔 पुण्य कार्य हिसाब बही</h1>
-<div class="sub">Holy Work Expense Ledger · सत्संग, सवामणी, माता-पिता का मृत्यु कार्य, वार्षिक कार्यक्रम, आदि</div>
-<div id="app"></div>
+  <h1>🪔 पुण्य कार्य हिसाब बही</h1>
+  <div class="sub">Partner Fund &amp; Holy Work Expense Ledger · साझा कोष, तय योगदान, जेब से खर्च, बाकी राशि व प्रिंट स्टेटमेंट</div>
+  <div id="app"></div>
 </main>
+
+<div id="stmtModal" class="modal-bg hide" role="dialog" aria-modal="true">
+  <div id="stmtSheet" class="sheet"></div>
+</div>
+
 <script>
 const KEY = 'punya-hisab-v1';
 const TYPES = ['सत्संग / Satsang', 'सवामणी / Sawamani', 'माता-पिता मृत्यु कार्य / Parents’ death ceremony', 'वार्षिक कार्यक्रम / Yearly programme', 'अन्य / Other'];
 const CATS = ['भोजन / Food', 'सामग्री / Samagri', 'टेंट-सजावट / Tent & decor', 'दान-दक्षिणा / Daan', 'यातायात / Transport', 'अन्य / Other'];
-const MODES = ['नकद / Cash', 'UPI', 'चेक / Cheque', 'बैंक / Bank'];
 let db = { programs: [], active: '' };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.programs) db = s; } catch (e) {}
+
 const uid = () => Math.random().toString(36).slice(2, 9);
 const today = () => new Date().toISOString().slice(0, 10);
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const money = (n) => '₹' + Number(n).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const money = (n) => '₹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} };
-db.lists = db.lists || {}; db.last = db.last || {};
-['type', 'cat', 'mode', 'item'].forEach((k) => { db.lists[k] = db.lists[k] || []; });
-const DEF = { type: TYPES, cat: CATS, mode: MODES };
-const options = (k) => DEF[k].concat(db.lists[k]);
-let adding = '', held = {};
-// Drop-down with a built-in "Add new" choice; new names are remembered for next time.
-function picker(k, attrs, value) {
-  if (adding === k) return `<span class="row" style="flex:1 1 240px"><input id="addv" placeholder="नया नाम / New name"><button class="p" data-a="addopt" data-id="${k}">OK</button><button data-a="cancelopt">✕</button>${db.lists[k].map((x, i) => `<button class="x" data-a="rmopt" data-id="${k}:${i}" title="हटाएं / Remove">${esc(x)} ✕</button>`).join('')}</span>`;
-  const list = options(k), v = value || db.last[k] || list[0];
-  return `<select ${attrs} data-pick="${k}">${(list.includes(v) ? list : list.concat(v)).map((o) => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}<option value="__new__">＋ नया जोड़ें / Add new…</option></select>`;
-}
-const uniq = (a) => [...new Set(a.filter(Boolean))];
+
 if (!db.programs.length) newProgram();
+
 function newProgram() {
-  const p = { id: uid(), name: 'नया कार्यक्रम / New programme', type: TYPES[0], date: today(), place: '', holder: '', partners: [], contribs: [], items: [] };
-  db.programs.push(p); db.active = p.id;
+  const p = {
+    id: uid(),
+    name: 'नया कार्यक्रम / New programme',
+    type: TYPES[0],
+    date: today(),
+    place: '',
+    holder: '',
+    targetPerPartner: 0,
+    pocketMode: 'credit', // 'credit' = counts toward partner's contribution, 'repay' = repay partner from common fund
+    partners: [],
+    contribs: [],
+    items: []
+  };
+  db.programs.push(p);
+  db.active = p.id;
 }
-const prog = () => db.programs.find((p) => p.id === db.active) || db.programs[0];
+
+function normalizeProg(p) {
+  if (typeof p.targetPerPartner !== 'number') p.targetPerPartner = Number(p.targetPerPartner) || 0;
+  if (!p.pocketMode) p.pocketMode = 'credit';
+  return p;
+}
+
+const prog = () => normalizeProg(db.programs.find((p) => p.id === db.active) || db.programs[0]);
 const nameOf = (p, id) => (id === 'fund' ? 'साझा कोष / Common fund' : (p.partners.find((x) => x.id === id) || { name: '?' }).name);
 
-// Equal (or weighted) final settlement.
 function compute(p) {
-  const expense = p.items.reduce((n, i) => n + i.amt, 0);
-  const cash = p.contribs.reduce((n, c) => n + c.amt, 0) - p.items.filter((i) => i.by === 'fund').reduce((n, i) => n + i.amt, 0);
+  const fundCollected = p.contribs.reduce((n, c) => n + c.amt, 0);
+  const fundSpent = p.items.filter((i) => i.by === 'fund').reduce((n, i) => n + i.amt, 0);
+  const pocketSpentTotal = p.items.filter((i) => i.by !== 'fund').reduce((n, i) => n + i.amt, 0);
+  const expense = fundSpent + pocketSpentTotal;
+  const cash = fundCollected - fundSpent; // Actual cash currently in the common fund
   const weight = p.partners.reduce((n, x) => n + x.w, 0) || 1;
   const holder = p.holder || (p.partners[0] && p.partners[0].id);
+  const targetBase = Number(p.targetPerPartner) || 0;
+  const totalTarget = p.partners.reduce((n, x) => n + targetBase * x.w, 0);
+
   const rows = p.partners.map((x) => {
-    const gave = p.contribs.filter((c) => c.pid === x.id).reduce((n, c) => n + c.amt, 0);
-    const paid = p.items.filter((i) => i.by === x.id).reduce((n, i) => n + i.amt, 0);
+    const paidIntoFund = p.contribs.filter((c) => c.pid === x.id).reduce((n, c) => n + c.amt, 0);
+    const ownPocket = p.items.filter((i) => i.by === x.id).reduce((n, i) => n + i.amt, 0);
+    // In 'credit' mode, own-pocket counts as contribution; in 'repay' mode, partner is repaid from fund
+    const totalCredit = p.pocketMode === 'credit' ? (paidIntoFund + ownPocket) : paidIntoFund;
+    const repayDue = p.pocketMode === 'repay' ? ownPocket : 0;
+    const target = targetBase * x.w;
+    // Positive = pending to pay, Negative = extra paid
+    const pending = target > 0 ? (target - totalCredit) : 0;
+
     const share = expense * x.w / weight;
-    return { x, gave, paid, share, net: gave + paid - share - (x.id === holder ? cash : 0) };
+    const net = paidIntoFund + ownPocket - share - (x.id === holder ? cash : 0);
+    return { x, paidIntoFund, ownPocket, totalCredit, repayDue, target, pending, share, net };
   });
+
+  const totalCreditAll = rows.reduce((n, r) => n + r.totalCredit, 0);
+  const netPendingAll = targetBase > 0 ? Math.max(0, totalTarget - totalCreditAll) : 0;
+  const totalRepayDue = rows.reduce((n, r) => n + r.repayDue, 0);
+
   const give = rows.filter((r) => r.net < -0.005).map((r) => ({ id: r.x.id, left: -r.net }));
   const get = rows.filter((r) => r.net > 0.005).map((r) => ({ id: r.x.id, left: r.net }));
   const moves = [];
@@ -97,56 +185,279 @@ function compute(p) {
     const a = Math.min(g.left, r.left);
     if (a > 0.005) { moves.push({ from: g.id, to: r.id, amt: Math.round(a * 100) / 100 }); g.left -= a; r.left -= a; }
   }));
-  return { expense, cash, rows, moves, holder, contrib: p.contribs.reduce((n, c) => n + c.amt, 0) };
+
+  return {
+    fundCollected, fundSpent, pocketSpentTotal, expense, cash,
+    targetBase, totalTarget, totalCreditAll, netPendingAll, totalRepayDue,
+    rows, moves, holder
+  };
+}
+
+function formatPending(val) {
+  if (val > 0.005) return `<span class="bad">${money(val)} बाकी / pending</span>`;
+  if (val < -0.005) return `<span class="ok">${money(-val)} अतिरिक्त / extra</span>`;
+  return `<span class="ok">₹0 (पूरा / Clear)</span>`;
+}
+
+function formatPendingText(val) {
+  if (val > 0.005) return `${money(val)} pending`;
+  if (val < -0.005) return `${money(-val)} extra`;
+  return '₹0';
 }
 
 function summary(p, r) {
-  const L = [`🪔 ${p.name}`, `${p.type} · ${p.date}${p.place ? ' · ' + p.place : ''}`, '',
-    `कुल खर्च / Total expense: ${money(r.expense)}`, `कुल सहयोग / Total contributions: ${money(r.contrib)}`, '', 'हिसाब / Settlement:'];
-  r.rows.forEach((x) => L.push(`• ${x.x.name}: हिस्सा ${money(x.share)}, दिया ${money(x.gave + x.paid)} → ${x.net >= 0.005 ? 'पाएंगे ' + money(x.net) : x.net <= -0.005 ? 'देना है ' + money(-x.net) : 'बराबर'}`));
-  if (r.moves.length) { L.push('', 'किसको कितना देना है / Who pays whom:'); r.moves.forEach((m) => L.push(`${nameOf(p, m.from)} → ${nameOf(p, m.to)}: ${money(m.amt)}`)); }
+  const L = [
+    `🪔 ${p.name}`,
+    `${p.type} · ${p.date}${p.place ? ' · ' + p.place : ''}`,
+    '',
+    `साझा कोष में जमा / Fund collected: ${money(r.fundCollected)}`,
+    `कुल खर्च / Total expense: ${money(r.expense)} (कोष से ${money(r.fundSpent)} + जेब से ${money(r.pocketSpentTotal)})`,
+    `कोष में नकद शेष / Fund cash balance: ${money(r.cash)}`
+  ];
+  if (r.targetBase > 0) {
+    L.push(`तय योगदान / Target per partner: ${money(r.targetBase)} · बाकी / Pending: ${money(r.netPendingAll)}`);
+  }
+  if (p.pocketMode === 'repay' && r.totalRepayDue > 0) {
+    L.push(`कोष से वापस देय / To repay from fund: ${money(r.totalRepayDue)}`);
+  }
+  L.push('', 'साझेदार खाता / Partner Ledger:');
+  r.rows.forEach((x) => {
+    let line = `• ${x.x.name}: कोष जमा ${money(x.paidIntoFund)}, जेब से ${money(x.ownPocket)}, कुल जमा ${money(x.totalCredit)}`;
+    if (r.targetBase > 0) line += ` → ${formatPendingText(x.pending)}`;
+    if (x.repayDue > 0) line += ` (कोष से वापस देय ${money(x.repayDue)})`;
+    L.push(line);
+  });
+  if (r.moves.length) {
+    L.push('', 'अंतिम बराबर हिसाब / Final equal settlement:');
+    r.moves.forEach((m) => L.push(`${nameOf(p, m.from)} → ${nameOf(p, m.to)}: ${money(m.amt)}`));
+  }
   return L.join('\n');
 }
 
+function openPartnerStatement(pid) {
+  const p = prog(), r = compute(p);
+  const row = r.rows.find((x) => x.x.id === pid);
+  if (!row) return;
+  const pContribs = p.contribs.filter((c) => c.pid === pid);
+  const pItems = p.items.filter((i) => i.by === pid);
+  const modeNote = p.pocketMode === 'credit'
+    ? 'जेब से किया गया खर्च साझेदार के योगदान में जोड़ा गया है / Own-pocket spending counts as partner contribution.'
+    : 'जेब से किया गया खर्च साझा कोष से वापस किया जाएगा / Own-pocket spending is to be repaid from the common fund.';
+
+  document.getElementById('stmtSheet').innerHTML = `
+    <div class="s-actions no-print">
+      <button onclick="window.print()">🖨️ प्रिंट / Print PDF</button>
+      <button class="sec" data-a="closestmt">✕ बंद करें / Close</button>
+    </div>
+    <div class="s-head">
+      <div>
+        <h2>🪔 ${esc(p.name)}</h2>
+        <div class="s-meta">${esc(p.type)} · ${esc(p.date)}${p.place ? ' · ' + esc(p.place) : ''}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-weight:700;font-size:15px">साझेदार स्टेटमेंट / Partner Statement</div>
+        <div class="s-meta">साझेदार / Partner: <b>${esc(row.x.name)}</b> (Weight: ${row.x.w})</div>
+      </div>
+    </div>
+
+    <div class="s-grid">
+      <div class="s-box"><span>कोष में जमा / Paid into Fund</span><b>${money(row.paidIntoFund)}</b></div>
+      <div class="s-box"><span>जेब से खर्च / Own-Pocket Spent</span><b>${money(row.ownPocket)}</b></div>
+      <div class="s-box"><span>कुल जमा / Total Credit</span><b>${money(row.totalCredit)}</b></div>
+      ${row.target > 0
+        ? `<div class="s-box"><span>तय योगदान (${money(row.target)}) का बाकी / Pending</span><b>${formatPendingText(row.pending)}</b></div>`
+        : `<div class="s-box"><span>खर्च का हिस्सा / Expense Share</span><b>${money(row.share)}</b></div>`}
+      ${row.repayDue > 0 ? `<div class="s-box"><span>कोष से वापस देय / Repay from Fund</span><b>${money(row.repayDue)}</b></div>` : ''}
+    </div>
+
+    <div class="s-meta" style="margin-bottom:10px">
+      <b>कोष स्थिति / Fund Status:</b> कुल जमा ${money(r.fundCollected)} · कुल खर्च ${money(r.expense)} · कोष में नकद शेष ${money(r.cash)}${r.targetBase > 0 ? ` · कुल बाकी ${money(r.netPendingAll)}` : ''}<br>
+      <i>${modeNote}</i>
+    </div>
+
+    <h3>1. साझा कोष में जमा राशि / Contributions Paid into Fund</h3>
+    <table>
+      <tr><th>#</th><th>तारीख / Date</th><th>नोट / Note</th><th class="num">राशि / Amount</th></tr>
+      ${pContribs.map((c, idx) => `<tr><td>${idx + 1}</td><td>${esc(c.date || p.date)}</td><td>${esc(c.note || '-')}</td><td class="num">${money(c.amt)}</td></tr>`).join('') || '<tr><td colspan="4">कोई जमा राशि नहीं / No contributions recorded</td></tr>'}
+      <tr><th colspan="3" class="num">कुल कोष जमा / Total Paid into Fund</th><th class="num">${money(row.paidIntoFund)}</th></tr>
+    </table>
+
+    <h3>2. अपनी जेब से खरीदारी व खर्च / Own-Pocket Purchases &amp; Expenses</h3>
+    <table>
+      <tr><th>#</th><th>वस्तु / Item</th><th>श्रेणी / Category</th><th class="num">राशि / Amount</th></tr>
+      ${pItems.map((i, idx) => `<tr><td>${idx + 1}</td><td>${esc(i.name)}</td><td>${esc(i.cat)}</td><td class="num">${money(i.amt)}</td></tr>`).join('') || '<tr><td colspan="4">जेब से कोई खर्च नहीं / No own-pocket expenses</td></tr>'}
+      <tr><th colspan="3" class="num">कुल जेब से खर्च / Total Own-Pocket Spent</th><th class="num">${money(row.ownPocket)}</th></tr>
+    </table>
+
+    <div class="s-foot">
+      <div>तैयार तिथि / Printed: ${today()}</div>
+      <div>हस्ताक्षर / Signature: ______________________</div>
+    </div>
+  `;
+  document.getElementById('stmtModal').classList.remove('hide');
+}
+
 function render() {
-  const p = prog(), r = compute(p), pOpts = p.partners.map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join('');
+  const p = prog(), r = compute(p);
+  const pOpts = p.partners.map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join('');
   const sel = (arr, v) => arr.map((o) => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('');
+
   document.getElementById('app').innerHTML = `
-  <div class="card"><h2>कार्यक्रम / Programme</h2>
-    <div class="row"><select data-f="pick">${db.programs.map((q) => `<option value="${q.id}"${q.id === p.id ? ' selected' : ''}>${esc(q.name)}</option>`).join('')}</select>
-      <button data-a="newp">＋ नया / New</button><button data-a="delp">🗑 हटाएं / Delete</button></div>
-    <div class="row"><input data-f="name" value="${esc(p.name)}" placeholder="नाम / Name">${picker('type', 'data-f="type"', p.type)}</div>
-    <div class="row"><input type="date" data-f="date" value="${p.date}"><input data-f="place" list="dl-place" value="${esc(p.place)}" placeholder="स्थान / Place"></div></div>
+  <div class="card">
+    <h2>1. कार्यक्रम व कोष नियम / Programme &amp; Fund Rules</h2>
+    <div class="row">
+      <select data-f="pick">${db.programs.map((q) => `<option value="${q.id}"${q.id === p.id ? ' selected' : ''}>${esc(q.name)}</option>`).join('')}</select>
+      <button data-a="newp">＋ नया / New</button>
+      <button data-a="delp">🗑 हटाएं / Delete</button>
+    </div>
+    <div class="row">
+      <input data-f="name" value="${esc(p.name)}" placeholder="नाम / Name">
+      <select data-f="type">${sel(TYPES, p.type)}</select>
+    </div>
+    <div class="row">
+      <input type="date" data-f="date" value="${p.date}">
+      <input data-f="place" value="${esc(p.place)}" placeholder="स्थान / Place">
+    </div>
+    <div class="row" style="margin-top:8px">
+      <span class="lbl">तय योगदान प्रति साझेदार / Target per partner (₹):</span>
+      <input type="number" min="0" step="500" data-f="targetPerPartner" value="${p.targetPerPartner || ''}" placeholder="0 (जैसे 50000)">
+      <span class="lbl">जेब से खर्च / Own-pocket rule:</span>
+      <select data-f="pocketMode">
+        <option value="credit"${p.pocketMode === 'credit' ? ' selected' : ''}>योगदान में जोड़ें / Count as contribution</option>
+        <option value="repay"${p.pocketMode === 'repay' ? ' selected' : ''}>कोष से वापस दें / Repay from fund</option>
+      </select>
+    </div>
+    <div class="note-box">
+      ${p.pocketMode === 'credit'
+        ? '✔ <b>योगदान मोड / Contribution mode:</b> कोई साझेदार अपनी जेब से खरीदता है तो वह कुल खर्च में जुड़ेगा और उसके योगदान (Total Credit) में भी गिना जाएगा — उसे दोबारा पैसे नहीं देने होंगे।'
+        : '✔ <b>वापसी मोड / Repay mode:</b> कोई साझेदार अपनी जेब से खरीदता है तो वह कुल खर्च में जुड़ेगा और साझा कोष से उसे वापस (Reimburse) किया जाएगा।'}
+    </div>
+  </div>
 
-  <div class="card"><h2>साझेदार / Partners</h2>
-    <div class="row"><input id="pn" placeholder="नाम / Name"><input id="pw" type="number" min="0.5" step="0.5" value="1" title="हिस्सा / Share weight (1 = बराबर / equal)"><button class="p" data-a="addpartner">जोड़ें / Add</button></div>
-    <div class="scroll"><table><tr><th>नाम</th><th class="num">हिस्सा / Weight</th><th></th></tr>
-    ${p.partners.map((x) => `<tr><td>${esc(x.name)}</td><td class="num">${x.w}</td><td><button class="x" data-a="delpartner" data-id="${x.id}">✕</button></td></tr>`).join('') || '<tr><td colspan="3">पहले साझेदार जोड़ें / Add partners first</td></tr>'}</table></div>
-    ${p.partners.length ? `<div class="row">कोष किसके पास है / Fund held by: <select data-f="holder">${p.partners.map((x) => `<option value="${x.id}"${x.id === r.holder ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>` : ''}</div>
+  <div class="card">
+    <h2>2. साझेदार / Partners</h2>
+    <div class="row">
+      <input id="pn" placeholder="साझेदार का नाम / Partner name">
+      <input id="pw" type="number" min="0.5" step="0.5" value="1" title="हिस्सा / Share weight (1 = बराबर / equal)">
+      <button class="p" data-a="addpartner">जोड़ें / Add</button>
+    </div>
+    <div class="scroll">
+      <table>
+        <tr><th>नाम / Name</th><th class="num">हिस्सा / Weight</th>${r.targetBase > 0 ? '<th class="num">तय योगदान / Target</th>' : ''}<th></th></tr>
+        ${p.partners.map((x) => `<tr>
+          <td>${esc(x.name)}</td>
+          <td class="num">${x.w}</td>
+          ${r.targetBase > 0 ? `<td class="num">${money(r.targetBase * x.w)}</td>` : ''}
+          <td class="num"><button class="x" data-a="delpartner" data-id="${x.id}">✕</button></td>
+        </tr>`).join('') || `<tr><td colspan="${r.targetBase > 0 ? 4 : 3}">पहले साझेदार जोड़ें / Add partners first</td></tr>`}
+      </table>
+    </div>
+    ${p.partners.length ? `<div class="row" style="margin-top:8px"><span class="lbl">कोष किसके पास है / Fund held by:</span><select data-f="holder">${p.partners.map((x) => `<option value="${x.id}"${x.id === r.holder ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>` : ''}
+  </div>
 
-  <div class="card"><h2>सहयोग राशि / Contributions</h2>
-    <div class="row"><select id="cp">${pOpts}</select><input id="ca" type="number" min="0" placeholder="राशि / Amount ₹"><input id="cn" placeholder="नोट / Note">${picker('mode', 'id="cm"')}<button class="p" data-a="addc">जोड़ें / Add</button></div>
-    <div class="scroll"><table>${p.contribs.map((c) => `<tr><td>${esc(nameOf(p, c.pid))}</td><td>${esc(c.note)}${c.mode ? ' · ' + esc(c.mode) : ''}</td><td class="num">${money(c.amt)}</td><td><button class="x" data-a="delc" data-id="${c.id}">✕</button></td></tr>`).join('') || '<tr><td>अभी कोई सहयोग नहीं / None yet</td></tr>'}</table></div></div>
+  <div class="card">
+    <h2>3. साझा कोष में जमा / Paid into Common Fund</h2>
+    <div class="row">
+      <select id="cp">${pOpts}</select>
+      <input id="ca" type="number" min="0" placeholder="राशि / Amount ₹">
+      <input id="cn" placeholder="नोट / Note (जैसे Cash / UPI)">
+      <button class="p" data-a="addc">जोड़ें / Add</button>
+    </div>
+    <div class="scroll">
+      <table>
+        <tr><th>साझेदार / Partner</th><th>तारीख</th><th>नोट / Note</th><th class="num">राशि / Amount</th><th></th></tr>
+        ${p.contribs.map((c) => `<tr>
+          <td>${esc(nameOf(p, c.pid))}</td>
+          <td>${esc(c.date || p.date)}</td>
+          <td>${esc(c.note)}</td>
+          <td class="num">${money(c.amt)}</td>
+          <td class="num"><button class="x" data-a="delc" data-id="${c.id}">✕</button></td>
+        </tr>`).join('') || '<tr><td colspan="5">अभी कोई सहयोग नहीं / None yet</td></tr>'}
+      </table>
+    </div>
+  </div>
 
-  <div class="card"><h2>खरीदारी व खर्च / Purchases &amp; expenses</h2>
-    <div class="row"><input id="in" list="dl-item" placeholder="वस्तु / Item (जैसे घी, टेंट)"><input id="ia" type="number" min="0" placeholder="राशि / Amount ₹"></div>
-    <div class="row"><select id="ib"><option value="fund">साझा कोष से / From common fund</option>${p.partners.map((x) => `<option value="${x.id}">${esc(x.name)} ने दिया / paid</option>`).join('')}</select>${picker('cat', 'id="ic"')}<button class="p" data-a="addi">जोड़ें / Add</button></div>
-    <div class="scroll"><table><tr><th>वस्तु</th><th>श्रेणी</th><th>भुगतान</th><th class="num">राशि</th><th></th></tr>
-    ${p.items.map((i) => `<tr><td>${esc(i.name)}</td><td>${esc(i.cat)}</td><td>${esc(nameOf(p, i.by))}</td><td class="num">${money(i.amt)}</td><td><button class="x" data-a="deli" data-id="${i.id}">✕</button></td></tr>`).join('') || '<tr><td colspan="5">अभी कोई खर्च नहीं / No expenses yet</td></tr>'}</table></div></div>
+  <div class="card">
+    <h2>4. खरीदारी व खर्च / Purchases &amp; Expenses</h2>
+    <div class="row">
+      <input id="in" placeholder="वस्तु / Item (जैसे घी, टेंट, राशन)">
+      <input id="ia" type="number" min="0" placeholder="राशि / Amount ₹">
+    </div>
+    <div class="row">
+      <select id="ib">
+        <option value="fund">साझा कोष से / Paid from common fund</option>
+        ${p.partners.map((x) => `<option value="${x.id}">${esc(x.name)} ने अपनी जेब से दिया / Own pocket</option>`).join('')}
+      </select>
+      <select id="ic">${sel(CATS)}</select>
+      <button class="p" data-a="addi">जोड़ें / Add</button>
+    </div>
+    <div class="scroll">
+      <table>
+        <tr><th>वस्तु / Item</th><th>श्रेणी</th><th>भुगतान / Paid By</th><th class="num">राशि</th><th></th></tr>
+        ${p.items.map((i) => `<tr>
+          <td>${esc(i.name)}</td>
+          <td>${esc(i.cat)}</td>
+          <td>${i.by === 'fund' ? '<span class="badge">साझा कोष / Fund</span>' : `<span class="badge warn">${esc(nameOf(p, i.by))} (जेब से)</span>`}</td>
+          <td class="num">${money(i.amt)}</td>
+          <td class="num"><button class="x" data-a="deli" data-id="${i.id}">✕</button></td>
+        </tr>`).join('') || '<tr><td colspan="5">अभी कोई खर्च नहीं / No expenses yet</td></tr>'}
+      </table>
+    </div>
+  </div>
 
-  <div class="card"><h2>अंतिम हिसाब / Final settlement</h2>
-    <div class="total"><div>कुल खर्च / Expense<b>${money(r.expense)}</b></div><div>कुल सहयोग / Contributions<b>${money(r.contrib)}</b></div><div>कोष में शेष / Fund cash left<b>${money(r.cash)}</b></div></div>
-    <div class="scroll"><table><tr><th>साझेदार</th><th class="num">हिस्सा / Share</th><th class="num">दिया / Gave</th><th class="num">हिसाब / Balance</th></tr>
-    ${r.rows.map((x) => `<tr><td>${esc(x.x.name)}</td><td class="num">${money(x.share)}</td><td class="num">${money(x.gave + x.paid)}</td><td class="num ${x.net > 0.005 ? 'ok' : x.net < -0.005 ? 'bad' : ''}">${x.net > 0.005 ? 'पाएंगे ' + money(x.net) : x.net < -0.005 ? 'देना है ' + money(-x.net) : 'बराबर'}</td></tr>`).join('')}</table></div>
-    <h2 style="margin-top:10px">किसको कितना देना है / Who pays whom</h2>
-    ${r.moves.map((m) => `<div>➜ <b>${esc(nameOf(p, m.from))}</b> → <b>${esc(nameOf(p, m.to))}</b>: ${money(m.amt)}</div>`).join('') || '<div>सब बराबर है / All settled</div>'}
-    <h2 style="margin-top:10px">WhatsApp सारांश / Summary</h2>
+  <div class="card">
+    <h2>5. साझेदार खाता व कोष स्थिति / Partner Ledger &amp; Fund Balance</h2>
+    <div class="total">
+      <div><span>कोष में कुल जमा / Fund Collected</span><b>${money(r.fundCollected)}</b></div>
+      <div><span>कुल खर्च / Total Expense</span><b>${money(r.expense)}</b></div>
+      <div><span>कोष में नकद शेष / Fund Cash Balance</span><b class="${r.cash < 0 ? 'bad' : 'ok'}">${money(r.cash)}</b></div>
+      ${r.targetBase > 0 ? `<div><span>साझेदारों से बाकी / Pending of ${money(r.totalTarget)}</span><b class="${r.netPendingAll > 0 ? 'warn' : 'ok'}">${money(r.netPendingAll)}</b></div>` : ''}
+      ${p.pocketMode === 'repay' && r.totalRepayDue > 0 ? `<div><span>कोष से वापस देय / To Repay Partners</span><b class="warn">${money(r.totalRepayDue)}</b></div>` : ''}
+    </div>
+
+    <div class="scroll">
+      <table>
+        <tr>
+          <th>साझेदार / Partner</th>
+          <th class="num">कोष में जमा<br><small>Paid into fund</small></th>
+          <th class="num">जेब से खर्च<br><small>Own pocket</small></th>
+          <th class="num">कुल जमा<br><small>Total credit</small></th>
+          ${r.targetBase > 0 ? `<th class="num">बाकी (${money(r.targetBase)})<br><small>Pending</small></th>` : ''}
+          ${p.pocketMode === 'repay' ? `<th class="num">कोष से वापस<br><small>Repay due</small></th>` : ''}
+          <th class="num">स्टेटमेंट</th>
+        </tr>
+        ${r.rows.map((x) => `<tr>
+          <td><b>${esc(x.x.name)}</b></td>
+          <td class="num">${money(x.paidIntoFund)}</td>
+          <td class="num">${money(x.ownPocket)}</td>
+          <td class="num"><b>${money(x.totalCredit)}</b></td>
+          ${r.targetBase > 0 ? `<td class="num">${formatPending(x.pending)}</td>` : ''}
+          ${p.pocketMode === 'repay' ? `<td class="num ${x.repayDue > 0 ? 'warn' : ''}">${money(x.repayDue)}</td>` : ''}
+          <td class="num"><button class="sm" data-a="stmt" data-id="${x.x.id}">🖨️ Print</button></td>
+        </tr>`).join('') || '<tr><td colspan="6">साझेदार जोड़ें / Add partners to view ledger</td></tr>'}
+      </table>
+    </div>
+
+    <h2 style="margin-top:14px">6. अंतिम बराबर हिसाब / Final Equal Settlement</h2>
+    <div class="scroll">
+      <table>
+        <tr><th>साझेदार</th><th class="num">खर्च का हिस्सा / Share</th><th class="num">कुल दिया / Gave</th><th class="num">अंतिम हिसाब / Net Balance</th></tr>
+        ${r.rows.map((x) => `<tr>
+          <td>${esc(x.x.name)}</td>
+          <td class="num">${money(x.share)}</td>
+          <td class="num">${money(x.paidIntoFund + x.ownPocket)}</td>
+          <td class="num ${x.net > 0.005 ? 'ok' : x.net < -0.005 ? 'bad' : ''}">${x.net > 0.005 ? 'पाएंगे ' + money(x.net) : x.net < -0.005 ? 'देना है ' + money(-x.net) : 'बराबर / Clear'}</td>
+        </tr>`).join('')}
+      </table>
+    </div>
+    <div style="margin-top:8px">
+      ${r.moves.map((m) => `<div>➜ <b>${esc(nameOf(p, m.from))}</b> → <b>${esc(nameOf(p, m.to))}</b>: <b>${money(m.amt)}</b></div>`).join('') || '<div class="sub">सब बराबर है / All settled</div>'}
+    </div>
+
+    <h2 style="margin-top:14px">WhatsApp सारांश / Summary</h2>
     <textarea id="sum" readonly>${esc(summary(p, r))}</textarea>
-    <div class="row"><button data-a="copy">📋 कॉपी / Copy</button><span id="cs" class="sub"></span></div></div>
-  <datalist id="dl-item">${uniq(db.lists.item.concat(db.programs.flatMap((q) => q.items.map((i) => i.name)))).map((n) => `<option value="${esc(n)}">`).join('')}</datalist>
-  <datalist id="dl-place">${uniq(db.programs.map((q) => q.place)).map((n) => `<option value="${esc(n)}">`).join('')}</datalist>`;
-  Object.keys(held).forEach((id) => { const el = document.getElementById(id); if (el && id !== 'sum') el.value = held[id]; });
-  if (!adding) held = {};
+    <div class="row"><button data-a="copy">📋 कॉपी / Copy</button><span id="cs" class="sub"></span></div>
+  </div>`;
 }
 
 function num(id) { const v = parseFloat(document.getElementById(id).value); return v > 0 ? v : 0; }
@@ -155,42 +466,40 @@ const actions = {
   delp() { if (db.programs.length > 1 && confirmTwice('delp')) { db.programs = db.programs.filter((q) => q.id !== db.active); db.active = db.programs[0].id; } },
   addpartner() { const n = document.getElementById('pn').value.trim(), w = num('pw') || 1; if (n) prog().partners.push({ id: uid(), name: n, w }); },
   delpartner(id) { const p = prog(); p.partners = p.partners.filter((x) => x.id !== id); p.contribs = p.contribs.filter((c) => c.pid !== id); p.items.forEach((i) => { if (i.by === id) i.by = 'fund'; }); },
-  addc() { const a = num('ca'), pid = document.getElementById('cp').value; if (a && pid) prog().contribs.push({ id: uid(), pid, amt: a, note: document.getElementById('cn').value.trim(), mode: document.getElementById('cm').value }); },
+  addc() { const a = num('ca'), pid = document.getElementById('cp').value; if (a && pid) prog().contribs.push({ id: uid(), pid, amt: a, date: today(), note: document.getElementById('cn').value.trim() }); },
   delc(id) { const p = prog(); p.contribs = p.contribs.filter((c) => c.id !== id); },
-  addi() { const a = num('ia'), n = document.getElementById('in').value.trim(); if (a && n && !uniq(db.lists.item).some((x) => x.toLowerCase() === n.toLowerCase())) db.lists.item.push(n); if (a && n) prog().items.push({ id: uid(), name: n, amt: a, by: document.getElementById('ib').value, cat: document.getElementById('ic').value }); },
+  addi() { const a = num('ia'), n = document.getElementById('in').value.trim(); if (a && n) prog().items.push({ id: uid(), name: n, amt: a, by: document.getElementById('ib').value, cat: document.getElementById('ic').value }); },
   deli(id) { const p = prog(); p.items = p.items.filter((i) => i.id !== id); },
-  addopt(k) {
-    const v = document.getElementById('addv').value.trim();
-    if (v) { const old = options(k).find((o) => o.toLowerCase() === v.toLowerCase()); const use = old || v; if (!old) db.lists[k].push(v); if (k === 'type') prog().type = use; else db.last[k] = use; }
-    adding = '';
-  },
-  cancelopt() { adding = ''; },
-  rmopt(id) { const [k, i] = id.split(':'); db.lists[k].splice(+i, 1); },
+  stmt(id) { openPartnerStatement(id); },
+  closestmt() { document.getElementById('stmtModal').classList.add('hide'); },
   copy() {
     const t = document.getElementById('sum'), s = document.getElementById('cs'); t.select();
     (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => { s.textContent = 'कॉपी हो गया / Copied'; }, () => { s.textContent = 'ऊपर का टेक्स्ट चुनकर कॉपी करें / Select the text and copy'; });
   }
 };
-// Two-click confirmation, because dialogs are blocked in published pages.
+
 let armed = '';
 function confirmTwice(k) { if (armed === k) { armed = ''; return true; } armed = k; setTimeout(() => { armed = ''; }, 3000); alertBtn(); return false; }
 function alertBtn() { const b = document.querySelector('[data-a=delp]'); if (b) b.textContent = 'फिर दबाएं / Click again'; }
+
 document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-a]'); if (!b || !actions[b.dataset.a]) return;
-  const keep = b.dataset.a === 'copy' || (b.dataset.a === 'delp' && armed);
-  actions[b.dataset.a](b.dataset.id); if (!keep) { save(); render(); }
+  const b = e.target.closest('[data-a]');
+  if (!b || !actions[b.dataset.a]) return;
+  const keep = ['copy', 'stmt', 'closestmt'].includes(b.dataset.a) || (b.dataset.a === 'delp' && armed);
+  actions[b.dataset.a](b.dataset.id);
+  if (!keep) { save(); render(); }
 });
+
 document.addEventListener('change', (e) => {
-  const t = e.target, k = t.dataset.pick, f = t.dataset.f, p = prog();
-  if (k && t.value === '__new__') {
-    document.querySelectorAll('#app [id]').forEach((el) => { if (el.id !== 'addv' && el.id !== 'sum' && !el.dataset.pick) held[el.id] = el.value; });
-    adding = k; render(); const box = document.getElementById('addv'); if (box) box.focus(); return;
-  }
-  if (k && k !== 'type') db.last[k] = t.value;
-  if (f === 'pick') db.active = t.value; else if (f) p[f] = t.value; else { save(); return; }
-  save(); render();
+  const f = e.target.dataset.f, p = prog();
+  if (!f) return;
+  if (f === 'pick') db.active = e.target.value;
+  else if (f === 'targetPerPartner') p.targetPerPartner = Math.max(0, parseFloat(e.target.value) || 0);
+  else p[f] = e.target.value;
+  save();
+  render();
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'addv') document.querySelector('[data-a=addopt]').click(); });
+
 render();
 </script>
 </body>
