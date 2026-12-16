@@ -1,6 +1,6 @@
 /* SevaSphere offline support - GitHub Pages project scope */
 'use strict';
-var CACHE_VERSION = 'sevasphere-pwa-v1';
+var CACHE_VERSION = 'sevasphere-pwa-v2';
 var APP_SHELL = ['./','./index.html','./site.webmanifest','./favicon.svg','./icon-192.png','./icon-512.png'];
 
 self.addEventListener('install', function (event) {
