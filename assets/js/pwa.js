@@ -59,5 +59,17 @@
     var button = document.getElementById('ss-pwa-install');
     if (button) button.remove();
   });
+  if ('serviceWorker' in navigator && window.isSecureContext) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js', { scope: './' })
+        .then(function (registration) {
+          console.info('SevaSphere offline support is ready.', registration.scope);
+        })
+        .catch(function (error) {
+          console.warn('SevaSphere offline support could not be enabled.', error);
+        });
+    });
+  }
+
   if (!standalone) window.setTimeout(addInstallButton, 1800);
 }());
