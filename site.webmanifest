@@ -1,13 +1,23 @@
 {
-  "name": "SevaSphere",
+  "name": "SevaSphere – CSC VLE Tools",
   "short_name": "SevaSphere",
-  "description": "Free online tools for CSC and VLE centres.",
-  "start_url": "./index.html",
+  "description": "Digital Seva, smart tools and learning resources for everyone.",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#1d4fd8",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#061b45",
+  "theme_color": "#0756d9",
   "lang": "en-IN",
+  "categories": [
+    "education",
+    "productivity",
+    "utilities"
+  ],
   "icons": [
     {
       "src": "icon-192.png",
