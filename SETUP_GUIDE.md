@@ -1,7 +1,7 @@
 # SevaSphere - Setup Guide
 
 ## 1. Publish on GitHub
-1. Open your repo `CSC-VLE-TOOLS` on GitHub, click **Add file > Upload files**.
+1. Open your repo `SevaSphere` on GitHub, click **Add file > Upload files**.
 2. Drag in everything from inside this folder (including the `assets` folder), then **Commit changes**.
 3. In **Settings > Pages**, set Source to the `main` branch and `/ (root)`.
 4. Wait 1-2 minutes, open the site and press **Ctrl + F5**.
