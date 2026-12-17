@@ -25,7 +25,7 @@ header{display:flex;gap:10px;align-items:center;padding:10px 14px;background:#0f
 a.home{background:#2563eb;color:#fff;text-decoration:none;padding:6px 11px;border-radius:7px;font-weight:700}
 header b{font-size:16px}
 button.p{color:#1c0a00}
-</style>
+table.pw{min-width:0}.pw th,.pw td{font-size:12.5px;padding:6px 3px;line-height:1.25}.pw th{line-height:1.2}.nw{white-space:nowrap}table:has(.erow){min-width:0}.erow{width:100%}.erow>input,.erow>select{flex:1 1 130px}.erow>button{flex:0 0 auto}</style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SevaSphere">
 <meta property="og:locale" content="en_IN">
@@ -78,6 +78,16 @@ function newProgram() {
 const prog = () => db.programs.find((p) => p.id === db.active) || db.programs[0];
 const nameOf = (p, id) => (id === 'fund' ? 'साझा कोष / Common fund' : (p.partners.find((x) => x.id === id) || { name: '?' }).name);
 
+// Editing saved entries: one row at a time turns into input boxes.
+let edit = null;
+const isEd = (k, id) => edit && edit.k === k && edit.id === id;
+const optSel = (arr, v) => arr.map((o) => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('');
+const withCur = (arr, v) => (v && !arr.includes(v) ? arr.concat(v) : arr);
+const eBtns = '<button class="p" data-a="savee">✔ सेव / Save</button><button data-a="cancele">✕</button>';
+function editRowP(x) { return `<tr><td><input id="e_n" value="${esc(x.name)}"></td><td class="num"><input id="e_w" type="number" min="0.5" step="0.5" value="${x.w}" style="width:70px"></td><td class="num"><input id="e_g" type="number" min="0" value="${x.pledge || ''}" placeholder="0" style="width:96px"></td><td><div class="row">${eBtns}</div></td></tr>`; }
+function editRowC(p, c) { return `<tr><td colspan="4"><div class="row erow"><select id="e_p">${p.partners.map((x) => `<option value="${x.id}"${x.id === c.pid ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select><input id="e_a" type="number" min="0" value="${c.amt}"><input id="e_n" value="${esc(c.note || '')}" placeholder="नोट / Note"><select id="e_m">${optSel(withCur(options('mode'), c.mode), c.mode)}</select>${eBtns}</div></td></tr>`; }
+function editRowI(p, i) { return `<tr><td colspan="5"><div class="row erow"><input id="e_n" list="dl-item" value="${esc(i.name)}" placeholder="वस्तु / Item"><input id="e_a" type="number" min="0" value="${i.amt}"><select id="e_b"><option value="fund"${i.by === 'fund' ? ' selected' : ''}>साझा कोष से / From common fund</option>${p.partners.map((x) => `<option value="${x.id}"${x.id === i.by ? ' selected' : ''}>${esc(x.name)} ने दिया / paid</option>`).join('')}</select><select id="e_c">${optSel(withCur(options('cat'), i.cat), i.cat)}</select>${eBtns}</div></td></tr>`; }
+
 // Equal (or weighted) final settlement.
 function compute(p) {
   const expense = p.items.reduce((n, i) => n + i.amt, 0);
@@ -88,7 +98,8 @@ function compute(p) {
     const gave = p.contribs.filter((c) => c.pid === x.id).reduce((n, c) => n + c.amt, 0);
     const paid = p.items.filter((i) => i.by === x.id).reduce((n, i) => n + i.amt, 0);
     const share = expense * x.w / weight;
-    return { x, gave, paid, share, net: gave + paid - share - (x.id === holder ? cash : 0) };
+    const pledge = x.pledge || 0, credit = gave + paid;
+    return { x, gave, paid, share, pledge, credit, pending: pledge - credit, net: gave + paid - share - (x.id === holder ? cash : 0) };
   });
   const give = rows.filter((r) => r.net < -0.005).map((r) => ({ id: r.x.id, left: -r.net }));
   const get = rows.filter((r) => r.net > 0.005).map((r) => ({ id: r.x.id, left: r.net }));
@@ -97,12 +108,13 @@ function compute(p) {
     const a = Math.min(g.left, r.left);
     if (a > 0.005) { moves.push({ from: g.id, to: r.id, amt: Math.round(a * 100) / 100 }); g.left -= a; r.left -= a; }
   }));
-  return { expense, cash, rows, moves, holder, contrib: p.contribs.reduce((n, c) => n + c.amt, 0) };
+  const own = p.items.filter((i) => i.by !== 'fund').reduce((n, i) => n + i.amt, 0), pledgeTotal = rows.reduce((n, r) => n + r.pledge, 0);
+  return { expense, cash, rows, moves, holder, own, fromFund: expense - own, pledgeTotal, pendingTotal: rows.reduce((n, r) => n + Math.max(0, r.pending), 0), contrib: p.contribs.reduce((n, c) => n + c.amt, 0) };
 }
 
 function summary(p, r) {
   const L = [`🪔 ${p.name}`, `${p.type} · ${p.date}${p.place ? ' · ' + p.place : ''}`, '',
-    `कुल खर्च / Total expense: ${money(r.expense)}`, `कुल सहयोग / Total contributions: ${money(r.contrib)}`, '', 'हिसाब / Settlement:'];
+    `कुल खर्च / Total expense: ${money(r.expense)}`, `कुल सहयोग / Total contributions: ${money(r.contrib)}`, '', `कुल खर्च में से कोष से: ${money(r.fromFund)}, साझेदारों ने अपनी जेब से: ${money(r.own)}`, '', ...(r.pledgeTotal ? ['तय सहयोग / Agreed contribution:'].concat(r.rows.map((x) => `• ${x.x.name}: तय ${money(x.pledge)}, नकद ${money(x.gave)} + अपनी खरीद ${money(x.paid)} = ${money(x.credit)} → ${x.pending > 0.005 ? 'बाकी ' + money(x.pending) : x.pending < -0.005 ? 'ज्यादा ' + money(-x.pending) : 'पूरा'}`)).concat(['']) : []), 'हिसाब / Settlement:'];
   r.rows.forEach((x) => L.push(`• ${x.x.name}: हिस्सा ${money(x.share)}, दिया ${money(x.gave + x.paid)} → ${x.net >= 0.005 ? 'पाएंगे ' + money(x.net) : x.net <= -0.005 ? 'देना है ' + money(-x.net) : 'बराबर'}`));
   if (r.moves.length) { L.push('', 'किसको कितना देना है / Who pays whom:'); r.moves.forEach((m) => L.push(`${nameOf(p, m.from)} → ${nameOf(p, m.to)}: ${money(m.amt)}`)); }
   return L.join('\n');
@@ -119,23 +131,29 @@ function render() {
     <div class="row"><input type="date" data-f="date" value="${p.date}"><input data-f="place" list="dl-place" value="${esc(p.place)}" placeholder="स्थान / Place"></div></div>
 
   <div class="card"><h2>साझेदार / Partners</h2>
-    <div class="row"><input id="pn" placeholder="नाम / Name"><input id="pw" type="number" min="0.5" step="0.5" value="1" title="हिस्सा / Share weight (1 = बराबर / equal)"><button class="p" data-a="addpartner">जोड़ें / Add</button></div>
-    <div class="scroll"><table><tr><th>नाम</th><th class="num">हिस्सा / Weight</th><th></th></tr>
-    ${p.partners.map((x) => `<tr><td>${esc(x.name)}</td><td class="num">${x.w}</td><td><button class="x" data-a="delpartner" data-id="${x.id}">✕</button></td></tr>`).join('') || '<tr><td colspan="3">पहले साझेदार जोड़ें / Add partners first</td></tr>'}</table></div>
+    <div class="row"><input id="pn" placeholder="नाम / Name"><input id="pw" type="number" min="0.5" step="0.5" value="1" title="हिस्सा / Share weight (1 = बराबर / equal)"><input id="pg" type="number" min="0" placeholder="तय सहयोग ₹ / Agreed ₹" title="हर साझेदार ने कितना देना तय किया (वैकल्पिक) / Agreed contribution (optional)"><button class="p" data-a="addpartner">जोड़ें / Add</button></div>
+    <div class="scroll"><table><tr><th>नाम</th><th class="num">हिस्सा / Weight</th><th class="num">तय सहयोग ₹ / Agreed</th><th></th></tr>
+    ${p.partners.map((x) => isEd('p', x.id) ? editRowP(x) : `<tr><td>${esc(x.name)}</td><td class="num">${x.w}</td><td class="num"><input class="pgi" type="number" min="0" data-pg="${x.id}" value="${x.pledge || ''}" placeholder="0" style="width:96px"></td><td class="nw"><button data-a="editp" data-id="${x.id}" title="सुधारें / Edit">✏️</button><button class="x" data-a="delpartner" data-id="${x.id}">✕</button></td></tr>`).join('') || '<tr><td colspan="4">पहले साझेदार जोड़ें / Add partners first</td></tr>'}</table></div>
     ${p.partners.length ? `<div class="row">कोष किसके पास है / Fund held by: <select data-f="holder">${p.partners.map((x) => `<option value="${x.id}"${x.id === r.holder ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>` : ''}</div>
 
   <div class="card"><h2>सहयोग राशि / Contributions</h2>
     <div class="row"><select id="cp">${pOpts}</select><input id="ca" type="number" min="0" placeholder="राशि / Amount ₹"><input id="cn" placeholder="नोट / Note">${picker('mode', 'id="cm"')}<button class="p" data-a="addc">जोड़ें / Add</button></div>
-    <div class="scroll"><table>${p.contribs.map((c) => `<tr><td>${esc(nameOf(p, c.pid))}</td><td>${esc(c.note)}${c.mode ? ' · ' + esc(c.mode) : ''}</td><td class="num">${money(c.amt)}</td><td><button class="x" data-a="delc" data-id="${c.id}">✕</button></td></tr>`).join('') || '<tr><td>अभी कोई सहयोग नहीं / None yet</td></tr>'}</table></div></div>
+    <div class="scroll"><table>${p.contribs.map((c) => isEd('c', c.id) ? editRowC(p, c) : `<tr><td>${esc(nameOf(p, c.pid))}</td><td>${esc(c.note)}${c.mode ? ' · ' + esc(c.mode) : ''}</td><td class="num">${money(c.amt)}</td><td class="nw"><button data-a="editc" data-id="${c.id}" title="सुधारें / Edit">✏️</button><button class="x" data-a="delc" data-id="${c.id}">✕</button></td></tr>`).join('') || '<tr><td>अभी कोई सहयोग नहीं / None yet</td></tr>'}</table></div></div>
 
   <div class="card"><h2>खरीदारी व खर्च / Purchases &amp; expenses</h2>
     <div class="row"><input id="in" list="dl-item" placeholder="वस्तु / Item (जैसे घी, टेंट)"><input id="ia" type="number" min="0" placeholder="राशि / Amount ₹"></div>
     <div class="row"><select id="ib"><option value="fund">साझा कोष से / From common fund</option>${p.partners.map((x) => `<option value="${x.id}">${esc(x.name)} ने दिया / paid</option>`).join('')}</select>${picker('cat', 'id="ic"')}<button class="p" data-a="addi">जोड़ें / Add</button></div>
     <div class="scroll"><table><tr><th>वस्तु</th><th>श्रेणी</th><th>भुगतान</th><th class="num">राशि</th><th></th></tr>
-    ${p.items.map((i) => `<tr><td>${esc(i.name)}</td><td>${esc(i.cat)}</td><td>${esc(nameOf(p, i.by))}</td><td class="num">${money(i.amt)}</td><td><button class="x" data-a="deli" data-id="${i.id}">✕</button></td></tr>`).join('') || '<tr><td colspan="5">अभी कोई खर्च नहीं / No expenses yet</td></tr>'}</table></div></div>
+    ${p.items.map((i) => isEd('i', i.id) ? editRowI(p, i) : `<tr><td>${esc(i.name)}</td><td>${esc(i.cat)}</td><td>${esc(nameOf(p, i.by))}</td><td class="num">${money(i.amt)}</td><td class="nw"><button data-a="editi" data-id="${i.id}" title="सुधारें / Edit">✏️</button><button class="x" data-a="deli" data-id="${i.id}">✕</button></td></tr>`).join('') || '<tr><td colspan="5">अभी कोई खर्च नहीं / No expenses yet</td></tr>'}</table></div></div>
+
+  <div class="card"><h2>साझेदार-वार जमा / Partner-wise contribution</h2>
+    <div class="sub">साझेदार ने अपनी जेब से जो खरीदा, वह कुल खर्च में जुड़ता है और उसके सहयोग में गिना जाता है / What a partner buys from own money is added to the total expense and counted as that partner's contribution.</div>
+    <div class="scroll"><table class="pw"><tr><th>साझेदार</th><th class="num">तय<br>Agreed</th><th class="num">नकद<br>Cash</th><th class="num">अपनी खरीद<br>Own buy</th><th class="num">बाकी<br>Pending</th></tr>
+    ${r.rows.map((x) => `<tr><td>${esc(x.x.name)}</td><td class="num">${x.pledge ? money(x.pledge) : '—'}</td><td class="num">${money(x.gave)}</td><td class="num">${money(x.paid)}</td><td class="num ${x.pledge && x.pending > 0.005 ? 'bad' : x.pledge && x.pending < -0.005 ? 'ok' : ''}">${!x.pledge ? '—' : x.pending > 0.005 ? 'बाकी<br>' + money(x.pending) : x.pending < -0.005 ? 'ज्यादा<br>' + money(-x.pending) : 'पूरा'}</td></tr>`).join('')}
+    ${r.rows.length ? `<tr><td><b>कुल<br>Total</b></td><td class="num"><b>${r.pledgeTotal ? money(r.pledgeTotal) : '—'}</b></td><td class="num"><b>${money(r.contrib)}</b></td><td class="num"><b>${money(r.own)}</b></td><td class="num"><b>${r.pledgeTotal ? 'बाकी<br>' + money(r.pendingTotal) : '—'}</b></td></tr>` : ''}</table></div></div>
 
   <div class="card"><h2>अंतिम हिसाब / Final settlement</h2>
-    <div class="total"><div>कुल खर्च / Expense<b>${money(r.expense)}</b></div><div>कुल सहयोग / Contributions<b>${money(r.contrib)}</b></div><div>कोष में शेष / Fund cash left<b>${money(r.cash)}</b></div></div>
+    <div class="total"><div>कुल खर्च / Expense<b>${money(r.expense)}</b></div><div>कुल सहयोग (नकद) / Cash contributions<b>${money(r.contrib)}</b></div><div>कोष से खर्च / Spent from fund<b>${money(r.fromFund)}</b></div><div>अपनी जेब से खरीदा / Bought from own money<b>${money(r.own)}</b></div><div>कोष में शेष / Fund cash left<b>${money(r.cash)}</b></div></div>
     <div class="scroll"><table><tr><th>साझेदार</th><th class="num">हिस्सा / Share</th><th class="num">दिया / Gave</th><th class="num">हिसाब / Balance</th></tr>
     ${r.rows.map((x) => `<tr><td>${esc(x.x.name)}</td><td class="num">${money(x.share)}</td><td class="num">${money(x.gave + x.paid)}</td><td class="num ${x.net > 0.005 ? 'ok' : x.net < -0.005 ? 'bad' : ''}">${x.net > 0.005 ? 'पाएंगे ' + money(x.net) : x.net < -0.005 ? 'देना है ' + money(-x.net) : 'बराबर'}</td></tr>`).join('')}</table></div>
     <h2 style="margin-top:10px">किसको कितना देना है / Who pays whom</h2>
@@ -151,9 +169,21 @@ function render() {
 
 function num(id) { const v = parseFloat(document.getElementById(id).value); return v > 0 ? v : 0; }
 const actions = {
-  newp() { newProgram(); },
+  editp(id) { edit = { k: 'p', id }; },
+  editc(id) { edit = { k: 'c', id }; },
+  editi(id) { edit = { k: 'i', id }; },
+  cancele() { edit = null; },
+  savee() {
+    if (!edit) return;
+    const p = prog(), g = (id) => document.getElementById(id), n = (id) => { const v = parseFloat(g(id).value); return v > 0 ? v : 0; };
+    if (edit.k === 'p') { const x = p.partners.find((q) => q.id === edit.id), nm = g('e_n').value.trim(); if (!nm) return; if (x) { x.name = nm; x.w = n('e_w') || 1; x.pledge = n('e_g'); } }
+    else if (edit.k === 'c') { const c = p.contribs.find((q) => q.id === edit.id), a = n('e_a'); if (!a) return; if (c) { c.pid = g('e_p').value; c.amt = a; c.note = g('e_n').value.trim(); c.mode = g('e_m').value; } }
+    else { const i = p.items.find((q) => q.id === edit.id), nm = g('e_n').value.trim(), a = n('e_a'); if (!nm || !a) return; if (i) { i.name = nm; i.amt = a; i.by = g('e_b').value; i.cat = g('e_c').value; if (!uniq(db.lists.item).some((x) => x.toLowerCase() === nm.toLowerCase())) db.lists.item.push(nm); } }
+    edit = null;
+  },
+  newp() { edit = null; newProgram(); },
   delp() { if (db.programs.length > 1 && confirmTwice('delp')) { db.programs = db.programs.filter((q) => q.id !== db.active); db.active = db.programs[0].id; } },
-  addpartner() { const n = document.getElementById('pn').value.trim(), w = num('pw') || 1; if (n) prog().partners.push({ id: uid(), name: n, w }); },
+  addpartner() { const n = document.getElementById('pn').value.trim(), w = num('pw') || 1; if (n) prog().partners.push({ id: uid(), name: n, w, pledge: num('pg') }); },
   delpartner(id) { const p = prog(); p.partners = p.partners.filter((x) => x.id !== id); p.contribs = p.contribs.filter((c) => c.pid !== id); p.items.forEach((i) => { if (i.by === id) i.by = 'fund'; }); },
   addc() { const a = num('ca'), pid = document.getElementById('cp').value; if (a && pid) prog().contribs.push({ id: uid(), pid, amt: a, note: document.getElementById('cn').value.trim(), mode: document.getElementById('cm').value }); },
   delc(id) { const p = prog(); p.contribs = p.contribs.filter((c) => c.id !== id); },
@@ -182,16 +212,19 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('change', (e) => {
   const t = e.target, k = t.dataset.pick, f = t.dataset.f, p = prog();
+  if (t.dataset.pg) { const x = p.partners.find((q) => q.id === t.dataset.pg); if (x) x.pledge = parseFloat(t.value) > 0 ? parseFloat(t.value) : 0; save(); render(); return; }
   if (k && t.value === '__new__') {
     document.querySelectorAll('#app [id]').forEach((el) => { if (el.id !== 'addv' && el.id !== 'sum' && !el.dataset.pick) held[el.id] = el.value; });
     adding = k; render(); const box = document.getElementById('addv'); if (box) box.focus(); return;
   }
   if (k && k !== 'type') db.last[k] = t.value;
-  if (f === 'pick') db.active = t.value; else if (f) p[f] = t.value; else { save(); return; }
+  if (f === 'pick') { db.active = t.value; edit = null; } else if (f) p[f] = t.value; else { save(); return; }
   save(); render();
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'addv') document.querySelector('[data-a=addopt]').click(); });
+document.addEventListener('keydown', (e) => {
+  if (edit && e.target.id && e.target.id.indexOf('e_') === 0) { if (e.key === 'Enter') { e.preventDefault(); document.querySelector('[data-a=savee]').click(); return; } if (e.key === 'Escape') { document.querySelector('[data-a=cancele]').click(); return; } } if (e.key === 'Enter' && e.target.id === 'addv') document.querySelector('[data-a=addopt]').click(); });
 render();
 </script>
+<script src="assets/js/analytics.js?v=1" defer></script>
 </body>
 </html>
