@@ -35,7 +35,7 @@ v4.6 (20 Nov 2026)
 - Mobile: all form fields 16px on phones (stops zoom-in on tap), 44px buttons/dropdowns, wide previews scroll inside their box. New assets/css/mobile-fix.css linked on all pages.
 
 v4.7 (20 Nov 2026)
-- Address fix: every old https://cschelpdesk.github.io link (canonical, og tags, sitemap.xml, robots.txt, README, SETUP_GUIDE, site.js, 988 places) is now https://csc-vle-tools-desk.github.io/SewaSphere/ . GitHub repo link is now CSC-VLE-TOOLS-DESK/SewaSphere. If your Settings > Pages address is different, tell Claude and it will be replaced again.
+- Address fix: every old https://cschelpdesk.github.io link (canonical, og tags, sitemap.xml, robots.txt, README, SETUP_GUIDE, site.js, 988 places) is now https://csc-vle-tools-desk.github.io/SevaSphere/ . GitHub repo link is now CSC-VLE-TOOLS-DESK/SevaSphere. If your Settings > Pages address is different, tell Claude and it will be replaced again.
 - Kids Learning (kids-classes.html) now covers Class 1 to 5. New Class 1: Maths (random questions), English, Hindi, EVS, GK, each with lesson and quiz.
 - Every subject in every class now has Lesson 1 and Lesson 2 (buttons above the lesson).
 
