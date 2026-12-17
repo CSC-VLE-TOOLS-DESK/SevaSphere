@@ -90,4 +90,5 @@ $("bk").onclick=function(){dl("daily-expense-backup.json",JSON.stringify(D),"app
 $("rs").onclick=function(){$("rf").click()};$("rf").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x.rows&&x.cats){D=x;save();cats();draw()}else alert("Not a valid backup")}catch(e){alert("Not a valid backup")}};r.readAsText(f)};
 $("clr").onclick=function(){var m=$("fm").value;if(m&&confirm("Delete ALL entries of "+m+"?")){D.rows=D.rows.filter(function(r){return r.d.slice(0,7)!=m});save();draw()}};
 draw()})();</script><script src="assets/js/analytics.js?v=1" defer></script>
+<script src="assets/js/ck-widget.js?v=420" defer></script>
 </body></html>
