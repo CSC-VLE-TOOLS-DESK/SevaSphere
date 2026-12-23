@@ -1,0 +1,33 @@
+HOW TO ADD "CSC Customer Desk" TO YOUR SEVASPHERE GITHUB SITE
+==============================================================
+
+1) Upload the tool (no coding needed)
+   - Open your SevaSphere repository on github.com.
+   - If the site already has a "tools" folder, open it. If not, stay in the main folder.
+   - Press  Add file  ->  Upload files.
+   - Drag the whole folder  csc-customer-desk  (it contains index.html) into the page.
+   - Press  Commit changes.
+   After GitHub Pages refreshes (1-2 minutes) the tool opens at:
+     https://<your-site-address>/[tools/]csc-customer-desk/
+
+2) Add a button/card on your home or tools page
+   Open the page where your other tools are listed, press the pencil (Edit), and paste
+   this where you want the card (change the folder part of the link if you did not use "tools"):
+
+   <a href="tools/csc-customer-desk/" style="display:block;padding:16px;border-radius:14px;background:#0f766e;color:#fff;text-decoration:none;font-weight:700">
+     🗂️ CSC Customer Desk
+     <span style="display:block;font-weight:400;font-size:.9em;margin-top:4px">
+       Customer records, resume, form filling, photo/signature/thumb, PDF and Hisab (accounts). Works offline. Data stays on your device.
+     </span>
+   </a>
+
+   If your site uses its own card style, copy the HTML of an existing tool card and only
+   change the link, title and description.
+
+3) Good to know
+   - Customer data is saved in each person's own browser. Nothing is uploaded to GitHub.
+   - The page has a "noindex" tag so search engines do not list it. If you WANT it listed in
+     Google, open csc-customer-desk/index.html and delete the line:
+       <meta name="robots" content="noindex,nofollow">
+   - To update the tool later, upload a new index.html into the same folder (same name).
+   - Open the tool from the same web address every time, otherwise saved records will look empty.
