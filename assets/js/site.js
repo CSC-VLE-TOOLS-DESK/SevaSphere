@@ -459,7 +459,7 @@
     if (h && !h.firstChild) {
       var here = location.pathname.split('/').pop() || 'index.html';
       var cur = function (f) { return here === f ? ' aria-current="page"' : ''; };
-      h.innerHTML = '<div class="hdr"><a class="logo" href="index.html"><img src="icon-192.png?v=4" alt="SevaSphere" width="36" height="36"><span class="logo-t">Seva<b>Sphere</b></span></a>' +
+      h.innerHTML = '<div class="hdr"><a class="logo" href="index.html"><img src="favicon.svg" alt="" width="36" height="36"><span class="logo-t">Seva<b>Sphere</b></span></a>' +
         (here === 'index.html' ? '' : '<span class="hdr-nav"><a class="hn" href="index.html" title="Go to the main home page"><b aria-hidden="true">&#127968;</b><span>Home</span></a><button class="hn" type="button" onclick="CSC.goBack()" title="Go back to the previous page"><b aria-hidden="true">&larr;</b><span>Back</span></button></span>') +
         '<button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>' +
         '<nav id="main-nav" aria-label="Main"><a href="index.html"' + cur('index.html') + '>Home</a>' +
@@ -474,7 +474,7 @@
     if (f && !f.firstChild) {
       var yr = new Date().getFullYear();
       f.innerHTML = '<div class="ftr2"><div class="ftr-grid">' +
-        '<div class="ftr-brand"><a class="logo" href="index.html"><img src="icon-192.png?v=4" alt="SevaSphere" width="36" height="36"><span class="logo-t">Seva<b>Sphere</b></span></a>' +
+        '<div class="ftr-brand"><a class="logo" href="index.html"><img src="favicon.svg" alt="" width="36" height="36"><span class="logo-t">Seva<b>Sphere</b></span></a>' +
         '<p>Free, fast online tools for CSC and VLE centres, cyber cafes and students: photo and signature resizer, ID card and passport photo print, PDF tools, resumes, applications and calculators.</p>' +
         '<div class="soc" aria-label="Social links">' + socialHTML() + '</div></div>' +
         '<div><h4>Explore</h4><a href="index.html">Home</a><a href="index.html#tools">All Tools</a><a href="index.html#links">Portal Links</a><a href="pro-studio.html">Pro Studio</a><a href="shop-ledger.html">Shop Ledger</a><a href="stock-ledger.html">Stock Ledger</a><a href="house-expense.html">House Expense</a><a href="https://csc-vle-tools-desk.github.io/Kids-Corner/">Kids Corner</a><a href="prompt-studio.html">Prompt Studio</a><a href="my-step-guides.html">Step Guides</a><a href="web-search.html">Web Search</a></div>' +
@@ -675,7 +675,9 @@
     var maxW = o.maxWidth || 520, scale = Math.min(1, maxW / img.naturalWidth);
     var cw = Math.round(img.naturalWidth * scale), ch = Math.round(img.naturalHeight * scale);
     var cv = CSC.h('canvas', { width: cw, height: ch }), ctx = cv.getContext('2d');
-    var wrap = CSC.h('div', { class: 't-crop' }, cv);
+    var wrap = CSC.h('div', { class: 't-crop' }, cv), useFace = o.face !== false;
+    var outer = CSC.h('div', { class: 't-cropbox' }, wrap);
+    if (useFace && CSC.FG) outer.appendChild(CSC.FG.button());
     var aspect = o.aspect || 0, r = { x: 0, y: 0, w: cw, h: ch }, drag = null, MIN = 12;
     function fit() {
       if (!aspect) { r = { x: cw * 0.05, y: ch * 0.05, w: cw * 0.9, h: ch * 0.9 }; return; }
@@ -694,6 +696,7 @@
       ctx.fillRect(0, r.y, r.x, r.h); ctx.fillRect(r.x + r.w, r.y, cw - r.x - r.w, r.h);
       ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 1; ctx.beginPath();
       for (var i = 1; i < 3; i++) { ctx.moveTo(r.x + r.w * i / 3, r.y); ctx.lineTo(r.x + r.w * i / 3, r.y + r.h); ctx.moveTo(r.x, r.y + r.h * i / 3); ctx.lineTo(r.x + r.w, r.y + r.h * i / 3); } ctx.stroke();
+      if (useFace && CSC.FG && CSC.FG.on()) CSC.FG.draw(ctx, r.x, r.y, r.w, r.h);
       ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(r.x, r.y, r.w, r.h);
       handles().forEach(function (hd) {
         var corner = hd.k.length === 2, s = corner ? 8 : 6;
@@ -753,8 +756,9 @@
     });
     var end = function () { drag = null; }; cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
     fit(); draw();
+    if (useFace) { var fgl = function () { if (!outer.isConnected && outer._seen) return window.removeEventListener('fgchange', fgl); if (outer.isConnected) outer._seen = 1; draw(); }; window.addEventListener('fgchange', fgl); }
     return {
-      el: wrap,
+      el: outer,
       setAspect: function (a) { aspect = a || 0; fit(); draw(); if (o.onChange) o.onChange(); },
       rect: function () { var k = 1 / scale; return { x: r.x * k, y: r.y * k, w: r.w * k, h: r.h * k }; },
       getCanvas: function (w, h) {
@@ -891,15 +895,4 @@
 
   function init() { chrome(); home(); tagline(); pageIcon(); tilt(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-})();
-(function() {
-  if (window.gtag) return;
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-G7ZJN6J8G7';
-  document.head.appendChild(s);
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function(){ dataLayer.push(arguments); };
-  gtag('js', new Date());
-  gtag('config', 'G-G7ZJN6J8G7');
 })();

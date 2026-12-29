@@ -14,3 +14,12 @@ WhatsApp Image Print: desktop no-scroll workbench (controls left, upload/crop/cl
 Screen Recorder: desktop one-screen layout (settings left, preview right).
 NEW BIG TOOLS: School Record (school-record.html) and University Record (university-record.html): dashboard, admission enquiry, students master roll (+CSV import/export, promote), daily attendance + monthly report, teachers/staff master + staff attendance + salary slips, fee structure, fee collection with printed receipts, dues list, expenses, exams + marks grid + results + report card / SGPA marksheet, WhatsApp messages to parents (fee due, absent, result, notice), backup/restore. Replaces the earlier combined School/University tool.
 Pro Studio: vivid background/buttons/panes, phone top bar swipeable (no sideways page overflow), dark-mode fixes, hint no longer overlaps sliders.
+WhatsApp Image Print: new 'Gap between Front and Back (mm)' (default 40, was 14) so the Back card prints lower on the A4 page.
+
+FACE GUIDE (added to v4.21)
+- New shared file assets/js/face-guide.js: head oval, CROWN / EYES / CHIN lines, centre line and shoulders, with a Face guide ON/OFF button (remembered).
+- Inside the crop box: Photo Resizer, Image Crop Tool, Passport and Stamp Photo Studio (and Passport Photo Sheet).
+- On the preview: Name and Date on Photo (over the photo part only), Photo and Signature Joiner (over the photo only, both layouts), Background Remover, Background Remover Pro, AI Background Remover.
+- Pro Studio: Face button in each pane header; guide shows when Output size is Passport or Square.
+- Not on Signature Resizer or Thumb Resizer (no face there). The guide is never saved into the downloaded or printed picture.
+- Cache numbers raised to ?v=422 (site.js, tools-image.js, face-guide.js).

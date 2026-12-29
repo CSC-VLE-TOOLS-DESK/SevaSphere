@@ -135,7 +135,7 @@
       var $ = function (s) { return root.querySelector(s); }, cr = null, out = null, srcName = 'image', cur = null, srcImg = null;
       function mountCrop() {
         var host = $('#cropHost'); host.innerHTML = ''; var w = parseFloat($('#w').value), hh = parseFloat($('#hh').value);
-        cr = CSC.cropper(srcImg, { aspect: w > 0 && hh > 0 ? w / hh : 0, maxWidth: 420 }); host.appendChild(cr.el); $('#rotRow').style.display = 'flex';
+        cr = CSC.cropper(srcImg, { aspect: w > 0 && hh > 0 ? w / hh : 0, maxWidth: 420, face: !cfg.sign && !cfg.bgfix }); host.appendChild(cr.el); $('#rotRow').style.display = 'flex';
       }
       function rotateSrc(deg) {
         if (!srcImg) return; var w = srcImg.naturalWidth, h = srcImg.naturalHeight, c = document.createElement('canvas'); c.width = h; c.height = w;
@@ -370,7 +370,7 @@
       '<div class="t-actions"><button class="btn" id="dl"><i class="fa-solid fa-download"></i> Download</button></div></div></div>' +
       '<div class="card"><div class="t-preview" id="pv"><p class="hint">Choose a photo to start.</p></div></div></div>';
     var $ = function (s) { return root.querySelector(s); }, src, cut, aiRaw, name = 'photo', timer;
-    pvSize($('#pv'), 'bgremover', 260);
+    pvSize($('#pv'), 'bgremover', 260); if (CSC.FG) CSC.FG.attach($('#pv'));
     function ai() { return $('#mode').value === 'ai'; }
     function bgColor() { var v = $('#bg').value; return v === 'none' ? null : v === 'custom' ? $('#cu').value : v; }
     function compose(c) {
@@ -569,7 +569,7 @@
       '<div class="card"><div class="t-preview" id="pv"><p class="hint">Choose a photo to start.</p></div></div></div>';
     var $ = function (s) { return root.querySelector(s); }, img, c, nm0 = 'photo';
     $('#dt').value = today();
-    pvSize($('#pv'), 'namedate', 260);
+    pvSize($('#pv'), 'namedate', 260); if (CSC.FG) CSC.FG.attach($('#pv'));
     var szBox = document.createElement('div'); szBox.style.textAlign = 'center'; $('#pv').parentNode.appendChild(szBox); var szTimer, szSeq = 0;
     function showSize() {
       clearTimeout(szTimer); szTimer = setTimeout(async function () {
@@ -588,6 +588,7 @@
       x.fillStyle = $('#tc').value; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '700 ' + fs + 'px Arial, sans-serif';
       lines.forEach(function (t, i) { var f = fs; x.font = '700 ' + f + 'px Arial'; while (x.measureText(t).width > W * 0.94 && f > 8) { f--; x.font = '700 ' + f + 'px Arial'; } x.fillText(t, W / 2, ph + fs * 0.2 + fs * 0.675 + i * fs * 1.35 + fs * 0.1); });
       var fwv = Math.round(W * parseFloat($('#fw').value || 0)); if (fwv > 0) { x.strokeStyle = $('#fc').value; x.lineWidth = fwv * 2; x.strokeRect(0, 0, c.width, c.height); }
+      c._fg = { x: 0, y: 0, w: 1, h: ph / c.height };
       $('#pv').innerHTML = ''; $('#pv').appendChild(c); showSize();
     }
     ['nm', 'dt', 'w', 'bc', 'tc', 'ls', 'fc', 'fw'].forEach(function (i) { $('#' + i).oninput = draw; });
@@ -606,12 +607,14 @@
       '<div class="t-actions"><button class="btn" id="dl"><i class="fa-solid fa-download"></i> Download</button></div></div>' +
       '<div class="card"><div class="t-preview" id="pv"><p class="hint">Add both images to see the result.</p></div><div id="st" style="margin-top:8px"></div></div></div>';
     var $ = function (s) { return root.querySelector(s); }, a, b, c;
+    if (CSC.FG) CSC.FG.attach($('#pv'));
     function draw() {
       if (!a || !b) return; var bd = +$('#bd').value || 0, pw = +$('#pw').value, ph = +$('#ph').value, sw = +$('#sw').value, sh = +$('#sh').value, v = $('#ly').value === 'v';
       var W = v ? Math.max(pw, sw) + bd * 2 : pw + sw + bd * 3, H = v ? ph + sh + bd * 3 : Math.max(ph, sh) + bd * 2;
       c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, W, H); x.fillStyle = '#fff';
       if (v) { x.fillRect(bd, bd, W - 2 * bd, ph); x.drawImage(a, bd + (W - 2 * bd - pw) / 2, bd, pw, ph); x.fillRect(bd, ph + 2 * bd, W - 2 * bd, sh); x.drawImage(b, bd + (W - 2 * bd - sw) / 2, ph + 2 * bd, sw, sh); }
       else { x.fillRect(bd, bd, pw, H - 2 * bd); x.drawImage(a, bd, bd, pw, ph); x.fillRect(pw + 2 * bd, bd, sw, H - 2 * bd); x.drawImage(b, pw + 2 * bd, bd, sw, sh); }
+      c._fg = v ? { x: (bd + (W - 2 * bd - pw) / 2) / W, y: bd / H, w: pw / W, h: ph / H } : { x: bd / W, y: bd / H, w: pw / W, h: ph / H };
       $('#pv').innerHTML = ''; $('#pv').appendChild(c); $('#st').innerHTML = '<span class="t-stat">' + W + ' × ' + H + ' px</span>'; CSC.canvasBlob(c, 'image/jpeg', 0.92).then(function (b) { $('#st').innerHTML += ' <span class="t-stat">about ' + (b.size / 1024).toFixed(1) + ' KB (JPG)</span>'; });
     }
     $('#d1').appendChild(CSC.dropzone({ accept: 'image/*', icon: 'fa-user', label: 'Choose photo', onFiles: async function (f) { try { a = await CSC.fileToImage(f[0]); draw(); } catch (e) { CSC.toast(e.message, true); } } }));
