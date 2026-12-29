@@ -296,3 +296,7 @@ button,a,input,select,textarea{touch-action:manipulation}
 .soc-a.on-light.s-instagram{background:linear-gradient(45deg,#f9a825,#e1306c 55%,#833ab4);color:#fff!important}
 .soc-a.on-light.s-x{background:#111;color:#fff!important}
 .s-x:hover{background:#111}.s-github:hover{background:#24292f}.s-linkedin:hover{background:#0a66c2}
+
+/* v4.22: real SevaSphere logo image in header and footer */
+.hdr .logo img,#site-header .hdr .logo img,.ftr-grid .logo img{width:48px;height:48px;border-radius:12px;object-fit:cover;background:#0b3d91;display:block}
+@media(max-width:700px){#site-header .hdr .logo img{width:40px;height:40px}}

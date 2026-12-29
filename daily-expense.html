@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Daily Expense Manager – Free Expense Register | SevaSphere</title>
-<meta name="description" content="Free daily expense register: add daily spending by category, see today, month and year totals, print and export. Your data stays on your device.">
+<title>Daily Expense Manager — SevaSphere</title>
+<meta name="description" content="Free daily expense register: add daily spending by category, see today, month and year totals, print and export. Data stays on your device.">
 <link rel="canonical" href="https://csc-vle-tools-desk.github.io/SevaSphere/daily-expense.html">
 <style>
 :root{--bg:#0b0f19;--p:#131c2e;--b:#1e293b;--t:#f1f5f9;--m:#8294ad;--g:#10b981;--r:#ef4444;--bl:#2563eb}
@@ -33,19 +33,7 @@ th{position:sticky;top:0;background:#16213a;color:#a5b4cf;font-size:11px}td:firs
 @media print{header,.noprint,.form,.modal{display:none!important}body{background:#fff;color:#000}.card,.box{background:#fff;border-color:#999;color:#000}th{background:#eee;color:#000;position:static}td,th{border-color:#bbb;color:#000}.tw{max-height:none;overflow:visible}.printhead{display:block;margin-bottom:8px}.pos{color:#060}.neg{color:#b00}.two{grid-template-columns:1fr 1fr}}
 
 .row-act button{padding:2px 7px}.sel{min-width:150px}
-</style><meta property="og:type" content="website">
-<meta property="og:site_name" content="SevaSphere">
-<meta property="og:locale" content="en_IN">
-<meta property="og:title" content="Daily Expense Manager – Free Expense Register | SevaSphere">
-<meta property="og:description" content="Free daily expense register: add daily spending by category, see today, month and year totals, print and export. Your data stays on your device.">
-<meta property="og:url" content="https://csc-vle-tools-desk.github.io/SevaSphere/daily-expense.html">
-<meta property="og:image" content="https://csc-vle-tools-desk.github.io/SevaSphere/og-image.png?v=50">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Daily Expense Manager – Free Expense Register | SevaSphere">
-<meta name="twitter:description" content="Free daily expense register: add daily spending by category, see today, month and year totals, print and export. Your data stays on your device.">
-<meta name="twitter:image" content="https://csc-vle-tools-desk.github.io/SevaSphere/og-image.png?v=50">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Daily Expense Manager", "url": "https://csc-vle-tools-desk.github.io/SevaSphere/daily-expense.html", "description": "Free daily expense register: add daily spending by category, see today, month and year totals, print and export. Your data stays on your device.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "en-IN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@type": "Organization", "name": "SevaSphere", "url": "https://csc-vle-tools-desk.github.io/SevaSphere/"}}</script>
-</head><body>
+</style></head><body>
 <header><h1>Daily Expense Manager<span>Free</span></h1><div><a class="home" href="index.html">← Home</a></div></header>
 <div class="wrap">
 <div class="cards"><div class="card"><small>Today</small><b id="kT">0</b></div><div class="card"><small>This month</small><b id="kM">0</b></div><div class="card"><small>This year</small><b id="kY">0</b></div><div class="card"><small>Average / day (month)</small><b id="kA">0</b></div></div>
@@ -89,6 +77,4 @@ $("csv").onclick=function(){var m=$("fm").value;dl("daily-expense-"+(m||"all")+"
 $("bk").onclick=function(){dl("daily-expense-backup.json",JSON.stringify(D),"application/json")};
 $("rs").onclick=function(){$("rf").click()};$("rf").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var x=JSON.parse(r.result);if(x.rows&&x.cats){D=x;save();cats();draw()}else alert("Not a valid backup")}catch(e){alert("Not a valid backup")}};r.readAsText(f)};
 $("clr").onclick=function(){var m=$("fm").value;if(m&&confirm("Delete ALL entries of "+m+"?")){D.rows=D.rows.filter(function(r){return r.d.slice(0,7)!=m});save();draw()}};
-draw()})();</script><script src="assets/js/analytics.js?v=1" defer></script>
-<script src="assets/js/ck-widget.js?v=420" defer></script>
-</body></html>
+draw()})();</script></body></html>

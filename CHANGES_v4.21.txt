@@ -23,3 +23,8 @@ FACE GUIDE (added to v4.21)
 - Pro Studio: Face button in each pane header; guide shows when Output size is Passport or Square.
 - Not on Signature Resizer or Thumb Resizer (no face there). The guide is never saved into the downloaded or printed picture.
 - Cache numbers raised to ?v=422 (site.js, tools-image.js, face-guide.js).
+<<<<<<< HEAD
+=======
+
+LOGO (v4.22): real SevaSphere logo image now shown in header and footer of every page (assets/img/sevasphere-logo*.png). Cache ?v=423.
+>>>>>>> 19f1296 (Logo in header)
