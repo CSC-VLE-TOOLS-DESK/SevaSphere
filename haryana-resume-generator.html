@@ -296,7 +296,7 @@ $("deli").onclick=function(){var r=cur();if(!r){note(L("First click inside the i
 $("addi").onclick=function(){var r=cur();if(!r||r.tagName!="LI"){note(L("Click inside a bullet item first.|पहले किसी बुलेट पंक्ति में क्लिक करें।"));return}var n=document.createElement("li");n.innerHTML="&nbsp;";r.after(n);edited=true;var g=document.createRange();g.selectNodeContents(n);getSelection().removeAllRanges();getSelection().addRange(g)};
 build();
 </script>
-<script src="assets/js/site.js?v=423"></script>
+<script src="assets/js/site.js?v=424"></script>
   <script src="assets/js/chatbot-data.js?v=421" defer></script>
   <script src="assets/js/chatbot.js?v=41" defer></script>
   <script src="assets/js/demo-mode.js?v=41" defer></script>
