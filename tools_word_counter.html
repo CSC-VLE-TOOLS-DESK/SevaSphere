@@ -93,7 +93,7 @@ $('tx').oninput=run;
 $('clr').onclick=function(){$('tx').value='';run();$('tx').focus()};
 $('cp').onclick=function(){var b=$('cp'),d=function(){b.textContent='✅ Copied';setTimeout(function(){b.textContent='Copy text'},1500)};try{navigator.clipboard.writeText($('tx').value).then(d,function(){$('tx').select();document.execCommand('copy')&&d()})}catch(e){$('tx').select();try{document.execCommand('copy')&&d()}catch(x){}}};
 run()})();</script>
-  <script src="assets/js/site.js?v=424"></script>
+  <script src="assets/js/site.js?v=430"></script>
   <script src="assets/js/chatbot-data.js?v=421" defer></script>
   <script src="assets/js/chatbot.js?v=41" defer></script>
   <script src="assets/js/demo-mode.js?v=41"></script>

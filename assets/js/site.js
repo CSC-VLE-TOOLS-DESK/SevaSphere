@@ -275,13 +275,13 @@
     hours: 'Mon - Sat, 9:00 AM - 7:00 PM',
     email: '',            // e.g. 'yourname@gmail.com'
     phone: '',            // e.g. '+91 98765 43210'
-    whatsappNumber: '',   // digits only with country code, e.g. '919876543210'
+    whatsappNumber: '919050680789',   // digits only with country code, e.g. '919876543210'
     formEndpoint: '',     // optional: a Formspree/Getform URL to receive feedback by email
     social: {
-      whatsapp: '',       // WhatsApp group / channel invite link
-      telegram: '',       // https://t.me/yourchannel
-      facebook: '',       // https://facebook.com/yourpage
-      instagram: '',      // https://instagram.com/yourid
+      whatsapp: 'https://wa.me/919050680789',       // WhatsApp group / channel invite link
+      telegram: 'https://t.me/CSCVLETOOLS',       // https://t.me/yourchannel
+      facebook: 'https://www.facebook.com/hawasingh.chauhan.524/',       // https://facebook.com/yourpage
+      instagram: 'https://www.instagram.com/hawasingh6577/',      // https://instagram.com/yourid
       youtube: '',        // https://youtube.com/@yourchannel
       x: '',              // https://x.com/yourid
       linkedin: '',       // https://linkedin.com/in/yourid
